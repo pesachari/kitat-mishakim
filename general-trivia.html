@@ -234,6 +234,31 @@ body.projector .wrong-step .step-title{color:#fca5a5}
 body.projector .podium-card{background:#0f172a;border-color:#475569}
 .podium-card.winner{border-color:#f59e0b;background:#fffbeb}
 body.projector .podium-card.winner{background:#451a03;border-color:#f59e0b}
+.end-screen{gap:10px;padding:10px 14px;overflow:hidden;justify-content:center;}
+.end-title{margin:0;font-size:clamp(1.25rem,2.4vw,1.8rem);font-weight:900;line-height:1.15;}
+.winner-hero{width:100%;max-width:740px;background:linear-gradient(135deg,#fffbeb,#fef3c7);border:3px solid #f59e0b;border-radius:20px;padding:12px 18px;box-shadow:0 10px 26px rgba(245,158,11,.22);display:flex;flex-direction:column;align-items:center;gap:5px;}
+body.projector .winner-hero{background:linear-gradient(135deg,#451a03,#78350f);border-color:#fbbf24;color:#fff;}
+.winner-crown{font-size:1.05rem;font-weight:900;color:#b45309;}
+body.projector .winner-crown{color:#fde68a;}
+.winner-name{display:flex;align-items:center;gap:10px;font-size:clamp(1.4rem,3vw,2.1rem);font-weight:900;line-height:1.1;}
+.winner-dot{width:18px;height:18px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 3px rgba(255,255,255,.7);}
+.winner-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 12px;border-radius:999px;background:#fef08a;color:#854d0e;font-size:.86rem;font-weight:900;border:1px solid #f59e0b;}
+body.projector .winner-badge{background:#f59e0b;color:#1e293b;}
+.winner-stats{display:flex;align-items:center;gap:14px;font-size:.98rem;font-weight:800;flex-wrap:wrap;justify-content:center;}
+.ranking-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px;width:100%;max-width:740px;}
+.rank-card{background:#f8fafc;border:2px solid var(--border);border-radius:14px;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:800;text-align:right;}
+body.projector .rank-card{background:#0f172a;border-color:#475569;}
+.rank-main{display:flex;align-items:center;gap:8px;min-width:0;}
+.rank-pos{font-size:1.15rem;min-width:28px;text-align:center;flex-shrink:0;}
+.rank-info{display:flex;flex-direction:column;gap:2px;min-width:0;}
+.rank-name{display:flex;align-items:center;gap:6px;font-size:.96rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.rank-stats{font-size:.82rem;color:var(--muted);display:flex;gap:8px;}
+body.projector .rank-stats{color:#cbd5e1;}
+.rank-status{font-size:.74rem;font-weight:900;padding:2px 8px;border-radius:999px;background:#fee2e2;color:#b91c1c;flex-shrink:0;white-space:nowrap;}
+.rank-status.active{background:#dcfce7;color:#166534;}
+body.projector .rank-status{background:#7f1d1d;color:#fecaca;}
+body.projector .rank-status.active{background:#14532d;color:#bbf7d0;}
+.end-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:4px;}
 
 /* Toast */
 .toast{
@@ -345,7 +370,10 @@ body.projector .modal-box p{color:#cbd5e1}
       <h2 id="endTitle" class="end-title">🏆 המשחק הסתיים!</h2>
       <p id="endSubtitle" style="margin:0;color:var(--muted);font-weight:700;"></p>
       <div id="podium" class="podium"></div>
-      <button id="playAgainBtn" class="control-btn primary" style="font-size:1.05rem;padding:10px 22px;">🔄 שחקו שוב</button>
+      <div class="end-actions">
+        <button id="playAgainBtn" class="control-btn primary" style="font-size:1.05rem;padding:10px 22px;">🔄 משחק חדש</button>
+        <a href="index.html?subject=general" class="control-btn secondary" style="font-size:1.05rem;padding:10px 22px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">🏠 חזרה לפורטל</a>
+      </div>
     </div>
   </main>
 </div>
@@ -493,6 +521,8 @@ let currentQuestion = null;
 let answerLocked = false;
 let historyStack = [];
 let toastTimer = null;
+let eliminatedOrder = [];
+let endGameTimer = null;
 
 /* DOM */
 const teamCountEl = document.getElementById('teamCount');
@@ -535,6 +565,7 @@ function buildPools(){
 }
 
 function initTeams(){
+  eliminatedOrder = [];
   teams = Array.from({ length: numTeams }, (_, i) => ({
     id: i,
     name: TEAM_PALETTE[i].name,
@@ -596,24 +627,49 @@ function drawNextQuestion(){
 }
 
 function showEndScreen(reason){
+  if(endGameTimer){ clearTimeout(endGameTimer); endGameTimer = null; }
   gameViewEl.style.display = 'none';
   endScreenEl.classList.add('show');
-  const sorted = teams.slice().sort((a, b) => (b.score - a.score) || (a.strikes - b.strikes));
+  const active = activeTeams();
+  const isLastStanding = teams.length >= 2 && active.length === 1;
+  const sorted = teams.slice().sort((a, b) => {
+    if(a.eliminated !== b.eliminated) return a.eliminated ? 1 : -1;
+    if(a.eliminated && b.eliminated){
+      const idxA = eliminatedOrder.indexOf(a.id);
+      const idxB = eliminatedOrder.indexOf(b.id);
+      if(idxA !== idxB) return idxB - idxA;
+    }
+    return (b.score - a.score) || (a.strikes - b.strikes);
+  });
   const best = sorted[0];
-  endTitleEl.textContent = activeTeams().length === 0 ? '💥 כל הקבוצות הודחו!' : '🏆 כל השאלות הסתיימו!';
-  endSubtitleEl.textContent = `${reason} • מובילה: ${best.name} עם ${best.score} נקודות`;
-  podiumEl.innerHTML = sorted.map((t, idx) => `
-    <div class="podium-card ${idx === 0 ? 'winner' : ''}" style="border-top:5px solid ${t.color}">
-      <div style="font-size:1.3rem;">${idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : '#' + (idx + 1)}</div>
-      <div>${t.name}</div>
-      <div class="stat-score">⭐ ${t.score} נקודות</div>
-      <div class="stat-strikes">❌ ${t.strikes}/${MAX_STRIKES} פסילות</div>
-    </div>
-  `).join('');
-  fireConfetti(70);
+  const others = sorted.slice(1);
+  if(isLastStanding){
+    endTitleEl.textContent = '🎉 יש לנו מנצחת!';
+    endSubtitleEl.textContent = `${best.name} שרדה אחרונה ללא הדחה וניצחה במשחק!`;
+  } else if(active.length === 0){
+    endTitleEl.textContent = '💥 כל הקבוצות הודחו!';
+    endSubtitleEl.textContent = `${reason} • מובילה: ${best.name} עם ${best.score} נקודות`;
+  } else {
+    endTitleEl.textContent = '🏆 כל השאלות הסתיימו!';
+    endSubtitleEl.textContent = `${reason} • מובילה: ${best.name} עם ${best.score} נקודות`;
+  }
+  const winnerHtml = `<div class="winner-hero" style="border-color:${best.color}"><div class="winner-crown">🥇 מקום ראשון — המנצחת!</div><div class="winner-name"><span class="winner-dot" style="background:${best.color}"></span><span>${best.name}</span></div>${isLastStanding ? '<div class="winner-badge">👑 נשארה אחרונה ללא הדחה</div>' : ''}<div class="winner-stats"><span class="stat-score">⭐ ${best.score} נקודות</span><span class="stat-strikes">❌ ${best.strikes}/${MAX_STRIKES} פסילות</span></div></div>`;
+  const othersHtml = others.length ? `<div class="ranking-grid">${others.map((t, i) => { const place = i + 2; const medal = place === 2 ? '🥈' : place === 3 ? '🥉' : '#' + place; return `<div class="rank-card" style="border-right:5px solid ${t.color}"><div class="rank-main"><div class="rank-pos">${medal}</div><div class="rank-info"><div class="rank-name"><span class="team-dot" style="background:${t.color}"></span><span>${t.name}</span></div><div class="rank-stats"><span>⭐ ${t.score}</span><span>❌ ${t.strikes}/${MAX_STRIKES}</span></div></div></div><span class="rank-status ${t.eliminated ? '' : 'active'}">${t.eliminated ? 'הודחה' : 'פעילה'}</span></div>`; }).join('')}</div>` : '';
+  podiumEl.innerHTML = winnerHtml + othersHtml;
+  podiumEl.style.display = 'flex';
+  podiumEl.style.flexDirection = 'column';
+  podiumEl.style.alignItems = 'center';
+  podiumEl.style.gap = '10px';
+  podiumEl.style.maxWidth = '740px';
+  fireConfetti(isLastStanding ? 100 : 70);
+  if(isLastStanding){ setTimeout(() => fireConfetti(70), 380); }
 }
 
 function loadQuestion(){
+  if(teams.length >= 2 && activeTeams().length === 1){
+    showEndScreen('נותרה קבוצה אחרונה פעילה');
+    return;
+  }
   if(activeTeams().length === 0){
     showEndScreen('המשחק הגיע לסיומו');
     return;
@@ -733,6 +789,7 @@ function handleAnswerClick(chosenIdx){
 function saveUndoSnapshot(label){
   historyStack.push({
     teams: teams.map(t => ({ ...t })),
+    eliminatedOrder: eliminatedOrder.slice(),
     label
   });
   if(historyStack.length > 30) historyStack.shift();
@@ -751,7 +808,9 @@ function showToast(msg){
 function undoLastAction(){
   if(historyStack.length === 0) return;
   const snap = historyStack.pop();
+  if(endGameTimer){ clearTimeout(endGameTimer); endGameTimer = null; }
   teams = snap.teams;
+  eliminatedOrder = (snap.eliminatedOrder || []).slice();
   undoBtnEl.disabled = historyStack.length === 0;
   renderScoreboard();
   toastEl.classList.remove('show');
@@ -778,14 +837,30 @@ function applyTeamStrike(teamId){
   let msg = `נרשמה פסילה ל${t.name} (${t.strikes}/${MAX_STRIKES})`;
   if(t.strikes >= MAX_STRIKES){
     t.eliminated = true;
+    if(!eliminatedOrder.includes(t.id)) eliminatedOrder.push(t.id);
     msg = `${t.name} צברה ${MAX_STRIKES} פסילות והודחה!`;
   }
   renderScoreboard();
+  if(teams.length >= 2 && activeTeams().length === 1){
+    const winner = activeTeams()[0];
+    fireConfetti(70);
+    showToast(`${winner.name} נשארה אחרונה ללא הדחה וזכתה במקום הראשון!`);
+    if(endGameTimer) clearTimeout(endGameTimer);
+    endGameTimer = setTimeout(() => {
+      endGameTimer = null;
+      if(teams.length >= 2 && activeTeams().length === 1){
+        showEndScreen('נותרה קבוצה אחרונה פעילה');
+      }
+    }, 800);
+    return;
+  }
   showToast(msg);
   loadQuestion();
 }
 
 function startNewGame(){
+  if(endGameTimer){ clearTimeout(endGameTimer); endGameTimer = null; }
+  endScreenEl.classList.remove('show');
   level = 1;
   correctInLevel = 0;
   questionNumber = 0;
