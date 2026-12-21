@@ -226,6 +226,14 @@ function getBuiltInGames(subjectId){
       url:`english-fill-blank.html?teams=${teams}`
     }];
   }
+  if(subjectId==='science'){
+    return [{
+      icon:'🌍',
+      title:'מה התפקיד בטבע?',
+      desc:'בוחרים את התפקיד הנכון של השמש, מים, צמחים ועוד — בתורות לפי קבוצות',
+      url:`science-roles.html?teams=${teams}`
+    }];
+  }
   if(subjectId==='general'){
     return [{
       icon:'💡',
