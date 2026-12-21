@@ -8,157 +8,275 @@
 :root{
   --bg1:#fef3c7;--bg2:#e0f2fe;--bg3:#fce7f3;--bg4:#dcfce7;
   --card:#ffffff;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;
-  --radius:26px;--shadow:0 14px 34px rgba(15,23,42,.10);
+  --radius:22px;--shadow:0 10px 26px rgba(15,23,42,.10);
   --good:#16a34a;--good-bg:#dcfce7;--bad:#dc2626;--bad-bg:#fee2e2;
   --primary:#4f46e5;--primary-h:#4338ca;
 }
 *{box-sizing:border-box}
+html,body{
+  margin:0;padding:0;
+  height:100vh;height:100dvh;
+  overflow:hidden;
+}
 body{
-  margin:0;min-height:100vh;color:var(--text);
+  color:var(--text);
   font-family:"Rubik","Heebo",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   background:radial-gradient(circle at 12% 10%,var(--bg1),transparent 42%),
              radial-gradient(circle at 88% 12%,var(--bg2),transparent 42%),
              radial-gradient(circle at 15% 88%,var(--bg3),transparent 42%),
              radial-gradient(circle at 85% 85%,var(--bg4),transparent 45%),#f8fafc;
-  padding:18px 16px 40px;transition:font-size .2s,background .2s;
+  transition:background .2s;
 }
 body.projector{
   background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 55%,#0f172a 100%);
-  color:#f8fafc;font-size:1.15rem;
+  color:#f8fafc;
 }
-body.projector .card{background:#1e293b;border-color:#334155;color:#f8fafc;box-shadow:0 18px 42px rgba(0,0,0,.4)}
+body.projector .card{background:#1e293b;border-color:#334155;color:#f8fafc;box-shadow:0 14px 36px rgba(0,0,0,.4)}
 body.projector .subtitle,body.projector .meta-pill{color:#cbd5e1}
 body.projector .sentence-box{background:#0f172a;border-color:#4f46e5;color:#f8fafc}
-body.projector .opt-btn{background:#0f172a;color:#f8fafc;border-color:#475569}
+body.projector .opt-btn{background:#0f172a;color:#f8fafc;border-color:#475569;box-shadow:0 5px 0 #334155}
 body.projector .opt-btn:hover:not(:disabled){background:#312e81;border-color:#818cf8}
 body.projector .control-btn.secondary{background:#0f172a;color:#f8fafc;border-color:#475569}
-body.projector .team-card{background:#0f172a}
-body.projector .team-name{color:#f8fafc}
+body.projector .score-chip{background:#0f172a;color:#f8fafc}
 body.projector .select-inline{background:#0f172a;color:#f8fafc;border-color:#475569}
-.wrap{max-width:1200px;margin:0 auto;position:relative;z-index:2}
+body.projector .rank-row{background:#0f172a;color:#f8fafc}
+body.projector .team-pick-hint{color:#cbd5e1}
+body.projector .skip-btn{background:#334155;color:#e2e8f0;border-color:#475569}
+
+.wrap{
+  max-width:1280px;height:100%;margin:0 auto;
+  padding:clamp(6px,1.2vh,12px) clamp(10px,1.6vw,18px);
+  display:flex;flex-direction:column;gap:clamp(6px,1.1vh,10px);
+  position:relative;z-index:2;overflow:hidden;
+}
 .card{
   background:var(--card);border:2px solid rgba(255,255,255,.9);
-  border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);
-  margin-bottom:18px;
+  border-radius:var(--radius);
+  padding:clamp(8px,1.4vh,14px) clamp(12px,1.8vw,20px);
+  box-shadow:var(--shadow);
 }
-.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:12px}
+
+/* Header */
+.topbar{
+  flex:0 0 auto;
+  display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;
+  padding:clamp(6px,1vh,10px) clamp(12px,1.5vw,18px);
+}
+.brand{display:flex;align-items:center;gap:10px}
 .brand-emoji{
-  width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:2rem;
-  background:linear-gradient(135deg,#fde047,#fb923c);box-shadow:0 8px 18px rgba(249,115,22,.28);
+  width:clamp(38px,5.2vh,46px);height:clamp(38px,5.2vh,46px);
+  border-radius:14px;display:grid;place-items:center;font-size:clamp(1.3rem,2.6vh,1.7rem);
+  background:linear-gradient(135deg,#fde047,#fb923c);box-shadow:0 6px 14px rgba(249,115,22,.28);
 }
-h1{margin:0;font-size:1.65rem;line-height:1.15}
-.subtitle{margin:3px 0 0;color:var(--muted);font-size:.96rem;font-weight:600}
-.top-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{margin:0;font-size:clamp(1.1rem,2.3vh,1.45rem);line-height:1.15}
+.subtitle{margin:2px 0 0;color:var(--muted);font-size:clamp(.75rem,1.4vh,.88rem);font-weight:600}
+.top-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .select-inline{
-  padding:9px 12px;border-radius:14px;border:2px solid #cbd5e1;
-  background:#fff;font-size:.95rem;font-weight:700;cursor:pointer;color:var(--text);
+  padding:6px 10px;border-radius:12px;border:2px solid #cbd5e1;
+  background:#fff;font-size:clamp(.8rem,1.5vh,.9rem);font-weight:700;cursor:pointer;color:var(--text);
 }
 .control-btn,a.control-btn{
-  display:inline-flex;align-items:center;gap:7px;text-decoration:none;
-  border:none;border-radius:16px;padding:11px 18px;font-size:1rem;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;
+  border:none;border-radius:14px;
+  padding:clamp(6px,1vh,9px) clamp(10px,1.3vw,15px);
+  font-size:clamp(.8rem,1.5vh,.94rem);font-weight:800;
   cursor:pointer;transition:transform .14s,box-shadow .14s,background .14s;
   color:#fff;background:linear-gradient(135deg,#6366f1,#4f46e5);
-  box-shadow:0 6px 14px rgba(79,70,229,.25);
+  box-shadow:0 4px 10px rgba(79,70,229,.22);white-space:nowrap;
 }
-.control-btn:hover{transform:translateY(-2px);box-shadow:0 10px 18px rgba(79,70,229,.32)}
+.control-btn:hover{transform:translateY(-1px)}
 .control-btn:active{transform:translateY(0)}
-.control-btn.secondary{
-  background:#f1f5f9;color:var(--text);border:2px solid #cbd5e1;box-shadow:none;
+.control-btn.secondary{background:#f1f5f9;color:var(--text);border:2px solid #cbd5e1;box-shadow:none}
+.control-btn.warn{background:linear-gradient(135deg,#f59e0b,#ea580c);box-shadow:0 4px 12px rgba(234,88,12,.25)}
+.control-btn.success{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 4px 12px rgba(22,163,74,.25)}
+.control-btn.pink{background:linear-gradient(135deg,#ec4899,#db2777);box-shadow:0 4px 12px rgba(219,39,119,.25)}
+
+/* Thin scoreboard strip */
+.scoreboard-bar{
+  flex:0 0 auto;
+  display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:nowrap;
+  padding:clamp(6px,1vh,9px) clamp(10px,1.4vw,16px);
 }
-.control-btn.warn{background:linear-gradient(135deg,#f59e0b,#ea580c);box-shadow:0 6px 14px rgba(234,88,12,.25)}
-.control-btn.success{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 6px 14px rgba(22,163,74,.25)}
-.control-btn.pink{background:linear-gradient(135deg,#ec4899,#db2777);box-shadow:0 6px 14px rgba(219,39,119,.25)}
-.progress-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;justify-content:space-between}
+.scores-row{
+  display:flex;align-items:center;gap:clamp(6px,1vw,10px);flex:1;flex-wrap:wrap;min-width:0;
+}
+.score-chip{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:clamp(4px,0.8vh,7px) clamp(10px,1.2vw,14px);
+  border-radius:999px;background:#f8fafc;border:3px solid var(--tc);
+  font-weight:800;font-size:clamp(.82rem,1.6vh,.98rem);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.score-chip.bump{transform:scale(1.14);box-shadow:0 0 0 4px rgba(250,204,21,.45)}
+.score-dot{width:11px;height:11px;border-radius:50%;background:var(--tc);flex-shrink:0}
+.score-val{
+  font-size:clamp(1.05rem,2.1vh,1.35rem);font-weight:900;color:var(--tc);
+  min-width:1.4ch;text-align:center;line-height:1;
+}
+
+/* Main game stage */
+.stage{
+  flex:1 1 auto;min-height:0;
+  display:flex;flex-direction:column;justify-content:space-between;
+  gap:clamp(8px,1.4vh,14px);overflow:hidden;
+}
+.step-pane{
+  flex:1 1 auto;min-height:0;
+  display:flex;flex-direction:column;justify-content:space-between;
+  gap:clamp(8px,1.5vh,14px);
+  animation:fadeIn .22s ease;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.progress-row{
+  flex:0 0 auto;
+  display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;
+}
 .meta-pill{
-  display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;
-  background:rgba(99,102,241,.12);color:#4338ca;font-weight:800;font-size:.95rem;
+  display:inline-flex;align-items:center;gap:6px;
+  padding:clamp(4px,0.7vh,6px) 12px;border-radius:999px;
+  background:rgba(99,102,241,.12);color:#4338ca;
+  font-weight:800;font-size:clamp(.78rem,1.5vh,.92rem);
 }
 body.projector .meta-pill{background:rgba(129,140,248,.22);color:#c7d2fe}
-.progress-track{flex:1;min-width:160px;height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.progress-track{flex:1;min-width:120px;height:clamp(10px,1.4vh,13px);background:#e2e8f0;border-radius:999px;overflow:hidden}
 body.projector .progress-track{background:#334155}
 .progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#f97316,#facc15,#22c55e,#3b82f6);transition:width .35s ease}
+
 .sentence-box{
-  direction:ltr;text-align:center;font-size:clamp(1.7rem,3.6vw,2.75rem);font-weight:800;
-  line-height:1.45;padding:30px 26px;border-radius:24px;
+  flex:1 1 auto;min-height:0;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  direction:ltr;text-align:center;
+  font-size:clamp(1.5rem,4.3vh,3.1rem);font-weight:800;line-height:1.35;
+  padding:clamp(12px,2.4vh,28px) clamp(16px,2.5vw,32px);
+  border-radius:20px;
   background:linear-gradient(135deg,#eff6ff,#fefce8);border:3px dashed #60a5fa;
-  margin-bottom:18px;letter-spacing:.2px;word-spacing:2px;
 }
-body.projector .sentence-box{font-size:clamp(2.1rem,4.2vw,3.3rem);padding:38px 30px}
+.sentence-box.compact{
+  flex:0 0 auto;
+  font-size:clamp(1.25rem,3vh,2.2rem);
+  padding:clamp(10px,1.8vh,18px) clamp(14px,2vw,24px);
+  border-style:solid;border-color:#22c55e;
+  background:linear-gradient(135deg,#f0fdf4,#ecfdf5);
+}
+body.projector .sentence-box.compact{
+  background:#052e16;border-color:#22c55e;color:#f8fafc;
+}
 .blank-word{
-  display:inline-block;min-width:120px;padding:2px 16px;margin:0 6px;
-  border-bottom:5px solid #4f46e5;border-radius:14px;background:rgba(79,70,229,.10);
-  color:#4f46e5;transition:all .2s;
+  display:inline-block;min-width:110px;padding:0 14px;margin:0 6px;
+  border-bottom:5px solid #4f46e5;border-radius:12px;background:rgba(79,70,229,.10);
+  color:#4f46e5;transition:all .22s;
 }
-.blank-word.filled-good{background:#dcfce7;color:#15803d;border-bottom-color:#16a34a;transform:scale(1.06)}
+.blank-word.filled-good{
+  background:#dcfce7;color:#15803d;border-bottom-color:#16a34a;
+  box-shadow:0 4px 12px rgba(22,163,74,.22);transform:scale(1.04);
+}
 .blank-word.filled-bad{background:#fee2e2;color:#b91c1c;border-bottom-color:#dc2626}
-.blank-word.filled-reveal{background:#fef3c7;color:#b45309;border-bottom-color:#d97706}
+
 .feedback-banner{
-  text-align:center;font-size:1.35rem;font-weight:800;min-height:40px;
-  padding:8px 16px;border-radius:16px;margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:8px;
+  flex:0 0 auto;text-align:center;
+  font-size:clamp(.95rem,2.1vh,1.28rem);font-weight:800;
+  padding:clamp(5px,1vh,9px) 14px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
 }
 .feedback-banner.good{background:var(--good-bg);color:var(--good)}
 .feedback-banner.bad{background:var(--bad-bg);color:var(--bad)}
-.feedback-banner.info{background:#fef3c7;color:#b45309}
+
 .options-grid{
-  direction:ltr;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-  gap:14px;margin-bottom:20px;
+  flex:0 0 auto;
+  direction:ltr;display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:clamp(8px,1.5vh,14px);
 }
 .opt-btn{
-  border:3px solid #cbd5e1;border-radius:20px;background:#ffffff;color:#0f172a;
-  padding:18px 16px;font-size:clamp(1.25rem,2.2vw,1.65rem);font-weight:800;
+  border:3px solid #cbd5e1;border-radius:18px;background:#ffffff;color:#0f172a;
+  padding:clamp(12px,2.2vh,20px) 14px;
+  font-size:clamp(1.15rem,2.8vh,1.8rem);font-weight:800;
   cursor:pointer;transition:transform .14s,border-color .14s,background .14s,box-shadow .14s;
-  box-shadow:0 6px 0 #cbd5e1;font-family:inherit;
+  box-shadow:0 5px 0 #cbd5e1;font-family:inherit;
 }
-.opt-btn:hover:not(:disabled){transform:translateY(-3px);border-color:#6366f1;box-shadow:0 9px 0 #a5b4fc;background:#eef2ff}
-.opt-btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 3px 0 #a5b4fc}
-.opt-btn.correct{background:#22c55e!important;border-color:#15803d!important;color:#fff!important;box-shadow:0 6px 0 #15803d!important}
-.opt-btn.wrong{background:#ef4444!important;border-color:#b91c1c!important;color:#fff!important;box-shadow:0 6px 0 #b91c1c!important}
-.opt-btn.reveal{background:#f59e0b!important;border-color:#b45309!important;color:#fff!important;box-shadow:0 6px 0 #b45309!important}
-.controls-bar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center}
-.teams-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.teams-title h2{margin:0;font-size:1.25rem}
-.teams-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
-.team-card{
-  background:#f8fafc;border-radius:20px;padding:12px;border:3px solid var(--tc);
-  text-align:center;transition:transform .15s;display:flex;flex-direction:column;gap:8px;
+.opt-btn:hover:not(:disabled){transform:translateY(-2px);border-color:#6366f1;box-shadow:0 7px 0 #a5b4fc;background:#eef2ff}
+.opt-btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #a5b4fc}
+.opt-btn.correct{background:#22c55e!important;border-color:#15803d!important;color:#fff!important;box-shadow:0 5px 0 #15803d!important}
+.opt-btn.wrong{background:#ef4444!important;border-color:#b91c1c!important;color:#fff!important;box-shadow:0 5px 0 #b91c1c!important}
+
+.controls-bar{
+  flex:0 0 auto;
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;
 }
-.team-card.bump{transform:scale(1.07)}
-.team-head{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.team-name{font-weight:800;font-size:1.05rem;display:flex;align-items:center;gap:6px}
-.team-dot{width:14px;height:14px;border-radius:50%;background:var(--tc);display:inline-block}
-.team-score{font-size:2rem;font-weight:900;color:var(--tc);line-height:1}
-.team-btns{display:flex;gap:6px}
-.team-plus{
-  flex:1;border:none;border-radius:14px;background:var(--tc);color:#fff;
-  font-weight:900;font-size:1.05rem;padding:10px 8px;cursor:pointer;
-  box-shadow:0 4px 10px rgba(0,0,0,.16);transition:transform .12s,filter .12s;
+
+/* Step 2: Team Picker */
+.team-pick-header{
+  flex:0 0 auto;text-align:center;
 }
-.team-plus:hover{transform:translateY(-2px);filter:brightness(1.07)}
-.team-minus{
-  border:2px solid var(--tc);background:transparent;color:var(--tc);
-  border-radius:14px;font-weight:900;font-size:1.05rem;padding:10px 12px;cursor:pointer;
+.team-pick-title{
+  margin:0;
+  font-size:clamp(1.6rem,4.2vh,2.7rem);
+  font-weight:900;line-height:1.15;
 }
-.team-minus:hover{background:rgba(15,23,42,.06)}
-.hidden{display:none!important}
-.end-screen{text-align:center;padding:36px 24px}
-.end-screen h2{font-size:2.2rem;margin:8px 0 6px}
-.podium{max-width:680px;margin:20px auto;display:flex;flex-direction:column;gap:12px}
+.team-pick-hint{
+  margin:4px 0 0;color:var(--muted);
+  font-size:clamp(.88rem,1.8vh,1.08rem);font-weight:700;
+}
+.team-pick-grid{
+  flex:1 1 auto;min-height:0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:clamp(10px,1.8vh,16px);
+  align-content:center;
+}
+.team-pick-btn{
+  border:none;border-radius:22px;
+  background:var(--tc);color:#fff;
+  padding:clamp(14px,3vh,28px) 16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  font-family:inherit;cursor:pointer;
+  box-shadow:0 8px 0 rgba(15,23,42,.22),0 14px 24px rgba(15,23,42,.18);
+  transition:transform .12s,filter .12s;
+  min-height:clamp(80px,15vh,145px);
+}
+.team-pick-btn:hover{transform:translateY(-3px);filter:brightness(1.06)}
+.team-pick-btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(15,23,42,.22)}
+.team-pick-name{font-size:clamp(1.35rem,3.4vh,2.2rem);font-weight:900;line-height:1.1}
+.team-pick-sub{font-size:clamp(.85rem,1.8vh,1.05rem);font-weight:700;opacity:.92}
+
+.skip-btn{
+  border:2px solid #cbd5e1;background:#f1f5f9;color:#475569;
+  border-radius:14px;padding:clamp(7px,1.2vh,10px) 18px;
+  font-size:clamp(.86rem,1.6vh,1rem);font-weight:800;cursor:pointer;
+  transition:background .12s,transform .12s;
+}
+.skip-btn:hover{background:#e2e8f0;transform:translateY(-1px)}
+
+/* End screen */
+.end-screen{
+  flex:1 1 auto;min-height:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.6vh,16px);
+  text-align:center;overflow:hidden;
+}
+.end-screen h2{font-size:clamp(1.6rem,4vh,2.4rem);margin:0}
+.podium{
+  width:100%;max-width:680px;
+  display:flex;flex-direction:column;gap:clamp(6px,1.1vh,10px);
+  overflow-y:auto;padding:2px;
+}
 .rank-row{
-  display:flex;align-items:center;justify-content:space-between;padding:14px 20px;
-  border-radius:20px;background:#f8fafc;border:3px solid var(--tc);font-size:1.25rem;font-weight:800;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:clamp(8px,1.4vh,13px) 18px;
+  border-radius:18px;background:#f8fafc;border:3px solid var(--tc);
+  font-size:clamp(1rem,2.2vh,1.28rem);font-weight:800;
 }
-body.projector .rank-row{background:#0f172a;color:#f8fafc}
-.rank-left{display:flex;align-items:center;gap:12px}
-.rank-medal{font-size:1.8rem}
-.rank-pts{font-size:1.6rem;color:var(--tc);font-weight:900}
-#confettiCanvas{
-  position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99;
-}
-@media(max-width:600px){
-  .card{padding:16px}
-  h1{font-size:1.35rem}
-  .opt-btn{padding:14px 12px}
+.rank-left{display:flex;align-items:center;gap:10px}
+.rank-medal{font-size:clamp(1.3rem,2.8vh,1.8rem)}
+.rank-pts{font-size:clamp(1.15rem,2.5vh,1.5rem);color:var(--tc);font-weight:900}
+
+.hidden{display:none!important}
+#confettiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99}
+
+@media(max-width:640px){
+  html,body{height:auto;min-height:100vh;overflow-y:auto}
+  .wrap{height:auto;overflow:visible}
+  .scoreboard-bar{flex-wrap:wrap}
 }
 </style>
 </head>
@@ -170,53 +288,74 @@ body.projector .rank-row{background:#0f172a;color:#f8fafc}
       <div class="brand-emoji">🔤</div>
       <div>
         <h1>השלמת משפטים באנגלית</h1>
-        <p class="subtitle">בחרו את המילה הנכונה והעניקו נקודות לקבוצות! 🎯</p>
+        <p class="subtitle">בחרו את המילה הנכונה, ואז בחרו איזו קבוצה ענתה נכון! 🎯</p>
       </div>
     </div>
     <div class="top-actions">
-      <label for="teamCountSelect" style="font-weight:800;font-size:.95rem">👥 קבוצות:</label>
+      <label for="teamCountSelect" style="font-weight:800;font-size:.88rem">👥</label>
       <select id="teamCountSelect" class="select-inline" aria-label="בחירת מספר קבוצות"></select>
-      <button type="button" id="projectorBtn" class="control-btn secondary">📽️ מצב מקרן</button>
+      <button type="button" id="projectorBtn" class="control-btn secondary">📽 מצב מקרן</button>
       <button type="button" id="fullscreenBtn" class="control-btn secondary">⛶ מסך מלא</button>
-      <a href="index.html" class="control-btn pink">↩️ חזרה למשחקי אנגלית</a>
+      <a href="index.html" class="control-btn pink">↩ חזרה למשחקי אנגלית</a>
     </div>
   </header>
 
-  <main id="gameArea" class="card">
-    <div class="progress-row">
-      <span id="qCounter" class="meta-pill">שאלה 1 מתוך 28</span>
-      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
-      <span id="qCategory" class="meta-pill">📚 אוצר מילים</span>
+  <section class="card scoreboard-bar" aria-label="לוח ניקוד חי">
+    <div id="scoresRow" class="scores-row"></div>
+    <button type="button" id="undoBtn" class="control-btn secondary">↩ בטל נקודה אחרונה</button>
+  </section>
+
+  <main id="gameArea" class="card stage">
+    <!-- שלב 1: שאלה -->
+    <div id="stepQuestion" class="step-pane">
+      <div class="progress-row">
+        <span id="qCounter" class="meta-pill">שאלה 1 מתוך 28</span>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        <span id="qCategory" class="meta-pill">📚 אוצר מילים</span>
+      </div>
+
+      <div id="sentenceBox" class="sentence-box" dir="ltr"></div>
+      <div id="feedbackBanner" class="feedback-banner">✨ לחצו על אפשרות התשובה הנכונה</div>
+      <div id="optionsGrid" class="options-grid" dir="ltr"></div>
+
+      <div class="controls-bar">
+        <button type="button" id="revealBtn" class="control-btn warn">👀 הצג תשובה נכונה</button>
+        <button type="button" id="newGameBtn" class="control-btn secondary">🔄 משחק חדש</button>
+      </div>
     </div>
 
-    <div id="sentenceBox" class="sentence-box" dir="ltr"></div>
-    <div id="feedbackBanner" class="feedback-banner">✨ לחצו על אפשרות התשובה הנכונה</div>
-    <div id="optionsGrid" class="options-grid" dir="ltr"></div>
+    <!-- שלב 2: בחירת הקבוצה -->
+    <div id="stepTeamSelect" class="step-pane hidden">
+      <div class="progress-row">
+        <span id="qCounter2" class="meta-pill">שאלה 1 מתוך 28</span>
+        <div class="progress-track"><div id="progressFill2" class="progress-fill"></div></div>
+        <span class="meta-pill">🏅 חלוקת נקודה</span>
+      </div>
 
-    <div class="controls-bar">
-      <button type="button" id="revealBtn" class="control-btn warn">👀 חשוף תשובה</button>
-      <button type="button" id="nextBtn" class="control-btn success">➡️ שאלה הבאה</button>
-      <button type="button" id="newGameBtn" class="control-btn secondary">🔄 משחק חדש</button>
+      <div id="revealedSentenceBox" class="sentence-box compact" dir="ltr"></div>
+
+      <div class="team-pick-header">
+        <h2 class="team-pick-title">איזו קבוצה ענתה נכון?</h2>
+        <p class="team-pick-hint">לחצו על הקבוצה כדי להוסיף לה +1 נקודה ולעבור אוטומטית לשאלה הבאה</p>
+      </div>
+
+      <div id="teamPickGrid" class="team-pick-grid"></div>
+
+      <div class="controls-bar">
+        <button type="button" id="noTeamBtn" class="skip-btn">⏭ אף קבוצה לא ענתה</button>
+        <button type="button" id="newGameBtn2" class="control-btn secondary">🔄 משחק חדש</button>
+      </div>
     </div>
   </main>
 
   <section id="endScreen" class="card end-screen hidden">
-    <div style="font-size:4rem">🏆🎉</div>
+    <div style="font-size:clamp(2.4rem,6vh,3.8rem)">🏆🎉</div>
     <h2>כל הכבוד! המשחק הסתיים!</h2>
-    <p class="subtitle" style="font-size:1.15rem">הנה דירוג הקבוצות הסופי:</p>
     <div id="rankingList" class="podium"></div>
-    <div class="controls-bar" style="margin-top:20px">
+    <div class="controls-bar">
       <button type="button" id="playAgainBtn" class="control-btn success">🔄 שחקו שוב</button>
-      <a href="index.html" class="control-btn pink">↩️ חזרה למשחקי אנגלית</a>
+      <a href="index.html" class="control-btn pink">↩ חזרה למשחקי אנגלית</a>
     </div>
-  </section>
-
-  <section class="card">
-    <div class="teams-title">
-      <h2>🏅 לוח ניקוד חי — לחצו על קבוצה כדי להוסיף 1+ נקודה</h2>
-      <button type="button" id="undoBtn" class="control-btn secondary" style="padding:8px 14px;font-size:.9rem">↩️ בטל נקודה אחרונה</button>
-    </div>
-    <div id="teamsGrid" class="teams-grid"></div>
   </section>
 </div>
 
@@ -274,7 +413,12 @@ let scoreHistory = [];
 let deck = [];
 let qIndex = 0;
 let currentOpts = [];
-let answered = false;
+let stepLocked = false;
+let stepTimer = null;
+
+function clearTimers(){
+  if(stepTimer){ clearTimeout(stepTimer); stepTimer = null; }
+}
 
 function shuffle(arr){
   const a = arr.slice();
@@ -315,137 +459,167 @@ function setTeamCount(n){
   numTeams = n;
   while(scores.length < n) scores.push(0);
   scores = scores.slice(0, n);
-  renderTeams();
+  renderScores();
+  renderTeamPickButtons();
 }
 
-function renderTeams(bumpIdx = -1){
-  const grid = document.getElementById('teamsGrid');
-  grid.innerHTML = TEAM_COLORS.slice(0, numTeams).map((t, i)=>`
-    <div class="team-card ${i===bumpIdx?'bump':''}" style="--tc:${t.color}">
-      <div class="team-head">
-        <span class="team-name"><span class="team-dot"></span>${t.name}</span>
-      </div>
-      <div class="team-score">${scores[i] || 0}</div>
-      <div class="team-btns">
-        <button type="button" class="team-plus" onclick="changeScore(${i}, 1)">+1 נקודה</button>
-        <button type="button" class="team-minus" onclick="changeScore(${i}, -1)" title="הורד נקודה">−1</button>
-      </div>
+function renderScores(bumpIdx = -1){
+  const row = document.getElementById('scoresRow');
+  row.innerHTML = TEAM_COLORS.slice(0, numTeams).map((t, i)=>`
+    <div class="score-chip ${i===bumpIdx?'bump':''}" style="--tc:${t.color}">
+      <span class="score-dot"></span>
+      <span>${t.name}</span>
+      <span class="score-val">${scores[i] || 0}</span>
     </div>
   `).join('');
   if(bumpIdx >= 0){
     setTimeout(()=>{
-      const cards = grid.querySelectorAll('.team-card');
-      if(cards[bumpIdx]) cards[bumpIdx].classList.remove('bump');
-    }, 260);
+      const chips = row.querySelectorAll('.score-chip');
+      if(chips[bumpIdx]) chips[bumpIdx].classList.remove('bump');
+    }, 320);
   }
 }
 
-window.changeScore = function(idx, delta){
-  if(delta < 0 && (scores[idx] || 0) <= 0) return;
-  scores[idx] = Math.max(0, (scores[idx] || 0) + delta);
-  if(delta > 0){
-    scoreHistory.push(idx);
-    fireConfetti(42);
-  }
-  renderTeams(delta > 0 ? idx : -1);
+function renderTeamPickButtons(){
+  const grid = document.getElementById('teamPickGrid');
+  grid.innerHTML = TEAM_COLORS.slice(0, numTeams).map((t, i)=>`
+    <button type="button" class="team-pick-btn" style="--tc:${t.color}" onclick="awardTeamAndNext(${i})">
+      <span class="team-pick-name">${t.name}</span>
+      <span class="team-pick-sub">+1 נקודה (כרגע: ${scores[i] || 0})</span>
+    </button>
+  `).join('');
+}
+
+window.awardTeamAndNext = function(idx){
+  if(stepLocked) return;
+  stepLocked = true;
+  scores[idx] = (scores[idx] || 0) + 1;
+  scoreHistory.push(idx);
+  renderScores(idx);
+  renderTeamPickButtons();
+  fireConfetti(60);
+  clearTimers();
+  stepTimer = setTimeout(()=>{
+    qIndex++;
+    showQuestion();
+  }, 600);
 };
+
+document.getElementById('noTeamBtn').addEventListener('click', ()=>{
+  if(stepLocked) return;
+  stepLocked = true;
+  clearTimers();
+  qIndex++;
+  showQuestion();
+});
 
 document.getElementById('undoBtn').addEventListener('click', ()=>{
   const last = scoreHistory.pop();
   if(last !== undefined && scores[last] > 0){
     scores[last]--;
-    renderTeams();
+    renderScores();
+    renderTeamPickButtons();
   }
 });
 
-function renderSentence(word, stateClass){
-  const q = deck[qIndex];
+function formatSentenceHtml(q, word, stateClass){
   const blankHtml = word
     ? `<span class="blank-word ${stateClass||''}">${word}</span>`
     : `<span class="blank-word">_____</span>`;
-  document.getElementById('sentenceBox').innerHTML = q.s.replace('_____', blankHtml);
+  return q.s.replace('_____', blankHtml);
+}
+
+function goToTeamSelectStep(){
+  const q = deck[qIndex];
+  const pct = Math.round(((qIndex+1)/deck.length)*100);
+  document.getElementById('qCounter2').textContent = `שאלה ${qIndex+1} מתוך ${deck.length}`;
+  document.getElementById('progressFill2').style.width = `${pct}%`;
+  document.getElementById('revealedSentenceBox').innerHTML = formatSentenceHtml(q, q.a, 'filled-good');
+  renderTeamPickButtons();
+  document.getElementById('stepQuestion').classList.add('hidden');
+  document.getElementById('stepTeamSelect').classList.remove('hidden');
+  stepLocked = false;
+}
+
+function revealCorrectAnswer(){
+  if(stepLocked) return;
+  stepLocked = true;
+  const q = deck[qIndex];
+  document.querySelectorAll('.opt-btn').forEach((b, i)=>{
+    if(currentOpts[i] === q.a) b.classList.add('correct');
+    b.disabled = true;
+  });
+  document.getElementById('sentenceBox').innerHTML = formatSentenceHtml(q, q.a, 'filled-good');
+  const fb = document.getElementById('feedbackBanner');
+  fb.className = 'feedback-banner good';
+  fb.textContent = `✅ התשובה הנכונה: "${q.a}" — עוברים לבחירת הקבוצה...`;
+  fireConfetti(35);
+  clearTimers();
+  stepTimer = setTimeout(goToTeamSelectStep, 900);
 }
 
 function showQuestion(){
+  clearTimers();
+  stepLocked = false;
   if(qIndex >= deck.length){
     showEndScreen();
     return;
   }
-  answered = false;
   const q = deck[qIndex];
   currentOpts = shuffle(q.opts);
+  const pct = Math.round(((qIndex+1)/deck.length)*100);
+
   document.getElementById('gameArea').classList.remove('hidden');
   document.getElementById('endScreen').classList.add('hidden');
+  document.getElementById('stepQuestion').classList.remove('hidden');
+  document.getElementById('stepTeamSelect').classList.add('hidden');
+
   document.getElementById('qCounter').textContent = `שאלה ${qIndex+1} מתוך ${deck.length}`;
   document.getElementById('qCategory').textContent = `📚 ${q.cat} • ${q.opts.length} אפשרויות`;
-  document.getElementById('progressFill').style.width = `${Math.round(((qIndex+1)/deck.length)*100)}%`;
-  renderSentence('', '');
+  document.getElementById('progressFill').style.width = `${pct}%`;
+
+  document.getElementById('sentenceBox').innerHTML = formatSentenceHtml(q, '', '');
   const fb = document.getElementById('feedbackBanner');
   fb.className = 'feedback-banner';
   fb.textContent = '✨ לחצו על אפשרות התשובה הנכונה';
+
   const grid = document.getElementById('optionsGrid');
   grid.innerHTML = currentOpts.map((opt, idx)=>`
-    <button type="button" class="opt-btn" data-idx="${idx}" onclick="chooseOption(${idx})">${opt}</button>
+    <button type="button" class="opt-btn" onclick="chooseOption(${idx})">${opt}</button>
   `).join('');
-  document.getElementById('nextBtn').textContent = (qIndex === deck.length - 1) ? '🏆 הצג תוצאות' : '➡️ שאלה הבאה';
 }
 
 window.chooseOption = function(idx){
+  if(stepLocked) return;
   const q = deck[qIndex];
   const chosen = currentOpts[idx];
   const buttons = document.querySelectorAll('.opt-btn');
   const fb = document.getElementById('feedbackBanner');
   if(chosen === q.a){
-    buttons.forEach((b, i)=>{
-      b.classList.remove('wrong');
-      if(i === idx) b.classList.add('correct');
-      b.disabled = true;
-    });
-    renderSentence(chosen, 'filled-good');
-    fb.className = 'feedback-banner good';
-    fb.textContent = `🎉 נכון מאוד! המילה היא "${q.a}". לחצו על קבוצה לקבלת נקודה!`;
-    if(!answered) fireConfetti(55);
-    answered = true;
+    revealCorrectAnswer();
   } else {
     buttons[idx].classList.add('wrong');
     buttons[idx].disabled = true;
-    renderSentence(chosen, 'filled-bad');
+    document.getElementById('sentenceBox').innerHTML = formatSentenceHtml(q, chosen, 'filled-bad');
     fb.className = 'feedback-banner bad';
-    fb.textContent = `😅 לא בדיוק ("${chosen}"). נסו שוב או לחצו על "חשוף תשובה"!`;
+    fb.textContent = `😅 לא בדיוק ("${chosen}"). נסו שוב או לחצו על "הצג תשובה נכונה"!`;
   }
 };
 
-document.getElementById('revealBtn').addEventListener('click', ()=>{
-  const q = deck[qIndex];
-  const buttons = document.querySelectorAll('.opt-btn');
-  buttons.forEach((b, i)=>{
-    if(currentOpts[i] === q.a){
-      b.classList.add('reveal');
-    }
-    b.disabled = true;
-  });
-  renderSentence(q.a, 'filled-reveal');
-  const fb = document.getElementById('feedbackBanner');
-  fb.className = 'feedback-banner info';
-  fb.textContent = `💡 התשובה הנכונה היא: "${q.a}"`;
-  answered = true;
-});
-
-document.getElementById('nextBtn').addEventListener('click', ()=>{
-  qIndex++;
-  showQuestion();
-});
+document.getElementById('revealBtn').addEventListener('click', revealCorrectAnswer);
 
 function startNewGame(){
+  clearTimers();
   deck = shuffle(QUESTIONS);
   qIndex = 0;
   scores = Array.from({length: numTeams}, ()=>0);
   scoreHistory = [];
-  renderTeams();
+  renderScores();
   showQuestion();
 }
 
 document.getElementById('newGameBtn').addEventListener('click', startNewGame);
+document.getElementById('newGameBtn2').addEventListener('click', startNewGame);
 document.getElementById('playAgainBtn').addEventListener('click', startNewGame);
 
 function showEndScreen(){
@@ -471,7 +645,7 @@ function showEndScreen(){
 const projBtn = document.getElementById('projectorBtn');
 function applyProj(on){
   document.body.classList.toggle('projector', on);
-  projBtn.textContent = on ? '☀️ מצב רגיל' : '📽️ מצב מקרן';
+  projBtn.textContent = on ? '☀ מצב רגיל' : '📽 מצב מקרן';
   try{ localStorage.setItem(PROJ_KEY, on ? '1' : '0'); }catch(e){}
 }
 projBtn.addEventListener('click', ()=>applyProj(!document.body.classList.contains('projector')));
