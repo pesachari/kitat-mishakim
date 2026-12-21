@@ -45,7 +45,12 @@ body.projector .card{border-color:#334155;box-shadow:0 14px 36px rgba(0,0,0,.4)}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 h1,h2,h3{margin:0 0 6px}
 h1{font-size:clamp(1.45rem,3vh,1.85rem)}
-.subtitle{color:var(--muted);margin:0 0 12px;font-weight:600;font-size:clamp(.88rem,1.6vh,1rem)}
+.subtitle{
+  color:var(--muted);margin:0 0 12px;font-weight:600;font-size:clamp(.88rem,1.6vh,1rem);
+}
+.login-subtitle{
+  max-width:320px;margin:0 auto 14px;line-height:1.45;text-wrap:balance;
+}
 label{display:block;text-align:right;font-weight:800;margin:10px 0 4px}
 input,select,textarea{
   width:100%;padding:10px 14px;border:2px solid #cbd5e1;border-radius:14px;
@@ -154,7 +159,7 @@ body.projector .game-item{background:#0f172a}
   <section id="loginView" class="card login-wrap">
     <div class="hero-emoji">🎮</div>
     <h1>כיתת המשחקים</h1>
-    <p class="subtitle">פורטל משחקי כיתה שמח וצבעוני למורים — ללא צורך באימייל ✨</p>
+    <p class="subtitle login-subtitle">פורטל משחקי כיתה שמח וצבעוני למורים — ללא צורך בהרשמה באימייל ✨</p>
     <form id="loginForm">
       <label for="teacherName">👩‍🏫 שם המורה</label>
       <input id="teacherName" type="text" required placeholder="הקלידו את שמכם...">
@@ -211,13 +216,22 @@ const saveGames=d=>localStorage.setItem(GAMES_KEY,JSON.stringify(d));
 const getSession=()=>JSON.parse(localStorage.getItem(SESSION_KEY)||'null');
 
 function getBuiltInGames(subjectId){
+  const session=getSession();
+  const teams=(session && session.groups>=1 && session.groups<=10)?session.groups:2;
   if(subjectId==='english'){
-    const session=getSession();
-    const teams=(session && session.groups>=1 && session.groups<=10)?session.groups:2;
     return [{
+      icon:'🔤',
       title:'השלמת משפטים באנגלית',
       desc:'משפטים רנדומליים עם מילה חסרה, 3–5 אפשרויות בחירה וניקוד לפי צבעי קבוצות',
       url:`english-fill-blank.html?teams=${teams}`
+    }];
+  }
+  if(subjectId==='general'){
+    return [{
+      icon:'💡',
+      title:'טריוויה מתקדמת — חמשת המקצועות',
+      desc:'שילוב שאלות ממתמטיקה, אנגלית, עברית, מדעים והיסטוריה • רמת הקושי עולה כל 3 שאלות • 3 פסילות והקבוצה נפסלת • שאלות בונוס להחזרת פסילה',
+      url:`general-trivia.html?teams=${teams}`
     }];
   }
   return [];
@@ -238,7 +252,9 @@ function renderSubjects(){
 }
 
 function openSubject(id){
-  activeSubject=SUBJECTS.find(s=>s.id===id);
+  const found=SUBJECTS.find(s=>s.id===id);
+  if(!found) return;
+  activeSubject=found;
   document.getElementById('subjectsGrid').classList.add('hidden');
   document.getElementById('subjectPanel').classList.remove('hidden');
   document.getElementById('panelTitle').textContent=`${activeSubject.icon} ${activeSubject.name}`;
@@ -255,7 +271,7 @@ function renderGames(){
       <div class="featured-game">
         <div class="featured-info">
           <span class="featured-tag">⭐ משחק מובנה ומומלץ</span>
-          <h3>🔤 ${esc(g.title)}</h3>
+          <h3>${esc(g.icon||'🎮')} ${esc(g.title)}</h3>
           <p>${esc(g.desc)}</p>
         </div>
         <a class="btn-link play-now" href="${esc(g.url)}">▶ התחל משחק</a>
@@ -310,7 +326,14 @@ projBtn.addEventListener('click',()=>applyProj(!document.body.classList.contains
 applyProj(localStorage.getItem(PROJ_KEY)==='1');
 
 const existing=getSession();
-if(existing)showDashboard(existing);
+if(existing){
+  showDashboard(existing);
+  const params=new URLSearchParams(window.location.search);
+  const subjectParam=params.get('subject');
+  if(subjectParam && SUBJECTS.some(s=>s.id===subjectParam)){
+    openSubject(subjectParam);
+  }
+}
 </script>
 </body>
 </html>
