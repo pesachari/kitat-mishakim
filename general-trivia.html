@@ -58,17 +58,17 @@ body.projector .correct-answer-reveal{background:#064e3b;color:#dcfce7;border-co
 .topbar{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
   background:rgba(255,255,255,.92);border:1px solid var(--border);
-  border-radius:16px;padding:7px 12px;box-shadow:0 4px 12px rgba(15,23,42,.06);flex-shrink:0;
+  border-radius:16px;padding:7px 12px;padding-left:195px;box-shadow:0 4px 12px rgba(15,23,42,.06);flex-shrink:0;
 }
 .title-group{display:flex;align-items:center;gap:10px;min-width:0}
 .back-btn{
-  display:inline-flex;align-items:center;gap:5px;text-decoration:none;
-  background:#f1f5f9;color:#1e293b;border:1px solid var(--border);
-  border-radius:11px;padding:6px 11px;font-weight:700;font-size:.88rem;white-space:nowrap;
+  position: fixed; top: 12px; left: 12px; z-index: 9999; display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 999px; background: linear-gradient(135deg, #e11d48, #db2777); color: #ffffff !important; font-weight: 800; font-size: 15px; text-decoration: none; border: 2px solid #ffffff; box-shadow: 0 6px 18px rgba(225, 29, 72, 0.45); white-space: nowrap; transition: transform .15s ease;
+  
+  
   transition:background .15s;
 }
-body.projector .back-btn{background:#0f172a;color:#f8fafc;border-color:#475569}
-.back-btn:hover{background:#e2e8f0}
+body.projector .back-btn{background:linear-gradient(135deg, #e11d48, #db2777);color:#ffffff !important;border-color:#ffffff}
+.back-btn:hover{transform:scale(1.04)}
 .game-title{margin:0;font-size:clamp(1rem,2vw,1.35rem);font-weight:800;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .subtitle{font-size:.78rem;color:var(--muted);font-weight:600}
 
@@ -140,7 +140,7 @@ body.projector .meta-pill{background:#0f172a;border-color:#475569}
 .q-box{
   background:linear-gradient(135deg,#fff1f2,#f0f9ff);
   border:2px solid #fda4af;border-radius:18px;
-  padding:14px 18px;text-align:center;
+  padding:14px 18px;text-align:center;direction:rtl;unicode-bidi:isolate;
   font-size:clamp(1.2rem,2.7vw,1.95rem);font-weight:800;line-height:1.35;
   box-shadow:0 4px 14px rgba(15,23,42,.05);flex-shrink:0;
 }
@@ -302,7 +302,7 @@ body.projector .modal-box p{color:#cbd5e1}
 <div class="app">
   <header class="topbar">
     <div class="title-group">
-      <a class="back-btn" href="index.html?subject=general">← חזרה</a>
+      <a class="back-btn" href="index.html?subject=general">↩ חזרה למשחקים</a>
       <div>
         <h1 class="game-title">טריוויה מתקדמת — חמשת המקצועות</h1>
         <div class="subtitle">שאלות ברמות קושי עולות (כיתות א'–ח') • בחירה חד-פעמית לכל שאלה</div>
@@ -626,7 +626,7 @@ function drawNextQuestion(){
   return null;
 }
 
-function showEndScreen(reason){
+function formatPoints(n){ return n === 1 ? 'נקודה אחת' : n + ' נקודות'; } function showEndScreen(reason){
   if(endGameTimer){ clearTimeout(endGameTimer); endGameTimer = null; }
   gameViewEl.style.display = 'none';
   endScreenEl.classList.add('show');
@@ -648,12 +648,12 @@ function showEndScreen(reason){
     endSubtitleEl.textContent = `${best.name} שרדה אחרונה ללא הדחה וניצחה במשחק!`;
   } else if(active.length === 0){
     endTitleEl.textContent = '💥 כל הקבוצות הודחו!';
-    endSubtitleEl.textContent = `${reason} • מובילה: ${best.name} עם ${best.score} נקודות`;
+    endSubtitleEl.textContent = `${reason} • מובילה: ${best.name} עם ${formatPoints(best.score)}`;
   } else {
     endTitleEl.textContent = '🏆 כל השאלות הסתיימו!';
-    endSubtitleEl.textContent = `${reason} • מובילה: ${best.name} עם ${best.score} נקודות`;
+    endSubtitleEl.textContent = `${reason} • מובילה: ${best.name} עם ${formatPoints(best.score)}`;
   }
-  const winnerHtml = `<div class="winner-hero" style="border-color:${best.color}"><div class="winner-crown">🥇 מקום ראשון — המנצחת!</div><div class="winner-name"><span class="winner-dot" style="background:${best.color}"></span><span>${best.name}</span></div>${isLastStanding ? '<div class="winner-badge">👑 נשארה אחרונה ללא הדחה</div>' : ''}<div class="winner-stats"><span class="stat-score">⭐ ${best.score} נקודות</span><span class="stat-strikes">❌ ${best.strikes}/${MAX_STRIKES} פסילות</span></div></div>`;
+  const winnerHtml = `<div class="winner-hero" style="border-color:${best.color}"><div class="winner-crown">🥇 מקום ראשון — המנצחת!</div><div class="winner-name"><span class="winner-dot" style="background:${best.color}"></span><span>${best.name}</span></div>${isLastStanding ? '<div class="winner-badge">👑 נשארה אחרונה ללא הדחה</div>' : ''}<div class="winner-stats"><span class="stat-score">⭐ ${formatPoints(best.score)}</span><span class="stat-strikes">❌ ${best.strikes}/${MAX_STRIKES} פסילות</span></div></div>`;
   const othersHtml = others.length ? `<div class="ranking-grid">${others.map((t, i) => { const place = i + 2; const medal = place === 2 ? '🥈' : place === 3 ? '🥉' : '#' + place; return `<div class="rank-card" style="border-right:5px solid ${t.color}"><div class="rank-main"><div class="rank-pos">${medal}</div><div class="rank-info"><div class="rank-name"><span class="team-dot" style="background:${t.color}"></span><span>${t.name}</span></div><div class="rank-stats"><span>⭐ ${t.score}</span><span>❌ ${t.strikes}/${MAX_STRIKES}</span></div></div></div><span class="rank-status ${t.eliminated ? '' : 'active'}">${t.eliminated ? 'הודחה' : 'פעילה'}</span></div>`; }).join('')}</div>` : '';
   podiumEl.innerHTML = winnerHtml + othersHtml;
   podiumEl.style.display = 'flex';
@@ -700,7 +700,7 @@ function loadQuestion(){
   correctRevealEl.style.display = 'none';
 
   subjectBadgeEl.textContent = currentQuestion.subject;
-  qBoxEl.innerHTML = currentQuestion.q;
+  qBoxEl.innerHTML = currentQuestion.q.replace(/<span dir="ltr"([^>]*)>(.*?)<\/span>/g, '<bdi dir="ltr"$1>$2</bdi>').replace(/\?/g, '&rlm;?');
   renderLevelStatus();
 
   optionsGridEl.innerHTML = currentQuestion.opts.map((opt, idx) => `
