@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>מה התפקיד בטבע? 🌍</title>
+<title>מה התפקידים בטבע? 🌍</title>
 <style>
 :root{
   --bg-1:#e0f2fe;--bg-2:#dcfce7;--bg-3:#fef9c3;
@@ -29,16 +29,15 @@ body{
 }
 body.projector{
   --card:#132033;--text:#f8fafc;--muted:#cbd5e1;--border:#334155;
-  --ok-bg:rgba(22,163,74,.24);--bad-bg:rgba(220,38,38,.24);
   background:
     radial-gradient(circle at 12% 12%,rgba(14,165,233,.22),transparent 36%),
     radial-gradient(circle at 90% 85%,rgba(16,185,129,.22),transparent 38%),
     linear-gradient(135deg,#07131d 0%,#0c1f2e 55%,#0b1a23 100%);
 }
 .app{
-  height:100%;max-width:1280px;margin:0 auto;
-  padding:clamp(8px,1.4vh,14px) clamp(10px,1.6vw,18px);
-  display:flex;flex-direction:column;gap:clamp(8px,1.2vh,12px);
+  height:100%;max-width:1320px;margin:0 auto;
+  padding:clamp(6px,1.2vh,12px) clamp(10px,1.6vw,18px);
+  display:flex;flex-direction:column;gap:clamp(6px,1vh,10px);
 }
 .card{
   background:var(--card);border:2px solid rgba(255,255,255,.82);
@@ -48,24 +47,24 @@ body.projector .card{border-color:#263b52;box-shadow:0 14px 36px rgba(0,0,0,.45)
 
 /* Topbar */
 .topbar{
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-  padding:clamp(6px,1vh,10px) clamp(10px,1.4vw,16px);flex-wrap:wrap;flex-shrink:0;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:clamp(5px,.9vh,9px) clamp(10px,1.4vw,16px);flex-wrap:wrap;flex-shrink:0;
 }
 .brand{display:flex;align-items:center;gap:10px}
 .brand-icon{
-  width:clamp(38px,5.2vh,46px);height:clamp(38px,5.2vh,46px);border-radius:14px;
-  display:grid;place-items:center;font-size:clamp(1.3rem,2.5vh,1.65rem);
+  width:clamp(36px,4.8vh,44px);height:clamp(36px,4.8vh,44px);border-radius:14px;
+  display:grid;place-items:center;font-size:clamp(1.25rem,2.4vh,1.6rem);
   background:linear-gradient(135deg,#38bdf8,#10b981);box-shadow:0 5px 14px rgba(16,185,129,.3);
 }
-.brand h1{margin:0;font-size:clamp(1.1rem,2.3vh,1.42rem);line-height:1.1}
-.brand-sub{font-size:clamp(.75rem,1.35vh,.86rem);color:var(--muted);font-weight:700;margin-top:2px}
+.brand h1{margin:0;font-size:clamp(1.05rem,2.2vh,1.38rem);line-height:1.1}
+.brand-sub{font-size:clamp(.72rem,1.3vh,.84rem);color:var(--muted);font-weight:700;margin-top:1px}
 .controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
 button,a.btn{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   border:none;border-radius:13px;cursor:pointer;text-decoration:none;font-family:inherit;
-  font-weight:800;font-size:clamp(.78rem,1.4vh,.9rem);
-  padding:clamp(6px,1vh,9px) clamp(10px,1.2vw,14px);
+  font-weight:800;font-size:clamp(.76rem,1.35vh,.88rem);
+  padding:clamp(5px,.9vh,8px) clamp(9px,1.1vw,13px);
   color:#fff;background:linear-gradient(135deg,#0d9488,#0284c7);
   box-shadow:0 4px 12px rgba(2,132,199,.22);
   transition:transform .14s,filter .14s,opacity .14s,box-shadow .14s;
@@ -81,14 +80,19 @@ body.projector button.secondary,body.projector a.btn.secondary{
   background:#0f1c2e;color:#f8fafc;border-color:#334155;
 }
 button.warn{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 4px 12px rgba(217,119,6,.24)}
-.icon-btn{padding:clamp(6px,1vh,9px) clamp(8px,1vw,11px)}
+button.reveal-btn{
+  background:rgba(15,23,42,.72);color:#fff;border:2px solid rgba(255,255,255,.55);
+  backdrop-filter:blur(8px);box-shadow:0 6px 18px rgba(15,23,42,.3);
+}
+button.reveal-btn:hover:not(:disabled){background:rgba(15,23,42,.88)}
+.icon-btn{padding:clamp(5px,.9vh,8px) clamp(8px,1vw,11px)}
 .svg-ico{width:17px;height:17px;display:block}
 
 /* Team setup pill */
 .team-select-wrap{
   display:inline-flex;align-items:center;gap:5px;
   background:rgba(241,245,249,.92);border:2px solid #cbd5e1;border-radius:13px;
-  padding:3px 9px;font-size:clamp(.76rem,1.35vh,.86rem);font-weight:800;color:#0f172a;
+  padding:2px 8px;font-size:clamp(.75rem,1.3vh,.85rem);font-weight:800;color:#0f172a;
 }
 body.projector .team-select-wrap{background:#0f1c2e;border-color:#334155;color:#f8fafc}
 .team-select-wrap select{
@@ -101,152 +105,206 @@ body.projector .team-select-wrap select option{background:#0f172a;color:#f8fafc}
 .turn-banner{
   flex-shrink:0;
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:clamp(7px,1.2vh,11px) clamp(14px,2vw,20px);
-  border-radius:18px;color:#fff;font-weight:900;
+  padding:clamp(6px,1vh,10px) clamp(14px,2vw,20px);
+  border-radius:16px;color:#fff;font-weight:900;
   box-shadow:0 8px 20px rgba(15,23,42,.16);
   transition:background .25s ease,transform .2s ease;
 }
-.turn-main{display:flex;align-items:center;gap:10px;font-size:clamp(1.02rem,2.2vh,1.38rem)}
+.turn-main{display:flex;align-items:center;gap:10px;font-size:clamp(.98rem,2vh,1.3rem)}
 .turn-dot{
-  width:16px;height:16px;border-radius:50%;background:#fff;
+  width:14px;height:14px;border-radius:50%;background:#fff;
   box-shadow:0 0 0 4px rgba(255,255,255,.32);flex-shrink:0;
 }
 .turn-progress{
-  font-size:clamp(.82rem,1.55vh,.98rem);background:rgba(0,0,0,.2);
-  padding:4px 12px;border-radius:999px;font-weight:800;
+  font-size:clamp(.8rem,1.5vh,.94rem);background:rgba(0,0,0,.22);
+  padding:3px 12px;border-radius:999px;font-weight:800;
 }
 
 /* Scoreboard strip */
 .scoreboard{
-  flex-shrink:0;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px;
+  flex-shrink:0;display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;padding:1px 2px;
   scrollbar-width:none;justify-content:center;flex-wrap:wrap;
 }
 .scoreboard::-webkit-scrollbar{display:none}
 .team-chip{
   display:flex;align-items:center;gap:7px;
-  background:var(--card);border:2px solid var(--border);border-radius:14px;
-  padding:clamp(4px,.8vh,7px) clamp(9px,1.2vw,13px);
-  font-weight:800;font-size:clamp(.78rem,1.45vh,.94rem);
+  background:var(--card);border:2px solid var(--border);border-radius:13px;
+  padding:clamp(3px,.7vh,6px) clamp(8px,1.1vw,12px);
+  font-weight:800;font-size:clamp(.76rem,1.38vh,.92rem);
   transition:transform .18s,border-color .18s,box-shadow .18s;
-  min-width:105px;justify-content:space-between;
+  min-width:100px;justify-content:space-between;
 }
 .team-chip.active{
   border-color:var(--tcolor);transform:scale(1.05);
   box-shadow:0 0 0 3px var(--tsoft),0 6px 14px rgba(15,23,42,.12);
 }
 .chip-left{display:flex;align-items:center;gap:6px}
-.chip-dot{width:11px;height:11px;border-radius:50%;background:var(--tcolor);flex-shrink:0}
+.chip-dot{width:10px;height:10px;border-radius:50%;background:var(--tcolor);flex-shrink:0}
 .chip-score{
-  background:var(--tcolor);color:#fff;border-radius:9px;
-  padding:1px 8px;font-size:clamp(.8rem,1.5vh,.95rem);font-weight:900;min-width:26px;text-align:center;
+  background:var(--tcolor);color:#fff;border-radius:8px;
+  padding:1px 8px;font-size:clamp(.78rem,1.45vh,.92rem);font-weight:900;min-width:24px;text-align:center;
 }
 
-/* Main game stage */
+/* Main game stage with full-bleed photo background */
 .stage{
   flex:1;min-height:0;
   display:flex;flex-direction:column;justify-content:space-between;
-  padding:clamp(10px,1.8vh,18px) clamp(14px,2.2vw,26px);
+  padding:clamp(14px,2.2vh,24px) clamp(16px,2.6vw,34px);
   position:relative;overflow:hidden;
+  border-radius:24px;
+  background-color:#0f172a;
+  background-size:cover;
+  background-position:center;
+  border:none;
+  box-shadow:0 18px 44px rgba(15,23,42,.28);
+  transition:background-image .35s ease;
 }
+.stage::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(
+    180deg,
+    rgba(15,23,42,0.48) 0%,
+    rgba(15,23,42,0.22) 52%,
+    rgba(15,23,42,0.46) 100%
+  );
+}
+body.projector .stage::before{
+  background:linear-gradient(
+    180deg,
+    rgba(15,23,42,0.54) 0%,
+    rgba(15,23,42,0.28) 52%,
+    rgba(15,23,42,0.54) 100%
+  );
+}
+.stage > *{position:relative;z-index:2}
+
 .question-area{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;gap:clamp(4px,1vh,10px);flex-shrink:0;
+  text-align:center;gap:clamp(6px,1vh,10px);flex-shrink:0;
 }
-.emoji-badge{
-  width:clamp(68px,11vh,104px);height:clamp(68px,11vh,104px);
-  border-radius:26px;display:grid;place-items:center;
-  font-size:clamp(2.6rem,6.2vh,4.2rem);
-  background:linear-gradient(135deg,#fef9c3,#e0f2fe);
-  border:3px solid rgba(255,255,255,.95);
-  box-shadow:0 8px 22px rgba(14,165,233,.20);
-  animation:popIn .35s ease;
-}
-body.projector .emoji-badge{
-  background:linear-gradient(135deg,#1e3a5f,#134e4a);border-color:#38bdf8;
-}
-@keyframes popIn{0%{transform:scale(.75);opacity:0}100%{transform:scale(1);opacity:1}}
-.q-meta{
-  font-size:clamp(.78rem,1.45vh,.9rem);font-weight:800;color:var(--nature-d);
-  background:rgba(16,185,129,.14);padding:3px 12px;border-radius:999px;
-}
-body.projector .q-meta{color:#6ee7b7;background:rgba(16,185,129,.2)}
 .q-text{
-  margin:0;font-size:clamp(1.3rem,3.1vh,2.1rem);font-weight:900;line-height:1.2;
+  margin:0;
+  font-size:clamp(1.55rem,3.6vh,2.55rem);
+  font-weight:900;line-height:1.18;
+  color:#ffffff;
+  text-shadow:0 4px 16px rgba(15,23,42,0.72),0 1px 4px rgba(15,23,42,0.85);
 }
-.q-highlight{color:var(--accent)}
-body.projector .q-highlight{color:#7dd3fc}
+.q-highlight{
+  color:#fde047;
+  text-shadow:0 4px 18px rgba(15,23,42,0.78);
+}
+.q-badge-row{
+  display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;
+}
+.q-meta{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:clamp(.88rem,1.75vh,1.08rem);font-weight:900;
+  color:#ffffff;
+  background:rgba(15,23,42,0.56);
+  border:2px solid rgba(255,255,255,0.42);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  padding:5px 16px;border-radius:999px;
+  text-shadow:0 2px 8px rgba(15,23,42,0.65);
+  box-shadow:0 6px 18px rgba(15,23,42,0.22);
+}
+.q-meta.done{
+  background:rgba(22,163,74,0.86);border-color:rgba(220,252,231,0.8);
+}
 
-/* Options grid */
+/* Floating Glass Answer Cards */
 .options-grid{
-  display:grid;gap:clamp(8px,1.4vh,14px);
-  margin:clamp(6px,1.2vh,12px) 0;
+  display:grid;gap:clamp(10px,1.6vh,16px);
+  margin:clamp(8px,1.4vh,14px) auto;
+  width:100%;max-width:1080px;
   flex:1;min-height:0;align-content:center;
 }
-.options-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .options-grid.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .options-grid.cols-5{grid-template-columns:repeat(6,minmax(0,1fr))}
 .options-grid.cols-5 .opt-btn{grid-column:span 2}
 .options-grid.cols-5 .opt-btn:nth-child(4){grid-column:2 / span 2}
 .options-grid.cols-5 .opt-btn:nth-child(5){grid-column:4 / span 2}
+.options-grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
 
 .opt-btn{
-  background:var(--card);color:var(--text);
-  border:3px solid var(--border);border-radius:18px;
-  padding:clamp(10px,2vh,18px) clamp(12px,1.6vw,18px);
-  font-size:clamp(.98rem,2.1vh,1.32rem);font-weight:800;line-height:1.25;
-  box-shadow:0 5px 14px rgba(15,23,42,.07);
-  min-height:clamp(58px,9.5vh,92px);
-  display:flex;align-items:center;justify-content:center;text-align:center;gap:10px;
+  background:rgba(255,255,255,0.86);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  color:#0f172a;
+  border:3px solid rgba(255,255,255,0.92);
+  border-radius:18px;
+  padding:clamp(12px,2.2vh,20px) clamp(14px,1.8vw,20px);
+  font-size:clamp(1.02rem,2.2vh,1.38rem);font-weight:800;line-height:1.28;
+  box-shadow:0 10px 26px rgba(15,23,42,0.28);
+  min-height:clamp(64px,10.5vh,98px);
+  display:flex;align-items:center;justify-content:center;text-align:center;gap:11px;
   white-space:normal;cursor:pointer;
+  transition:transform .16s ease,background .16s ease,border-color .16s ease,box-shadow .16s ease;
 }
 .opt-letter{
-  flex-shrink:0;width:clamp(26px,3.8vh,34px);height:clamp(26px,3.8vh,34px);
-  border-radius:10px;display:grid;place-items:center;
-  background:#e0f2fe;color:#0369a1;font-weight:900;font-size:clamp(.82rem,1.6vh,1rem);
+  flex-shrink:0;width:clamp(28px,4vh,36px);height:clamp(28px,4vh,36px);
+  border-radius:11px;display:grid;place-items:center;
+  background:rgba(14,165,233,0.18);color:#0369a1;
+  font-weight:900;font-size:clamp(.86rem,1.65vh,1.05rem);
 }
-body.projector .opt-letter{background:#1e3a5f;color:#bae6fd}
 .opt-btn:hover:not(:disabled){
-  border-color:#0ea5e9;background:#f0f9ff;transform:translateY(-2px);
-  box-shadow:0 10px 22px rgba(14,165,233,.18);filter:none;
+  background:rgba(255,255,255,0.96);
+  border-color:#38bdf8;
+  transform:translateY(-3px) scale(1.015);
+  box-shadow:0 14px 32px rgba(15,23,42,0.34);
+  filter:none;
 }
-body.projector .opt-btn:hover:not(:disabled){background:#1b2f48;border-color:#38bdf8}
-.opt-btn:disabled{opacity:.92;cursor:default}
+.opt-btn:disabled{opacity:.96;cursor:default}
 .opt-btn.correct{
-  background:var(--ok-bg)!important;border-color:var(--ok)!important;color:#14532d!important;
-  box-shadow:0 0 0 3px rgba(22,163,74,.25)!important;
+  background:#dcfce7 !important;
+  border-color:#16a34a !important;
+  color:#14532d !important;
+  box-shadow:0 0 0 4px rgba(22,163,74,0.34),0 12px 28px rgba(15,23,42,0.28) !important;
 }
-body.projector .opt-btn.correct{color:#bbf7d0!important}
-.opt-btn.correct .opt-letter{background:var(--ok);color:#fff}
+.opt-btn.correct .opt-letter{background:#16a34a;color:#fff}
 .opt-btn.wrong{
-  background:var(--bad-bg)!important;border-color:var(--bad)!important;color:#7f1d1d!important;
-  box-shadow:0 0 0 3px rgba(220,38,38,.22)!important;
+  background:#fee2e2 !important;
+  border-color:#dc2626 !important;
+  color:#7f1d1d !important;
+  box-shadow:0 0 0 4px rgba(220,38,38,0.28),0 12px 28px rgba(15,23,42,0.28) !important;
 }
-body.projector .opt-btn.wrong{color:#fecaca!important}
-.opt-btn.wrong .opt-letter{background:var(--bad);color:#fff}
-.opt-btn.dimmed{opacity:.52!important}
+.opt-btn.wrong .opt-letter{background:#dc2626;color:#fff}
+.opt-btn.missed{
+  background:rgba(220,252,231,0.92) !important;
+  border-color:#16a34a !important;
+  border-style:dashed !important;
+  color:#14532d !important;
+}
+.opt-btn.missed .opt-letter{background:#16a34a;color:#fff}
+.opt-btn.dimmed{opacity:.58 !important}
 
-/* Explanation footer */
+/* Floating bottom bar */
 .feedback-bar{
-  flex-shrink:0;min-height:clamp(54px,8.5vh,78px);
+  flex-shrink:0;min-height:clamp(54px,8.5vh,76px);
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  border-radius:16px;padding:clamp(8px,1.2vh,12px) clamp(12px,1.8vw,18px);
-  border:2px solid transparent;transition:all .2s ease;
+  border-radius:18px;padding:clamp(8px,1.2vh,12px) clamp(14px,2vw,22px);
+  background:rgba(15,23,42,0.58);
+  border:2px solid rgba(255,255,255,0.28);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  color:#f8fafc;
+  box-shadow:0 10px 26px rgba(15,23,42,0.28);
+  transition:all .22s ease;
 }
-.feedback-bar.idle{
-  background:rgba(14,165,233,.08);border-color:rgba(14,165,233,.18);
-  justify-content:center;color:var(--muted);font-weight:700;font-size:clamp(.88rem,1.65vh,1.02rem);
+.feedback-bar.is-done{
+  background:rgba(255,255,255,0.92);
+  border-color:#16a34a;
+  color:#0f172a;
 }
-.feedback-bar.is-ok{background:var(--ok-bg);border-color:#4ade80;color:#14532d}
-.feedback-bar.is-bad{background:var(--bad-bg);border-color:#f87171;color:#7f1d1d}
-body.projector .feedback-bar.is-ok{color:#dcfce7}
-body.projector .feedback-bar.is-bad{color:#fee2e2}
 .fb-text{flex:1;min-width:0}
-.fb-title{font-weight:900;font-size:clamp(.95rem,1.9vh,1.16rem);margin-bottom:2px}
-.fb-exp{font-weight:600;font-size:clamp(.84rem,1.58vh,1rem);line-height:1.3}
+.fb-title{font-weight:900;font-size:clamp(.96rem,1.9vh,1.18rem);margin-bottom:2px}
+.feedback-bar.is-done .fb-title{color:#15803d}
+.fb-exp{font-weight:700;font-size:clamp(.86rem,1.6vh,1.02rem);line-height:1.32}
+.idle-hint{font-weight:700;font-size:clamp(.88rem,1.65vh,1.04rem);color:#f8fafc;text-shadow:0 1px 6px rgba(15,23,42,.5)}
 .next-btn{
   background:linear-gradient(135deg,#16a34a,#0d9488);
-  font-size:clamp(.92rem,1.8vh,1.1rem);padding:clamp(9px,1.4vh,12px) clamp(16px,2vw,24px);
-  box-shadow:0 6px 16px rgba(13,148,136,.32);flex-shrink:0;
+  font-size:clamp(.92rem,1.8vh,1.12rem);padding:clamp(9px,1.4vh,12px) clamp(16px,2vw,26px);
+  box-shadow:0 6px 18px rgba(13,148,136,.38);flex-shrink:0;
 }
 
 /* End screen */
@@ -279,7 +337,7 @@ body.projector .feedback-bar.is-bad{color:#fee2e2}
 
 /* Modal */
 .modal-backdrop{
-  position:fixed;inset:0;background:rgba(15,23,42,.52);backdrop-filter:blur(4px);
+  position:fixed;inset:0;background:rgba(15,23,42,.56);backdrop-filter:blur(4px);
   display:grid;place-items:center;z-index:50;padding:16px;
 }
 .modal{
@@ -287,17 +345,18 @@ body.projector .feedback-bar.is-bad{color:#fee2e2}
   border-radius:24px;max-width:420px;width:100%;padding:24px;text-align:center;
   box-shadow:0 20px 50px rgba(0,0,0,.28);animation:popIn .2s ease;
 }
+@keyframes popIn{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
 .modal h2{margin:0 0 8px;font-size:1.45rem}
 .modal p{margin:0 0 18px;color:var(--muted);font-weight:600;line-height:1.45}
 .modal-actions{display:flex;gap:10px;justify-content:center}
 
 /* Toast */
 .toast{
-  position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(20px);
-  background:#0f172a;color:#fff;padding:10px 20px;border-radius:999px;
-  font-weight:800;font-size:.92rem;opacity:0;pointer-events:none;
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:#0f172a;color:#fff;padding:10px 22px;border-radius:999px;
+  font-weight:800;font-size:.94rem;opacity:0;pointer-events:none;
   transition:opacity .22s ease,transform .22s ease;z-index:60;
-  box-shadow:0 10px 24px rgba(0,0,0,.25);
+  box-shadow:0 10px 24px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.15);
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -307,7 +366,7 @@ body.projector .feedback-bar.is-bad{color:#fee2e2}
 }
 
 .hidden{display:none!important}
-@media(max-width:700px){
+@media(max-width:740px){
   html,body{height:auto;min-height:100dvh;overflow:auto}
   .options-grid.cols-3,.options-grid.cols-4,.options-grid.cols-5{grid-template-columns:1fr}
   .options-grid.cols-5 .opt-btn,.options-grid.cols-5 .opt-btn:nth-child(4),.options-grid.cols-5 .opt-btn:nth-child(5){grid-column:span 1}
@@ -323,8 +382,8 @@ body.projector .feedback-bar.is-bad{color:#fee2e2}
     <div class="brand">
       <div class="brand-icon">🌍</div>
       <div>
-        <h1>מה התפקיד בטבע?</h1>
-        <div class="brand-sub">משחק מדעים כיתתי בתורות לפי קבוצות</div>
+        <h1>מה התפקידים בטבע?</h1>
+        <div class="brand-sub">משחק מדעים כיתתי בתורות — מצאו את כל התשובות הנכונות</div>
       </div>
     </div>
     <div class="controls">
@@ -349,33 +408,37 @@ body.projector .feedback-bar.is-bad{color:#fee2e2}
       <span class="turn-dot"></span>
       <span id="turnText">תורה של קבוצה 1 (כתום)</span>
     </div>
-    <div id="progressBadge" class="turn-progress">שאלה 1 מתוך 22</div>
+    <div id="progressBadge" class="turn-progress">שאלה 1 מתוך 12</div>
   </div>
 
   <div id="scoreboard" class="scoreboard"></div>
 
-  <main id="gameStage" class="stage card">
+  <main id="gameStage" class="stage">
     <div class="question-area">
-      <div id="qEmoji" class="emoji-badge">☀️</div>
-      <div id="qMeta" class="q-meta">בחרו את התפקיד הנכון בטבע</div>
-      <h2 id="qText" class="q-text">מה התפקיד של <span class="q-highlight">השמש</span> בטבע?</h2>
+      <h2 id="qText" class="q-text">מה התפקידים של <span class="q-highlight">השמש</span> בטבע?</h2>
+      <div class="q-badge-row">
+        <div id="qMeta" class="q-meta">נותרו עוד 3 תשובות נכונות</div>
+      </div>
     </div>
 
-    <div id="optionsGrid" class="options-grid cols-3"></div>
+    <div id="optionsGrid" class="options-grid cols-5"></div>
 
-    <div id="feedbackBar" class="feedback-bar idle">
-      <span id="idleHint">בחרו תשובה אחת כדי לגלות את ההסבר המדעי!</span>
+    <div id="feedbackBar" class="feedback-bar">
+      <span id="idleHint" class="idle-hint">בחרו תשובה נכונה כדי לזכות בנקודה!</span>
       <div id="fbContent" class="fb-text hidden">
         <div id="fbTitle" class="fb-title"></div>
         <div id="fbExp" class="fb-exp"></div>
       </div>
-      <button type="button" id="nextTurnBtn" class="next-btn hidden">⬅ התור הבא</button>
+      <div style="display:flex;gap:8px;flex-shrink:0;align-items:center">
+        <button type="button" id="revealBtn" class="reveal-btn">👁 חשוף תשובות וסיים שאלה</button>
+        <button type="button" id="nextQuestionBtn" class="next-btn hidden">⬅ לשאלה הבאה</button>
+      </div>
     </div>
   </main>
 
   <section id="endScreen" class="end-screen card hidden">
     <div class="end-trophy">🏆</div>
-    <h2 class="end-title">כל הכבוד! סיימנו את כל השאלות!</h2>
+    <h2 class="end-title">כל הכבוד! סיימנו את כל 12 השאלות!</h2>
     <div id="winnerBanner" class="end-winner"></div>
     <div id="rankingList" class="ranking-list"></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
@@ -400,553 +463,587 @@ body.projector .feedback-bar.is-bad{color:#fee2e2}
 
 <script>
 const TEAM_PALETTE = [
-  { name:'כתום', hex:'#f97316', soft:'rgba(249,115,22,.22)' },
-  { name:'כחול', hex:'#2563eb', soft:'rgba(37,99,235,.22)' },
-  { name:'ירוק', hex:'#16a34a', soft:'rgba(22,163,74,.22)' },
-  { name:'סגול', hex:'#9333ea', soft:'rgba(147,51,234,.22)' },
-  { name:'אדום', hex:'#ef4444', soft:'rgba(239,68,68,.22)' },
-  { name:'תכלת', hex:'#0891b2', soft:'rgba(8,145,178,.22)' },
-  { name:'ורוד', hex:'#ec4899', soft:'rgba(236,72,153,.22)' },
-  { name:'ענבר', hex:'#d97706', soft:'rgba(217,119,6,.22)' },
-  { name:'טורקיז', hex:'#14b8a6', soft:'rgba(20,184,166,.22)' },
-  { name:'אינדיגו', hex:'#4f46e5', soft:'rgba(79,70,229,.22)' }
+  { name:'כתום', hex:'#f97316', soft:'rgba(249,115,22,.24)' },
+  { name:'כחול', hex:'#2563eb', soft:'rgba(37,99,235,.24)' },
+  { name:'ירוק', hex:'#16a34a', soft:'rgba(22,163,74,.24)' },
+  { name:'סגול', hex:'#9333ea', soft:'rgba(147,51,234,.24)' },
+  { name:'אדום', hex:'#ef4444', soft:'rgba(239,68,68,.24)' },
+  { name:'תכלת', hex:'#0891b2', soft:'rgba(8,145,178,.24)' },
+  { name:'ורוד', hex:'#ec4899', soft:'rgba(236,72,153,.24)' },
+  { name:'ענבר', hex:'#d97706', soft:'rgba(217,119,6,.24)' },
+  { name:'טורקיז', hex:'#14b8a6', soft:'rgba(20,184,166,.24)' },
+  { name:'אינדיגו', hex:'#4f46e5', soft:'rgba(79,70,229,.24)' }
 ];
 
 const QUESTIONS = [
   {
-    id:'sun', subject:'השמש', emoji:'☀️',
-    correct:'חימום כדור הארץ ומתן אור ואנרגיה לחיים',
-    wrong:['להיות אדומה או סגולה בשמיים','לטגן ביצים על המדרכה בקיץ'],
-    explanation:'השמש היא מקור האור והחום המרכזי של כדור הארץ. בלעדיה היה קר וחשוך מדי לחיים, וצמחים לא היו יכולים לייצר מזון.'
+    id:'sun', subject:'השמש', image:'sun.jpg',
+    correct:[
+      'מחממת את כדור הארץ ושומרת על טמפרטורה שמתאימה לחיים',
+      'מספקת אור ואנרגיה לצמחים כדי לייצר מזון',
+      'מניעה את מחזור המים באמצעות אידוי מים מהים ומהאגמים'
+    ],
+    wrong:[
+      'לצבוע את הים בסגול זוהר כל סוף שבוע',
+      'לטגן ביצים אוטומטית על המדרכה בקיץ'
+    ],
+    explanation:'השמש היא מקור האור והחום המרכזי של כדור הארץ: היא מאפשרת לצמחים לבצע פוטוסינתזה, שומרת על חום ומניעה את מחזור המים.'
   },
   {
-    id:'oxygen', subject:'חמצן', emoji:'💨',
-    correct:'לאפשר לבני אדם ולבעלי חיים לנשום ולהפיק אנרגיה',
-    wrong:['לגרום לשיער לעוף בפוזה מגניבה','לצבוע את הים בכחול זוהר','להשמיע שריקות בחלונות פתוחים'],
-    explanation:'הגוף שלנו משתמש בחמצן שבאוויר כדי לפרק את המזון ולהפיק אנרגיה שמאפשרת לנו לרוץ, לחשוב ולחיות.'
+    id:'tree', subject:'עצים', image:'tree.jpg',
+    correct:[
+      'קולטים פחמן דו-חמצני ומשחררים חמצן לאוויר',
+      'נותנים צל, מזון ובית לציפורים, חרקים ובעלי חיים',
+      'שורשי העצים מחזיקים את האדמה ומונעים סחף'
+    ],
+    wrong:[
+      'להסתיר את הירח כשהוא רוצה לישון',
+      'לגדל שוקולד ודגני בוקר על הענפים'
+    ],
+    explanation:'עצים הם הריאות הירוקות של העולם: הם מייצרים חמצן, יוצרים סביבת חיים לבעלי חיים ומגנים על הקרקע בעזרת שורשיהם.'
   },
   {
-    id:'water', subject:'מים', emoji:'💧',
-    correct:'לקיים את כל היצורים החיים ולהוביל חומרים בגוף ובצמחים',
-    wrong:['לגרום לאנשים להחליק במקלחת','להרוס סנדוויצ׳ים בתיק בית הספר'],
-    explanation:'כל יצור חי זקוק למים. המים שומרים על חום הגוף, עוזרים לצמחים לשאוב מזון מהאדמה ומניעים את מחזור החיים בטבע.'
+    id:'moon', subject:'הירח', image:'moon.jpg',
+    correct:[
+      'כוח המשיכה שלו יוצר את הגאות והשפל באוקיינוסים',
+      'מייצב את הטיית כדור הארץ ועוזר לשמור על עונות השנה',
+      'מאיר את שמי הלילה בהחזרת אור השמש'
+    ],
+    wrong:[
+      'לשמש כמפעל לגבינה צהובה בחלל',
+      'לכבות את כל הרמזורים בכדור הארץ בלילה'
+    ],
+    explanation:'הירח משפיע על גאות ושפל בזכות כוח המשיכה שלו, שומר על יציבות ציר כדור הארץ ומאיר את הלילה באור שמש מוחזר.'
   },
   {
-    id:'ice', subject:'קרח', emoji:'🧊',
-    correct:'להחזיר את אור השמש ולשמור על כדור הארץ קריר',
-    wrong:['לקרר את הקולה של הדובים בקוטב','לשמש כמגלשת לונה פארק לפינגווינים','לשמור על רעש של פיצפוצים בחורף'],
-    explanation:'קרח ושלג לבנים מחזירים חלק גדול מקרני השמש לחלל, וכך עוזרים למנוע מהעולם להתחמם יותר מדי.'
+    id:'ocean', subject:'האוקיינוס והמים', image:'ocean.jpg',
+    correct:[
+      'מווסת את האקלים ואוגר חום על פני כדור הארץ',
+      'מהווה בית למגוון עצום של יצורים ימיים',
+      'מספק מקור מרכזי למים שמתאדים ויוצרים עננים וגשם'
+    ],
+    wrong:[
+      'למלא את הבריכה של הדולפינים במים מוגזים',
+      'להרטיב את הנעליים של מי שמתקרב לחוף'
+    ],
+    explanation:'האוקיינוסים מכסים כ-70% מכדור הארץ, שומרים על אקלים יציב, מספקים מזון ובית לחיים ימיים ומזינים את מחזור המים.'
   },
   {
-    id:'plants', subject:'צמחים', emoji:'🌿',
-    correct:'לייצר מזון וחמצן בעזרת אור השמש בתהליך הפוטוסינתזה',
-    wrong:['לשמש כשטיח דקורטיבי בלבד','להתחבא מאחורי הגדר של השכן','לעשות צל לנמלים שהולכות לים','להחליף את המאוורר בסלון'],
-    explanation:'בזכות הפוטוסינתזה הצמחים קולטים אור, מים ופחמן דו-חמצני, ומייצרים מהם מזון לעצמם וחמצן שאנחנו נושמים.'
+    id:'bee', subject:'דבורים', image:'bee.jpg',
+    correct:[
+      'מאביקות פרחים ועוזרות לצמחים לייצר פירות וזרעים',
+      'תורמות להישרדות של חלק גדול מהגידולים החקלאיים'
+    ],
+    wrong:[
+      'לפתוח הופעות זמזום בקיץ בפארק',
+      'ללמד פרחים איך לרקוד ברוח'
+    ],
+    explanation:'כשהדבורים עוברות מפרח לפרח לאסוף צוף, הן מעבירות אבקנים (האבקה) וכך מאפשרות לצמחים לייצר פירות, ירקות וזרעים.'
   },
   {
-    id:'moon', subject:'הירח', emoji:'🌙',
-    correct:'ליצור את הגאות והשפל בים ולייצב את סיבוב כדור הארץ',
-    wrong:['לשמש כמנורת לילה ענקית לדינוזאורים','להתחפש לגבינה צהובה עם חורים','לקבוע מתי מתחיל החופש הגדול'],
-    explanation:'כוח המשיכה של הירח מושך את מי האוקיינוסים ויוצר גאות ושפל, וגם שומר על נטיית ציר כדור הארץ וכך על עונות השנה.'
+    id:'rain', subject:'גשם ועננים', image:'rain.jpg',
+    correct:[
+      'משקים צמחים, יערות ושדות ומחדשים את מאגרי המים',
+      'העננים מחזירים חלק מקרני השמש ומצננים את כדור הארץ',
+      'ממלאים נהרות, אגמים ומקורות מי שתייה'
+    ],
+    wrong:[
+      'לשטוף מכוניות של השכנים בחינם',
+      'לגרום למטריות להיפתח בטעות בתיק'
+    ],
+    explanation:'עננים וגשם הם חלק מרכזי ממחזור המים: הם מעבירים מים מתוקים מהאוקיינוסים אל היבשה ועוזרים לווסת את הטמפרטורה.'
   },
   {
-    id:'bees', subject:'דבורים', emoji:'🐝',
-    correct:'להאביק פרחים ולאפשר לצמחים לייצר פירות וזרעים',
-    wrong:['לעשות זמזום מרגיע באוזן בזמן שינה','למכור דבש במכולת השכונתית'],
-    explanation:'כשהדבורים עוברות מפרח לפרח כדי לאסוף צוף, הן מעבירות אבקה וכך עוזרות לפרחים להפוך לפירות, ירקות וזרעים חדשים.'
+    id:'snow', subject:'שלג וקרח', image:'snow.jpg',
+    correct:[
+      'מחזירים חלק גדול מאור השמש לחלל ומונעים התחממות יתר',
+      'אוגרים מים מתוקים שמשתחררים לאט בהפשרת האביב'
+    ],
+    wrong:[
+      'לקרר את הקולה של הדובים בקוטב',
+      'לשמש כמגלשת לונה פארק לפינגווינים'
+    ],
+    explanation:'שלג וקרח בהירים מחזירים קרינת שמש וכך מקררים את כדור הארץ, ובהפשרה איטית הם מזינים נהרות ומאגרי מים מתוקים.'
   },
   {
-    id:'wind', subject:'הרוח', emoji:'🌬️',
-    correct:'להפיץ זרעים ואבקנים ולהעביר עננים וחום ממקום למקום',
-    wrong:['להפוך את המטרייה בחורף בשביל הצחוקים','לפזר את הדפים של שיעורי הבית','לדחוף כובעים לאוקיינוס'],
-    explanation:'הרוח מסיעה ענני גשם ליבשה, עוזרת לצמחים להפיץ את הזרעים למרחקים ומאזנת את הטמפרטורות בין אזורים חמים וקרים.'
+    id:'butterfly', subject:'פרפרים', image:'butterfly.jpg',
+    correct:[
+      'מאביקים פרחים ועוזרים לצמחים להתרבות',
+      'מהווים מקור מזון חשוב לציפורים ולבעלי חיים אחרים'
+    ],
+    wrong:[
+      'למדוד את המהירות של הרוח עם הכנפיים',
+      'לעצב קישוטים צבעוניים לשיחים'
+    ],
+    explanation:'פרפרים תורמים להאבקת פרחים ומהווים חלק חשוב משרשרת המזון בטבע. נוכחותם מעידה לרוב על סביבה בריאה.'
   },
   {
-    id:'trees', subject:'עצים', emoji:'🌳',
-    correct:'לספק חמצן, צל, מזון ובית לבעלי חיים ולמנוע סחף אדמה',
-    wrong:['לתקוע כדורי כדורגל בענפים הגבוהים','להסתיר את השקיעה מהשכנים','לעשות צורות של מפלצות בלילה','לזרוק עלים כדי שנצטרך לטאטא'],
-    explanation:'עצים מנקים את האוויר, מייצרים חמצן, מקררים את הסביבה בצל, שומרים על הקרקע ומספקים מקלט למאות מינים של בעלי חיים.'
+    id:'fire', subject:'אש', image:'fire.jpg',
+    correct:[
+      'בטבע שריפות מבוקרות מנקות עשבייה יבשה ומחזירות מינרלים לאדמה',
+      'עוזרת לחלק מהצמחים והעצים לפתוח אצטרובלים ולהפיץ זרעים'
+    ],
+    wrong:[
+      'לעשות קמפינג קבוע לסנאים ביער',
+      'לחמם שלוליות כדי שהצפרדעים יעשו ספא'
+    ],
+    explanation:'למרות שאש יכולה להיות מסוכנת, בטבע שריפות טבעיות מדי פעם מחדשות יערות, מוסיפות חומרים מזינים לקרקע ומסייעות לנביטת זרעים.'
   },
   {
-    id:'clouds', subject:'עננים', emoji:'☁️',
-    correct:'להוביל אדי מים ולהוריד גשם ושלג על האדמה',
-    wrong:['לשמש ככריות צמר גפן לציפורים','לשחק בצורות של כלבלבים ודרקונים'],
-    explanation:'עננים נוצרים מטיפות מים זעירות שהתאדו מהים ומהיבשה. כשהטיפות כבדות מספיק, הן יורדות כגשם, שלג או ברד ומשקות את הטבע.'
+    id:'lightning', subject:'ברקים', image:'lightning.jpg',
+    correct:[
+      'מפרקים חנקן באוויר ומייצרים תרכובות דשן טבעי שיורד בגשם',
+      'משחררים מטען חשמלי שמצטבר בין עננים לקרקע'
+    ],
+    wrong:[
+      'לצלם סלפי עם פלאש ענק לעננים',
+      'לעשות תחרות מי הכי מהיר בין ענן לענן'
+    ],
+    explanation:'החום העצום של הברק מפרק מולקולות חנקן באוויר, שמתחברות למים ונופלות לקרקע כדשן טבעי שמסייע לצמחים לגדול.'
   },
   {
-    id:'rain', subject:'הגשם', emoji:'🌧️',
-    correct:'להשקות צמחים, למלא נחלים ומאגרי מים ולנקות את האוויר',
-    wrong:['להרטיב את הכביסה שבדיוק תלינו','לגרום למכוניות להתיז מים על הולכי רגל','לבדוק אם המגפיים באמת אטומים'],
-    explanation:'הגשם הוא חלק מרכזי ממחזור המים: הוא מביא מים מתוקים לשדות, ליערות, לנחלים ולמאגרים שמהם אנחנו שותים.'
+    id:'plant', subject:'צמח צעיר ואדמה', image:'plant.jpg',
+    correct:[
+      'האדמה מספקת מים, מינרלים ואחיזה לשורשי הצמח',
+      'הצמח קולט אור שמש ואוויר כדי לגדול ולייצר מזון וחמצן',
+      'יצורים זעירים באדמה מפרקים שאריות ומעשירים את הקרקע'
+    ],
+    wrong:[
+      'לשמש כרית רכה לחרגולים עייפים',
+      'לשמור סודות של תולעים מתחת לאדמה'
+    ],
+    explanation:'צמחים ואדמה פועלים יחד: הקרקע מספקת מים ומינרלים בזכות פירוק חומרים טבעיים, והצמח הצעיר הופך אור שמש למזון ולחמצן.'
   },
   {
-    id:'soil', subject:'האדמה', emoji:'🌍',
-    correct:'לספק אחיזה, מים ומינרלים לצמחים ולשמש בית ליצורים רבים',
-    wrong:['ללכלך את הנעליים החדשות אחרי הגשם','לעזור לנמלים להקים קניון תת-קרקעי','להסתיר אבנים כדי שנתקל בהן'],
-    explanation:'האדמה עשירה בחומרי מזון ומינרלים שהשורשים שואבים, והיא גם אוגרת מים ומספקת מחסה ליצורים חשובים כמו תולעים וחיפושיות.'
-  },
-  {
-    id:'worms', subject:'שלשולים', emoji:'🪱',
-    correct:'לאוורר את האדמה ולפרק שאריות צמחים לדשן טבעי',
-    wrong:['להיבהל כשרואים מגף ולהתחבא','לשחק משחקי תופסת מתחת לדשא'],
-    explanation:'השלשולים חופרים מחילות שמכניסות אוויר ומים לאדמה, ואוכלים עלים רקובים והופכים אותם להומוס עשיר שעוזר לצמחים לצמוח.'
-  },
-  {
-    id:'fire', subject:'האש בטבע', emoji:'🔥',
-    correct:'לפנות צמחייה יבשה ולשחרר זרעים ומינרלים להתחדשות היער',
-    wrong:['לצלות מרשמלו לסנאים ביער','לחמם בריכות שחייה של צפרדעים','לעשות מופע זיקוקים לחיות הלילה'],
-    explanation:'במידה מבוקרת, שריפות טבעיות מסלקות עשבייה יבשה ומחזירות לאדמה חומרי מזון. יש עצים שהזרעים שלהם נפתחים רק בעקבות חום!'
-  },
-  {
-    id:'oceans', subject:'אוקיינוסים', emoji:'🌊',
-    correct:'לווסת את האקלים, לייצר חלק גדול מהחמצן ולספק מזון ומחסה',
-    wrong:['לשמש כבריכת גלים ענקית לכרישים','להרטיב את הטלפון כשנכנסים לחוף','לשטוף את כל הטירות בחול','לייצר קצף לאמבטיה של לווייתנים'],
-    explanation:'האוקיינוסים קולטים חום ופחמן דו-חמצני, והאצות הזעירות שבהם מייצרות חלק גדול מהחמצן שאנחנו נושמים בכדור הארץ.'
-  },
-  {
-    id:'roots', subject:'שורשים', emoji:'🌱',
-    correct:'לעגן את הצמח באדמה ולשאוב ממנה מים ומינרלים',
-    wrong:['לשמש כשרוכים לנעליים של העץ','לצייר מפות מסתוריות מתחת לקרקע'],
-    explanation:'השורשים מחזיקים את הצמח יציב מול הרוח וסופגים מהאדמה מים ומינרלים חיוניים שמגיעים אל הגבעול והעלים.'
-  },
-  {
-    id:'leaves', subject:'עלים', emoji:'🍃',
-    correct:'לקלוט אור שמש ואוויר ולייצר מזון לצמח',
-    wrong:['לעשות קונפטי צבעוני בסתיו','לשמש כמניפה לחיפושיות שחם להן','להפריע לחתולים שמנסים לטפס על עץ'],
-    explanation:'העלים הם "מפעל המזון" של הצמח: בזכות הכלורופיל הירוק שבהם הם קולטים אנרגיית שמש ומייצרים סוכרים וחמצן.'
-  },
-  {
-    id:'snow', subject:'השלג', emoji:'❄️',
-    correct:'לאגור מים לעונות החמות ולבודד צמחים וחיות מקור קיצוני',
-    wrong:['לתת לילדים חופש פתאומי מהמבחן','לשמש כציפוי סוכר על ההרים'],
-    explanation:'שלג מצטבר בחורף ובעונות החמות נמס לאט וממלא נחלים ומעיינות. שכבת שלג גם כולאת אוויר ושומרת על צמחים מתחתיה מפני קיפאון.'
-  },
-  {
-    id:'gravity', subject:'כוח הכבידה', emoji:'🍎',
-    correct:'להחזיק את כדור הארץ, הירח, המים ואותנו במקום ובמסלול',
-    wrong:['לגרום לפרוסה עם השוקולד ליפול הפוך','להכריח את התפוחים ליפול ישר לראש','לוודא שהצעצועים יחזרו לרצפה'],
-    explanation:'כוח הכבידה הוא כוח המשיכה בין גופים עם מסה. הוא שומר שלא נעוף לחלל, מחזיק את האטמוספירה סביבנו ומסדר את מסלולי הכוכבים.'
-  },
-  {
-    id:'lightning', subject:'ברקים', emoji:'⚡',
-    correct:'לפרק חנקן באוויר ולהפוך אותו לחומר מזין שמגיע לצמחים',
-    wrong:['לצלם סלפי עם פלאש לעננים','להטעין את הטלפון של הציפורים','להבהיל כלבים שיושבים בספה','לבדוק מי נשאר ער בזמן סערה'],
-    explanation:'החום העצום של הברק מחבר חנקן וחמצן באוויר. הגשם שוטף את התרכובת הזו לאדמה והצמחים מקבלים דשן טבעי שמסייע להם לצמוח.'
-  },
-  {
-    id:'skin', subject:'העור', emoji:'🧴',
-    correct:'להגן על הגוף מפני חיידקים, פגיעות והתייבשות ולווסת חום',
-    wrong:['לשמש כחליפת תחפושת שמגיעה עם הגוף','לתת לנו מקום לצייר בו בעט בכיתה','לשמור על מקום לנמשים חדשים בקיץ'],
-    explanation:'העור הוא האיבר הגדול ביותר בגוף! הוא משמש כשכבת הגנה מפני לכלוך וזיהומים, עוזר לנו לחוש מגע וחום ומווסת את טמפרטורת הגוף.'
-  },
-  {
-    id:'butterflies', subject:'פרפרים', emoji:'🦋',
-    correct:'להאביק פרחים ולשמש חוליה חשובה בשרשרת המזון',
-    wrong:['לעשות תצוגת אופנה מעל הדשא','לגנוב צבעים מצמחים בעזרת הכנפיים'],
-    explanation:'פרפרים עפים מפרח לפרח לשתות צוף וכך מעבירים אבקה שמאפשרת לפרחים להתרבות. הם גם מקור מזון חשוב לציפורים ולחרקים אחרים.'
+    id:'mountains', subject:'הרים', image:'mountains.jpg',
+    correct:[
+      'מנתבים עננים וגורמים לגשם ושלג לרדת באזוריהם',
+      'אוגרים מים ושלג שיוצרים מעיינות ונהרות',
+      'יוצרים בתי גידול מגוונים לבעלי חיים וצמחים בגבהים שונים'
+    ],
+    wrong:[
+      'לשמש קיר טיפוס מיוחד לעיזים עם משעמם',
+      'לעצור את השמיים שלא ייפלו למטה'
+    ],
+    explanation:'ההרים משפיעים על האקלים והמשקעים, מזינים נהרות ומעיינות ומספקים סביבות מחיה ייחודיות למינים רבים של צמחים ובעלי חיים.'
   }
 ];
 
-const SESSION_KEY = 'kitat_session_v1';
-const PROJ_KEY = 'kitat_projector_v1';
-const LETTERS = ['א', 'ב', 'ג', 'ד', 'ה'];
+const HEB_LETTERS = ['א','ב','ג','ד','ה'];
+const els = {
+  teamCountSelect: document.getElementById('teamCountSelect'),
+  undoBtn: document.getElementById('undoBtn'),
+  newGameBtn: document.getElementById('newGameBtn'),
+  projectorBtn: document.getElementById('projectorBtn'),
+  fullscreenBtn: document.getElementById('fullscreenBtn'),
+  fsIcon: document.getElementById('fsIcon'),
+  turnBanner: document.getElementById('turnBanner'),
+  turnText: document.getElementById('turnText'),
+  progressBadge: document.getElementById('progressBadge'),
+  scoreboard: document.getElementById('scoreboard'),
+  gameStage: document.getElementById('gameStage'),
+  qText: document.getElementById('qText'),
+  qMeta: document.getElementById('qMeta'),
+  optionsGrid: document.getElementById('optionsGrid'),
+  feedbackBar: document.getElementById('feedbackBar'),
+  idleHint: document.getElementById('idleHint'),
+  fbContent: document.getElementById('fbContent'),
+  fbTitle: document.getElementById('fbTitle'),
+  fbExp: document.getElementById('fbExp'),
+  revealBtn: document.getElementById('revealBtn'),
+  nextQuestionBtn: document.getElementById('nextQuestionBtn'),
+  endScreen: document.getElementById('endScreen'),
+  winnerBanner: document.getElementById('winnerBanner'),
+  rankingList: document.getElementById('rankingList'),
+  playAgainBtn: document.getElementById('playAgainBtn'),
+  confirmModal: document.getElementById('confirmModal'),
+  confirmNewBtn: document.getElementById('confirmNewBtn'),
+  cancelNewBtn: document.getElementById('cancelNewBtn'),
+  toast: document.getElementById('toast'),
+  confettiCanvas: document.getElementById('confettiCanvas')
+};
 
-let teamCount = 2;
-let scores = [];
-let currentTeam = 0;
-let deck = [];
-let currentIdx = 0;
-let lastFirstQuestionId = null;
-let locked = false;
-let historyStack = [];
-let toastTimer = null;
-
-function shuffleFisherYates(arr) {
+function shuffle(arr){
   const a = arr.slice();
-  for (let i = a.length - 1; i > 0; i--) {
+  for(let i = a.length - 1; i > 0; i--){
     const j = Math.floor(Math.random() * (i + 1));
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
 }
 
-function getTeamLabel(idx) {
-  if (teamCount === 1) return 'קבוצה אחת';
-  return `קבוצה ${idx + 1}`;
-}
+let state = {
+  teamCount: 4,
+  scores: [0,0,0,0],
+  currentTeam: 0,
+  deck: [],
+  qIndex: 0,
+  options: [], // { text, isCorrect, picked: false }
+  finishedQuestion: false,
+  lastFirstId: null,
+  history: []
+};
 
-function getTeamColor(idx) {
-  return TEAM_PALETTE[idx % TEAM_PALETTE.length];
-}
-
-function detectInitialTeams() {
-  const params = new URLSearchParams(window.location.search);
-  const fromUrl = parseInt(params.get('teams'), 10);
-  if (!isNaN(fromUrl) && fromUrl >= 1 && fromUrl <= 10) return fromUrl;
-  try {
-    const session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-    const g = session && parseInt(session.groups, 10);
-    if (!isNaN(g) && g >= 1 && g <= 10) return g;
-  } catch (e) {}
-  return 2;
-}
-
-function saveTeamCountToSession(n) {
-  try {
-    const existing = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
-    if (existing && typeof existing === 'object') {
-      existing.groups = n;
-      localStorage.setItem(SESSION_KEY, JSON.stringify(existing));
-    } else {
-      localStorage.setItem(SESSION_KEY, JSON.stringify({ name: 'מורה', groups: n }));
-    }
-  } catch (e) {}
-}
-
-function buildTeamSelect() {
-  const sel = document.getElementById('teamCountSelect');
-  sel.innerHTML = '';
-  for (let i = 1; i <= 10; i++) {
+function initTeamSelect(){
+  els.teamCountSelect.innerHTML = '';
+  for(let i = 1; i <= 10; i++){
     const opt = document.createElement('option');
     opt.value = i;
     opt.textContent = i === 1 ? 'קבוצה אחת' : `${i} קבוצות`;
-    sel.appendChild(opt);
-  }
-  sel.value = String(teamCount);
-}
-
-function buildDeck(avoidFirstId) {
-  let shuffled = shuffleFisherYates(QUESTIONS);
-  if (avoidFirstId && shuffled.length > 1 && shuffled[0].id === avoidFirstId) {
-    const swapIdx = 1 + Math.floor(Math.random() * (shuffled.length - 1));
-    [shuffled[0], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[0]];
-  }
-  return shuffled.map(q => {
-    const options = shuffleFisherYates([
-      { text: q.correct, isCorrect: true },
-      ...q.wrong.map(t => ({ text: t, isCorrect: false }))
-    ]);
-    return { ...q, options };
-  });
-}
-
-function startNewGame(isRestart = false) {
-  deck = buildDeck(isRestart ? lastFirstQuestionId : null);
-  lastFirstQuestionId = deck[0].id;
-  scores = Array(teamCount).fill(0);
-  currentTeam = 0;
-  currentIdx = 0;
-  locked = false;
-  historyStack = [];
-  updateUndoBtn();
-  document.getElementById('endScreen').classList.add('hidden');
-  document.getElementById('gameStage').classList.remove('hidden');
-  document.getElementById('turnBanner').classList.remove('hidden');
-  document.getElementById('scoreboard').classList.remove('hidden');
-  renderAll();
-  if (isRestart) showToast('משחק חדש התחיל — השאלות עורבבו מחדש! 🔀');
-}
-
-function renderTurnBanner() {
-  const color = getTeamColor(currentTeam);
-  const banner = document.getElementById('turnBanner');
-  banner.style.background = `linear-gradient(135deg, ${color.hex}, ${color.hex}dd)`;
-  document.getElementById('turnText').textContent = `תורה של ${getTeamLabel(currentTeam)} (${color.name})`;
-  document.getElementById('progressBadge').textContent = `שאלה ${Math.min(currentIdx + 1, deck.length)} מתוך ${deck.length}`;
-}
-
-function renderScoreboard() {
-  const el = document.getElementById('scoreboard');
-  el.innerHTML = scores.map((sc, i) => {
-    const c = getTeamColor(i);
-    const active = i === currentTeam ? 'active' : '';
-    return `
-      <div class="team-chip ${active}" style="--tcolor:${c.hex};--tsoft:${c.soft}">
-        <span class="chip-left">
-          <span class="chip-dot"></span>
-          <span>${getTeamLabel(i)}</span>
-        </span>
-        <span class="chip-score">${sc}</span>
-      </div>
-    `;
-  }).join('');
-}
-
-function renderQuestion(selectedIdx = null) {
-  const q = deck[currentIdx];
-  document.getElementById('qEmoji').textContent = q.emoji;
-  document.getElementById('qMeta').textContent = `בחרו תשובה נכונה (${q.options.length} אפשרויות)`;
-  document.getElementById('qText').innerHTML = `מה התפקיד של <span class="q-highlight">${q.subject}</span> בטבע?`;
-
-  const grid = document.getElementById('optionsGrid');
-  grid.className = `options-grid cols-${q.options.length}`;
-  grid.innerHTML = q.options.map((opt, idx) => {
-    let cls = 'opt-btn';
-    if (selectedIdx !== null) {
-      if (opt.isCorrect) cls += ' correct';
-      else if (idx === selectedIdx) cls += ' wrong';
-      else cls += ' dimmed';
-    }
-    return `
-      <button type="button" class="${cls}" data-idx="${idx}" ${locked ? 'disabled' : ''}>
-        <span class="opt-letter">${LETTERS[idx] || (idx + 1)}</span>
-        <span>${opt.text}</span>
-      </button>
-    `;
-  }).join('');
-
-  grid.querySelectorAll('.opt-btn').forEach(btn => {
-    btn.addEventListener('click', () => handleAnswer(parseInt(btn.dataset.idx, 10)));
-  });
-
-  const fbBar = document.getElementById('feedbackBar');
-  const idleHint = document.getElementById('idleHint');
-  const fbContent = document.getElementById('fbContent');
-  const nextBtn = document.getElementById('nextTurnBtn');
-
-  if (selectedIdx === null) {
-    fbBar.className = 'feedback-bar idle';
-    idleHint.classList.remove('hidden');
-    fbContent.classList.add('hidden');
-    nextBtn.classList.add('hidden');
-  } else {
-    const chosen = q.options[selectedIdx];
-    const isOk = chosen && chosen.isCorrect;
-    fbBar.className = `feedback-bar ${isOk ? 'is-ok' : 'is-bad'}`;
-    idleHint.classList.add('hidden');
-    fbContent.classList.remove('hidden');
-    nextBtn.classList.remove('hidden');
-    nextBtn.textContent = currentIdx + 1 >= deck.length ? '🏆 לתוצאות הסופיות' : '⬅ התור הבא';
-    document.getElementById('fbTitle').textContent = isOk
-      ? `🎉 כל הכבוד! תשובה נכונה (+1 נקודה ל${getTeamLabel(currentTeam)})`
-      : `😅 לא בדיוק... התשובה הנכונה מודגשת בירוק`;
-    document.getElementById('fbExp').textContent = `💡 ${q.explanation}`;
+    if(i === state.teamCount) opt.selected = true;
+    els.teamCountSelect.appendChild(opt);
   }
 }
 
-function renderAll(selectedIdx = null) {
-  renderTurnBanner();
-  renderScoreboard();
-  renderQuestion(selectedIdx);
+function buildOptions(q){
+  const items = [];
+  q.correct.forEach(t => items.push({ text: t, isCorrect: true, picked: false }));
+  q.wrong.forEach(t => items.push({ text: t, isCorrect: false, picked: false }));
+  return shuffle(items);
 }
 
-function pushHistory(state) {
-  historyStack.push(state);
-  updateUndoBtn();
-}
-
-function updateUndoBtn() {
-  document.getElementById('undoBtn').disabled = historyStack.length === 0;
-}
-
-function handleAnswer(optIdx) {
-  if (locked) return;
-  const q = deck[currentIdx];
-  const isOk = q.options[optIdx].isCorrect;
-
-  pushHistory({
-    type: 'answer',
-    currentIdx,
-    currentTeam,
-    scores: scores.slice(),
-    locked: false
-  });
-
-  locked = true;
-  if (isOk) {
-    scores[currentTeam] += 1;
-    launchConfetti();
+function buildDeck(prevFirstId){
+  let deck = shuffle(QUESTIONS);
+  if(deck.length > 1 && prevFirstId && deck[0].id === prevFirstId){
+    const swapIdx = 1 + Math.floor(Math.random() * (deck.length - 1));
+    [deck[0], deck[swapIdx]] = [deck[swapIdx], deck[0]];
   }
-  renderAll(optIdx);
+  return deck;
 }
 
-function goNextTurn() {
-  if (currentIdx + 1 >= deck.length) {
-    pushHistory({
-      type: 'end',
-      currentIdx,
-      currentTeam,
-      scores: scores.slice(),
-      locked
-    });
-    showEndScreen();
-    return;
-  }
-  currentIdx += 1;
-  currentTeam = (currentTeam + 1) % teamCount;
-  locked = false;
-  renderAll();
+function saveSnapshot(){
+  state.history.push(JSON.stringify({
+    scores: state.scores,
+    currentTeam: state.currentTeam,
+    qIndex: state.qIndex,
+    options: state.options,
+    finishedQuestion: state.finishedQuestion
+  }));
+  if(state.history.length > 40) state.history.shift();
+  els.undoBtn.disabled = state.history.length === 0;
 }
 
-function undoLastAction() {
-  if (!historyStack.length) return;
-  const prev = historyStack.pop();
-  updateUndoBtn();
-  currentIdx = prev.currentIdx;
-  currentTeam = prev.currentTeam;
-  scores = prev.scores.slice();
-  locked = false;
-
-  document.getElementById('endScreen').classList.add('hidden');
-  document.getElementById('gameStage').classList.remove('hidden');
-  document.getElementById('turnBanner').classList.remove('hidden');
-  document.getElementById('scoreboard').classList.remove('hidden');
-
-  renderAll(null);
+function undoLast(){
+  if(!state.history.length) return;
+  const snap = JSON.parse(state.history.pop());
+  state.scores = snap.scores;
+  state.currentTeam = snap.currentTeam;
+  state.qIndex = snap.qIndex;
+  state.options = snap.options;
+  state.finishedQuestion = snap.finishedQuestion;
+  els.undoBtn.disabled = state.history.length === 0;
+  els.endScreen.classList.add('hidden');
+  els.gameStage.classList.remove('hidden');
+  render();
   showToast('הפעולה האחרונה בוטלה ↩');
 }
 
-function showEndScreen() {
-  document.getElementById('gameStage').classList.add('hidden');
-  document.getElementById('turnBanner').classList.add('hidden');
-  document.getElementById('scoreboard').classList.add('hidden');
-  document.getElementById('endScreen').classList.remove('hidden');
+function startNewGame(newTeamCount){
+  if(typeof newTeamCount === 'number') state.teamCount = newTeamCount;
+  state.scores = Array(state.teamCount).fill(0);
+  state.currentTeam = 0;
+  state.deck = buildDeck(state.lastFirstId);
+  state.lastFirstId = state.deck[0].id;
+  state.qIndex = 0;
+  state.options = buildOptions(state.deck[0]);
+  state.finishedQuestion = false;
+  state.history = [];
+  els.undoBtn.disabled = true;
+  els.endScreen.classList.add('hidden');
+  els.gameStage.classList.remove('hidden');
+  render();
+}
 
-  const ranked = scores.map((score, i) => ({
+function remainingCorrectCount(){
+  return state.options.filter(o => o.isCorrect && !o.picked).length;
+}
+
+function renderTurnAndScores(){
+  const palette = TEAM_PALETTE[state.currentTeam % TEAM_PALETTE.length];
+  els.turnBanner.style.background = `linear-gradient(135deg, ${palette.hex}, ${palette.hex}dd)`;
+  els.turnText.textContent = `תורה של קבוצה ${state.currentTeam + 1} (${palette.name})`;
+  els.progressBadge.textContent = `שאלה ${Math.min(state.qIndex + 1, state.deck.length)} מתוך ${state.deck.length}`;
+
+  els.scoreboard.innerHTML = '';
+  for(let i = 0; i < state.teamCount; i++){
+    const p = TEAM_PALETTE[i % TEAM_PALETTE.length];
+    const chip = document.createElement('div');
+    chip.className = 'team-chip' + (i === state.currentTeam ? ' active' : '');
+    chip.style.setProperty('--tcolor', p.hex);
+    chip.style.setProperty('--tsoft', p.soft);
+    chip.innerHTML = `
+      <span class="chip-left">
+        <span class="chip-dot"></span>
+        <span>קבוצה ${i + 1}</span>
+      </span>
+      <span class="chip-score">${state.scores[i]}</span>
+    `;
+    els.scoreboard.appendChild(chip);
+  }
+}
+
+function render(){
+  if(state.qIndex >= state.deck.length){
+    renderEndScreen();
+    return;
+  }
+  renderTurnAndScores();
+
+  const q = state.deck[state.qIndex];
+  els.gameStage.style.backgroundImage = `url('${q.image}')`;
+  els.qText.innerHTML = `מה התפקידים של <span class="q-highlight">${q.subject}</span> בטבע?`;
+
+  const rem = remainingCorrectCount();
+  if(state.finishedQuestion || rem === 0){
+    els.qMeta.textContent = 'כל התשובות הנכונות נחשפו! ✔';
+    els.qMeta.classList.add('done');
+  } else {
+    els.qMeta.textContent = rem === 1 ? 'נותרה עוד תשובה נכונה אחת' : `נותרו עוד ${rem} תשובות נכונות`;
+    els.qMeta.classList.remove('done');
+  }
+
+  const len = state.options.length;
+  els.optionsGrid.className = 'options-grid ' + (len === 3 ? 'cols-3' : len === 5 ? 'cols-5' : 'cols-4');
+  els.optionsGrid.innerHTML = '';
+
+  state.options.forEach((opt, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'opt-btn';
+
+    if(opt.picked){
+      btn.classList.add(opt.isCorrect ? 'correct' : 'wrong');
+      btn.disabled = true;
+    } else if(state.finishedQuestion){
+      btn.disabled = true;
+      if(opt.isCorrect){
+        btn.classList.add('missed');
+      } else {
+        btn.classList.add('dimmed');
+      }
+    }
+
+    const letter = document.createElement('span');
+    letter.className = 'opt-letter';
+    letter.textContent = opt.picked ? (opt.isCorrect ? '✔' : '✖') : (state.finishedQuestion && opt.isCorrect ? '✔' : (HEB_LETTERS[idx] || idx + 1));
+
+    const label = document.createElement('span');
+    label.textContent = opt.text;
+
+    btn.appendChild(letter);
+    btn.appendChild(label);
+    btn.addEventListener('click', () => onPickOption(idx));
+    els.optionsGrid.appendChild(btn);
+  });
+
+  if(state.finishedQuestion){
+    els.feedbackBar.classList.add('is-done');
+    els.idleHint.classList.add('hidden');
+    els.fbContent.classList.remove('hidden');
+    els.fbTitle.textContent = '💡 ההסבר המדעי:';
+    els.fbExp.textContent = q.explanation;
+    els.revealBtn.classList.add('hidden');
+    els.nextQuestionBtn.classList.remove('hidden');
+    els.nextQuestionBtn.textContent = state.qIndex + 1 >= state.deck.length ? '🏆 לתוצאות הסופיות' : '⬅ לשאלה הבאה';
+  } else {
+    els.feedbackBar.classList.remove('is-done');
+    els.idleHint.classList.remove('hidden');
+    els.fbContent.classList.add('hidden');
+    els.revealBtn.classList.remove('hidden');
+    els.nextQuestionBtn.classList.add('hidden');
+    els.idleHint.textContent = `תור קבוצה ${state.currentTeam + 1}: בחרו תשובה נכונה כדי לקבל +1 נקודה!`;
+  }
+}
+
+function advanceTurn(){
+  if(state.teamCount > 1){
+    state.currentTeam = (state.currentTeam + 1) % state.teamCount;
+  }
+}
+
+function onPickOption(idx){
+  const opt = state.options[idx];
+  if(!opt || opt.picked || state.finishedQuestion) return;
+
+  saveSnapshot();
+  opt.picked = true;
+
+  if(opt.isCorrect){
+    state.scores[state.currentTeam] += 1;
+    fireConfetti();
+    showToast(`כל הכבוד קבוצה ${state.currentTeam + 1}! +1 נקודה 🎉`);
+  } else {
+    showToast(`לא הפעם — עוברים לתור הבא!`);
+  }
+
+  const rem = remainingCorrectCount();
+  if(rem === 0){
+    state.finishedQuestion = true;
+    advanceTurn();
+  } else {
+    advanceTurn();
+  }
+  render();
+}
+
+function onRevealAndFinish(){
+  if(state.finishedQuestion) return;
+  saveSnapshot();
+  state.finishedQuestion = true;
+  render();
+}
+
+function onNextQuestion(){
+  saveSnapshot();
+  state.qIndex += 1;
+  if(state.qIndex < state.deck.length){
+    state.options = buildOptions(state.deck[state.qIndex]);
+    state.finishedQuestion = false;
+  }
+  render();
+}
+
+function renderEndScreen(){
+  els.gameStage.classList.add('hidden');
+  els.endScreen.classList.remove('hidden');
+  fireConfetti(140);
+
+  const ranked = Array.from({length: state.teamCount}, (_, i) => ({
     idx: i,
-    label: getTeamLabel(i),
-    color: getTeamColor(i),
-    score
-  })).sort((a, b) => b.score - a.score || a.idx - b.idx);
+    score: state.scores[i],
+    palette: TEAM_PALETTE[i % TEAM_PALETTE.length]
+  })).sort((a,b) => b.score - a.score);
 
   const topScore = ranked[0].score;
   const winners = ranked.filter(r => r.score === topScore);
-  const winBanner = document.getElementById('winnerBanner');
-  if (winners.length === 1) {
-    winBanner.style.background = `linear-gradient(135deg, ${winners[0].color.hex}, ${winners[0].color.hex}cc)`;
-    winBanner.textContent = `המנצחת: ${winners[0].label} (${winners[0].color.name}) עם ${topScore} נקודות!`;
+
+  if(winners.length === 1){
+    const w = winners[0];
+    els.winnerBanner.textContent = `המנצחת: קבוצה ${w.idx + 1} (${w.palette.name}) עם ${w.score} נקודות!`;
+    els.winnerBanner.style.background = `linear-gradient(135deg, ${w.palette.hex}, ${w.palette.hex}dd)`;
   } else {
-    winBanner.style.background = 'linear-gradient(135deg,#f59e0b,#0d9488)';
-    winBanner.textContent = `תיקו מנצח בין: ${winners.map(w => w.label).join(' ו-')} (${topScore} נקודות)!`;
+    const names = winners.map(w => `קבוצה ${w.idx + 1}`).join(' ו-');
+    els.winnerBanner.textContent = `תיקו מרגש! ${names} עם ${topScore} נקודות!`;
+    els.winnerBanner.style.background = 'linear-gradient(135deg, #f59e0b, #ea580c)';
   }
 
-  const medals = ['🥇', '🥈', '🥉'];
-  document.getElementById('rankingList').innerHTML = ranked.map((r, pos) => `
-    <div class="rank-item ${r.score === topScore ? 'first' : ''}">
-      <span class="rank-medal">${medals[pos] || `#${pos + 1}`}</span>
-      <span>${r.label} (${r.color.name})</span>
-      <span class="rank-pts" style="background:${r.color.hex}">${r.score}</span>
-    </div>
-  `).join('');
-
-  launchConfetti(140);
+  els.rankingList.innerHTML = '';
+  const medals = ['🥇','🥈','🥉'];
+  ranked.forEach((r, pos) => {
+    const item = document.createElement('div');
+    item.className = 'rank-item' + (r.score === topScore ? ' first' : '');
+    item.innerHTML = `
+      <span class="rank-medal">${medals[pos] || '🏅'}</span>
+      <span>קבוצה ${r.idx + 1} (${r.palette.name})</span>
+      <span class="rank-pts" style="background:${r.palette.hex}">${r.score}</span>
+    `;
+    els.rankingList.appendChild(item);
+  });
 }
 
-function showToast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
+let toastTimer = null;
+function showToast(msg){
+  els.toast.textContent = msg;
+  els.toast.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2400);
+  toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2200);
 }
 
 /* Confetti */
-const canvas = document.getElementById('confettiCanvas');
-const ctx = canvas.getContext('2d');
-let particles = [];
-let animId = null;
-
-function resizeCanvas() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
+const cCtx = els.confettiCanvas.getContext('2d');
+let confettiParticles = [];
+let confettiAnim = null;
+function resizeConfetti(){
+  els.confettiCanvas.width = window.innerWidth;
+  els.confettiCanvas.height = window.innerHeight;
 }
-window.addEventListener('resize', resizeCanvas);
-resizeCanvas();
+window.addEventListener('resize', resizeConfetti);
+resizeConfetti();
 
-function launchConfetti(count = 75) {
-  const colors = ['#f97316','#2563eb','#16a34a','#eab308','#ec4899','#06b6d4','#9333ea'];
-  for (let i = 0; i < count; i++) {
-    particles.push({
-      x: canvas.width * (0.2 + Math.random() * 0.6),
-      y: canvas.height * (0.15 + Math.random() * 0.25),
-      vx: (Math.random() - 0.5) * 11,
-      vy: -(Math.random() * 9 + 4),
-      size: 6 + Math.random() * 7,
+function fireConfetti(count = 75){
+  const colors = ['#f97316','#22c55e','#38bdf8','#facc15','#ec4899','#a855f7'];
+  for(let i = 0; i < count; i++){
+    confettiParticles.push({
+      x: Math.random() * els.confettiCanvas.width,
+      y: -15 - Math.random() * 80,
+      w: 7 + Math.random() * 7,
+      h: 5 + Math.random() * 6,
+      vx: -3 + Math.random() * 6,
+      vy: 3 + Math.random() * 4.5,
+      rot: Math.random() * 360,
+      vrot: -6 + Math.random() * 12,
       color: colors[Math.floor(Math.random() * colors.length)],
-      rot: Math.random() * Math.PI * 2,
-      vrot: (Math.random() - 0.5) * 0.22,
       life: 1
     });
   }
-  if (!animId) animateConfetti();
+  if(!confettiAnim) animateConfetti();
 }
 
-function animateConfetti() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  particles.forEach(p => {
+function animateConfetti(){
+  cCtx.clearRect(0, 0, els.confettiCanvas.width, els.confettiCanvas.height);
+  confettiParticles.forEach(p => {
     p.x += p.vx;
     p.y += p.vy;
-    p.vy += 0.26;
+    p.vy += 0.08;
     p.rot += p.vrot;
-    p.life -= 0.011;
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, p.life);
-    ctx.translate(p.x, p.y);
-    ctx.rotate(p.rot);
-    ctx.fillStyle = p.color;
-    ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
-    ctx.restore();
+    p.life -= 0.008;
+    cCtx.save();
+    cCtx.globalAlpha = Math.max(0, p.life);
+    cCtx.translate(p.x, p.y);
+    cCtx.rotate((p.rot * Math.PI) / 180);
+    cCtx.fillStyle = p.color;
+    cCtx.fillRect(-p.w/2, -p.h/2, p.w, p.h);
+    cCtx.restore();
   });
-  particles = particles.filter(p => p.life > 0 && p.y < canvas.height + 40);
-  if (particles.length) {
-    animId = requestAnimationFrame(animateConfetti);
+  confettiParticles = confettiParticles.filter(p => p.life > 0 && p.y < els.confettiCanvas.height + 40);
+  if(confettiParticles.length){
+    confettiAnim = requestAnimationFrame(animateConfetti);
   } else {
-    animId = null;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confettiAnim = null;
+    cCtx.clearRect(0, 0, els.confettiCanvas.width, els.confettiCanvas.height);
   }
 }
 
-/* Events */
-document.getElementById('nextTurnBtn').addEventListener('click', goNextTurn);
-document.getElementById('undoBtn').addEventListener('click', undoLastAction);
+/* Controls */
+els.teamCountSelect.addEventListener('change', () => {
+  const n = Number(els.teamCountSelect.value);
+  startNewGame(n);
+  showToast(n === 1 ? 'המשחק עודכן לקבוצה אחת' : `המשחק עודכן ל-${n} קבוצות`);
+});
+els.undoBtn.addEventListener('click', undoLast);
+els.revealBtn.addEventListener('click', onRevealAndFinish);
+els.nextQuestionBtn.addEventListener('click', onNextQuestion);
+els.newGameBtn.addEventListener('click', () => els.confirmModal.classList.remove('hidden'));
+els.cancelNewBtn.addEventListener('click', () => els.confirmModal.classList.add('hidden'));
+els.confirmNewBtn.addEventListener('click', () => {
+  els.confirmModal.classList.add('hidden');
+  startNewGame();
+  showToast('משחק חדש התחיל והשאלות עורבבו!');
+});
+els.playAgainBtn.addEventListener('click', () => startNewGame());
 
-document.getElementById('teamCountSelect').addEventListener('change', e => {
-  teamCount = Math.min(10, Math.max(1, parseInt(e.target.value, 10) || 2));
-  saveTeamCountToSession(teamCount);
-  startNewGame(true);
+els.projectorBtn.addEventListener('click', () => {
+  document.body.classList.toggle('projector');
+  const active = document.body.classList.contains('projector');
+  els.projectorBtn.textContent = active ? '☀ מצב רגיל' : '📽 מצב מקרן';
 });
 
-const modal = document.getElementById('confirmModal');
-document.getElementById('newGameBtn').addEventListener('click', () => modal.classList.remove('hidden'));
-document.getElementById('cancelNewBtn').addEventListener('click', () => modal.classList.add('hidden'));
-document.getElementById('confirmNewBtn').addEventListener('click', () => {
-  modal.classList.add('hidden');
-  startNewGame(true);
+els.fullscreenBtn.addEventListener('click', () => {
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen?.();
+  } else {
+    document.exitFullscreen?.();
+  }
 });
-document.getElementById('playAgainBtn').addEventListener('click', () => startNewGame(true));
-
-/* Projector mode */
-const projBtn = document.getElementById('projectorBtn');
-function applyProj(on) {
-  document.body.classList.toggle('projector', on);
-  projBtn.textContent = on ? '☀ מצב רגיל' : '📽 מצב מקרן';
-  try { localStorage.setItem(PROJ_KEY, on ? '1' : '0'); } catch (e) {}
-}
-projBtn.addEventListener('click', () => applyProj(!document.body.classList.contains('projector')));
-try { applyProj(localStorage.getItem(PROJ_KEY) === '1'); } catch (e) {}
-
-/* Fullscreen toggle */
-const fsBtn = document.getElementById('fullscreenBtn');
-const fsIcon = document.getElementById('fsIcon');
-function updateFsIcon() {
+document.addEventListener('fullscreenchange', () => {
   const isFs = !!document.fullscreenElement;
-  fsIcon.innerHTML = isFs
+  els.fsIcon.innerHTML = isFs
     ? '<path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/>'
     : '<path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>';
-}
-fsBtn.addEventListener('click', () => {
-  if (!document.fullscreenElement) {
-    document.documentElement.requestFullscreen?.().catch(() => {});
-  } else {
-    document.exitFullscreen?.().catch(() => {});
-  }
 });
-document.addEventListener('fullscreenchange', updateFsIcon);
 
-/* Init */
-teamCount = detectInitialTeams();
-buildTeamSelect();
-startNewGame(false);
+initTeamSelect();
+startNewGame(4);
 </script>
 </body>
 </html>
