@@ -171,7 +171,7 @@ body.projector .game-item{background:#0f172a}
 
   <section id="dashboardView" class="hidden">
     <header class="topbar card">
-      <div class="brand-row">
+      <div class="brand-row" id="homeBrand" role="button" tabindex="0" title="חזרה לעמוד הבית" style="cursor:pointer">
         <div class="brand-badge">🏫</div>
         <div>
           <h1 style="margin:0;font-size:clamp(1.25rem,2.6vh,1.55rem)">כיתת המשחקים</h1>
@@ -318,10 +318,25 @@ document.getElementById('logoutBtn').addEventListener('click',()=>{
   document.getElementById('loginView').classList.remove('hidden');
 });
 
-document.getElementById('backBtn').addEventListener('click',()=>{
+function goHome(){
+  activeSubject=null;
   document.getElementById('subjectPanel').classList.add('hidden');
   document.getElementById('subjectsGrid').classList.remove('hidden');
+  if(window.location.search){
+    history.replaceState(null,'',location.pathname);
+  }
   renderSubjects();
+}
+
+document.getElementById('backBtn').addEventListener('click',goHome);
+
+const homeBrand=document.getElementById('homeBrand');
+homeBrand.addEventListener('click',goHome);
+homeBrand.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){
+    e.preventDefault();
+    goHome();
+  }
 });
 
 const projBtn=document.getElementById('projectorBtn');
@@ -333,13 +348,20 @@ function applyProj(on){
 projBtn.addEventListener('click',()=>applyProj(!document.body.classList.contains('projector')));
 applyProj(localStorage.getItem(PROJ_KEY)==='1');
 
+const isReload=performance.getEntriesByType?.('navigation')?.[0]?.type==='reload';
+if(isReload){
+  history.replaceState(null,'',location.pathname);
+}
+
 const existing=getSession();
 if(existing){
   showDashboard(existing);
-  const params=new URLSearchParams(window.location.search);
-  const subjectParam=params.get('subject');
-  if(subjectParam && SUBJECTS.some(s=>s.id===subjectParam)){
-    openSubject(subjectParam);
+  if(!isReload){
+    const params=new URLSearchParams(window.location.search);
+    const subjectParam=params.get('subject');
+    if(subjectParam && SUBJECTS.some(s=>s.id===subjectParam)){
+      openSubject(subjectParam);
+    }
   }
 }
 </script>
