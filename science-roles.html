@@ -389,7 +389,7 @@ body.projector .stage::before{
     <div class="controls">
       <label class="team-select-wrap" for="teamCountSelect">
         👥
-        <select id="teamCountSelect" aria-label="בחירת מספר קבוצות"></select>
+        <select id="teamCountSelect" aria-label="בחירת מספר קבוצות"></select></label><label class="team-select-wrap" for="levelSelect">🎯<select id="levelSelect" aria-label="בחירת רמת קושי"><option value="all">כל הרמות (20 שאלות)</option><option value="easy">קל (א'–ג')</option><option value="medium">בינוני (ד'–ו')</option><option value="hard">מאתגר (ז'–ח')</option></select>
       </label>
       <button type="button" id="undoBtn" class="secondary" disabled>↩ בטל פעולה</button>
       <button type="button" id="newGameBtn" class="warn">🔄 משחק חדש</button>
@@ -408,7 +408,7 @@ body.projector .stage::before{
       <span class="turn-dot"></span>
       <span id="turnText">תורה של קבוצה 1 (כתום)</span>
     </div>
-    <div id="progressBadge" class="turn-progress">שאלה 1 מתוך 12</div>
+    <div id="progressBadge" class="turn-progress">שאלה 1 מתוך 20</div>
   </div>
 
   <div id="scoreboard" class="scoreboard"></div>
@@ -438,7 +438,7 @@ body.projector .stage::before{
 
   <section id="endScreen" class="end-screen card hidden">
     <div class="end-trophy">🏆</div>
-    <h2 class="end-title">כל הכבוד! סיימנו את כל 12 השאלות!</h2>
+    <h2 id="endTitle" class="end-title">כל הכבוד! סיימנו את כל 20 השאלות!</h2>
     <div id="winnerBanner" class="end-winner"></div>
     <div id="rankingList" class="ranking-list"></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
@@ -629,9 +629,9 @@ const QUESTIONS = [
   }
 ];
 
-const HEB_LETTERS = ['א','ב','ג','ד','ה'];
+QUESTIONS.push({id:'clouds',subject:'עננים לבנים',image:'clouds.jpg',level:'easy',correct:['יוצרים צל שמגן על כדור הארץ מחום חזק מדי','מובילים טיפות מים זעירות שמביאות גשם לצמחים ולנחלים','משקפים חלק מקרני השמש חזרה לחלל ומאזנים את הטמפרטורה'],wrong:['לשמש ככריות צמר גפן לציפורים עייפות בשמיים','להחביא גלידה קפואה מעל בתי הספר'],explanation:'עננים עשויים מטיפות מים זעירות וגבישי קרח שצפים באוויר. הם מעניקים צל, מאזנים את החום ומביאים גשם כחלק ממחזור המים.'},{id:'flowers',subject:'פרחי בר',image:'flowers.jpg',level:'easy',correct:['מושכים דבורים ופרפרים בעזרת צבעים וריח כדי לבצע האבקה','מייצרים זרעים ופירות שמהם גדלים צמחים חדשים','מספקים צוף ואבקה כמזון לחרקים רבים'],wrong:['להשמיע מוזיקת רוק לחיפושיות בבוקר','להחזיק שלטי חניה לנמלים שעוברות בשדה'],explanation:'פרחי בר הם מערכת הרבייה של צמחים רבים: הם מזמינים מאביקים בעזרת צוף וצבע, ועוזרים ליצור זרעים וצמחים חדשים בטבע.'},{id:'river',subject:'נחל ונהר',image:'river.jpg',level:'medium',correct:['מזרימים מים מתוקים מההרים ומהמעיינות אל הימים והאגמים','מובילים חומרים מזינים ואדמה פורייה לאורך גדות הנחל','מהווים בית גידול ומי שתייה לדגים, צמחים ובעלי חיים'],wrong:['לשמש כמגלשת מים פרטית לצבים עם מצופים','לשטוף מכוניות אוטומטית כל פעם שיורד גשם'],explanation:'נחלים ונהרות מובילים מים מתוקים ומינרלים ממקומות גבוהים לנמוכים, משקים את הקרקע ומאפשרים חיים מגוונים סביבם.'},{id:'wind',subject:'רוח',image:'wind.jpg',level:'medium',correct:['מפיצה זרעים של צמחים למרחקים כדי שיצמחו במקומות חדשים','מזיזה עננים ומפזרת גשם וחום ברחבי העולם','מאפשרת להפיק חשמל נקי באמצעות טורבינות רוח'],wrong:['לנפח בלוני יום הולדת אוטומטית בכל כדור הארץ','לקרוא עיתון ולהפוך דפים מהר מדי'],explanation:'הרוח נוצרת מהבדלי חום ולחץ באוויר. היא מניעה עננים, מאזנת את מזג האוויר, מפיצה זרעים ומשמשת כמקור לאנרגיה מתחדשת.'},{id:'roots',subject:'שורשי עץ',image:'roots.jpg',level:'medium',correct:['מעגנים את העץ היטב באדמה כדי שלא ייפול ברוח','יונקים מים ומינרלים חיוניים מהקרקע אל שאר חלקי העץ','אוגרים מזון ואנרגיה שעוזרים לעץ לגדול בעונות שונות'],wrong:['לחפור מנהרות סודיות לארנבים שמתחבאים מבית ספר','להחביא צעצועים וגרביים אבודות מתחת לאדמה'],explanation:'שורשי העץ פועלים כמו עוגן וכמו צינורות שתייה: הם מייצבים את הצמח בקרקע, קולטים מים ומינרלים ושומרים עליהם עבור העלים והפירות.'},{id:'leaf',subject:'עלים ירוקים',image:'leaf.jpg',level:'medium',correct:['מייצרים מזון לצמח בעזרת אור השמש בתהליך הפוטוסינתזה','משחררים חמצן לאוויר שאנחנו ובעלי החיים נושמים','מאדים מים עודפים ומקררים את הצמח דרך פתחים זעירים'],wrong:['לשמש כמטריות אישיות לחלזונות שקונים גלידה','לכתוב פתקים סודיים לעצים השכנים ברוח'],explanation:'העלים הירוקים הם מפעלי המזון של הטבע: בזכות הכלורופיל הם קולטים אור שמש, פחמן דו-חמצני ומים ומייצרים סוכר וחמצן.'},{id:'earthworm',subject:'שלשולים באדמה',image:'earthworm.jpg',level:'hard',correct:['מאווררים את האדמה כשהם חופרים מחילות ומאפשרים למים ולאוויר לחדור לשורשים','מפרקים עלים ושאריות צמחים ומחזירים חומרים מזינים לקרקע','משפרים את פוריות האדמה ועוזרים לצמחים לצמוח חזק ובריא'],wrong:['לארגן מרוצי זחילה מקצועיים מתחת למדשאה','לפתוח מספרה תת-קרקעית לשורשי עצים מתולתלים'],explanation:'שלשולים הם מהנדסי הקרקע של הטבע: הם חופרים מחילות שמאווררות את האדמה ומייצרים קומפוסט טבעי עשיר במינרלים.'},{id:'atmosphere',subject:'האטמוספירה של כדור הארץ',image:'atmosphere.jpg',level:'hard',correct:['מכילה את החמצן ושאר הגזים שנדרשים לנשימה ולחיים','מגנה על כדור הארץ מקרינה מסוכנת ומהתחממות או התקררות קיצונית','שורפת את רוב המטאורים הקטנים לפני שהם מגיעים לקרקע'],wrong:['לשמש כעטיפת מתנה שקופה שאף אחד לא מצליח לפתוח','לשמור בלון הליום ענק מעל כל עיר גדולה'],explanation:'האטמוספירה היא שכבת הגזים המגנה על כדור הארץ: היא מאפשרת נשימה, מסננת קרינה מזיקה ושומרת על טמפרטורה מתאימה לחיים.'}); const LEVEL_MAP={sun:'easy',tree:'easy',moon:'easy',rain:'easy',bee:'easy',butterfly:'easy',fire:'easy',ocean:'medium',snow:'medium',plant:'medium',mountains:'hard',lightning:'hard'}; QUESTIONS.forEach(q=>{if(!q.level)q.level=LEVEL_MAP[q.id]||'easy';if(q.id==='rain')q.subject='גשם וענני סערה';}); const HEB_LETTERS = ['א','ב','ג','ד','ה'];
 const els = {
-  teamCountSelect: document.getElementById('teamCountSelect'),
+  teamCountSelect: document.getElementById('teamCountSelect'), levelSelect: document.getElementById('levelSelect'), endTitle: document.getElementById('endTitle'),
   undoBtn: document.getElementById('undoBtn'),
   newGameBtn: document.getElementById('newGameBtn'),
   projectorBtn: document.getElementById('projectorBtn'),
@@ -703,7 +703,7 @@ function buildOptions(q){
 }
 
 function buildDeck(prevFirstId){
-  let deck = shuffle(QUESTIONS);
+  const lvl = (els.levelSelect && els.levelSelect.value) || 'all'; const pool = lvl === 'all' ? QUESTIONS : QUESTIONS.filter(q => q.level === lvl); let deck = shuffle(pool);
   if(deck.length > 1 && prevFirstId && deck[0].id === prevFirstId){
     const swapIdx = 1 + Math.floor(Math.random() * (deck.length - 1));
     [deck[0], deck[swapIdx]] = [deck[swapIdx], deck[0]];
@@ -905,7 +905,7 @@ function onNextQuestion(){
 
 function renderEndScreen(){
   els.gameStage.classList.add('hidden');
-  els.endScreen.classList.remove('hidden');
+  els.endScreen.classList.remove('hidden'); if(els.endTitle) els.endTitle.textContent = 'כל הכבוד! סיימנו את כל ' + state.deck.length + ' השאלות!';
   fireConfetti(140);
 
   const ranked = Array.from({length: state.teamCount}, (_, i) => ({
@@ -1010,7 +1010,7 @@ els.teamCountSelect.addEventListener('change', () => {
   startNewGame(n);
   showToast(n === 1 ? 'המשחק עודכן לקבוצה אחת' : `המשחק עודכן ל-${n} קבוצות`);
 });
-els.undoBtn.addEventListener('click', undoLast);
+if(els.levelSelect){ els.levelSelect.addEventListener('change', () => { startNewGame(); const lbl = els.levelSelect.options[els.levelSelect.selectedIndex].textContent; showToast('רמת הקושי עודכנה: ' + lbl); }); } els.undoBtn.addEventListener('click', undoLast);
 els.revealBtn.addEventListener('click', onRevealAndFinish);
 els.nextQuestionBtn.addEventListener('click', onNextQuestion);
 els.newGameBtn.addEventListener('click', () => els.confirmModal.classList.remove('hidden'));
