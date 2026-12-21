@@ -30,7 +30,6 @@ body.projector{
 body.projector .card{background:#1e293b;border-color:#334155;color:#f8fafc;box-shadow:0 14px 36px rgba(0,0,0,.4)}
 body.projector .subtitle,body.projector .meta-pill{color:#cbd5e1}
 body.projector .q-box{background:#0f172a;border-color:#fb7185;color:#f8fafc}
-body.projector .q-box.bonus{background:#2d1f05;border-color:#f59e0b}
 body.projector .opt-btn{background:#0f172a;color:#f8fafc;border-color:#475569;box-shadow:0 5px 0 #334155}
 body.projector .opt-btn:hover:not(:disabled){background:#312e81;border-color:#818cf8}
 body.projector .control-btn.secondary{background:#0f172a;color:#f8fafc;border-color:#475569}
@@ -38,6 +37,8 @@ body.projector .score-chip{background:#0f172a;color:#f8fafc}
 body.projector .select-inline{background:#0f172a;color:#f8fafc;border-color:#475569}
 body.projector .rank-row{background:#0f172a;color:#f8fafc}
 body.projector .modal-card{background:#1e293b;border-color:#334155;color:#f8fafc}
+body.projector .lvl-tracker{background:rgba(129,140,248,.18);border-color:#6366f1;color:#e0e7ff}
+body.projector .lvl-dot{border-color:#818cf8;background:#1e293b}
 
 .wrap{
   max-width:1280px;height:100%;margin:0 auto;
@@ -100,11 +101,9 @@ h1{margin:0;font-size:clamp(1.08rem,2.2vh,1.42rem);line-height:1.15}
   font-weight:800;font-size:clamp(.8rem,1.5vh,.94rem);
   transition:transform .18s ease,box-shadow .18s ease;
 }
-.score-chip.bump{transform:scale(1.12);box-shadow:0 0 0 4px rgba(250,204,21,.45)}
 .score-chip.strike-hit{transform:scale(1.08);box-shadow:0 0 0 4px rgba(220,38,38,.45)}
 .score-dot{width:10px;height:10px;border-radius:50%;background:var(--tc);flex-shrink:0}
-.score-val{font-size:clamp(1rem,2vh,1.28rem);font-weight:900;color:var(--tc);min-width:1.3ch;text-align:center}
-.strikes-pill{font-size:.78rem;letter-spacing:1px;line-height:1}
+.strikes-pill{font-size:.82rem;letter-spacing:1px;line-height:1}
 
 /* Stage */
 .stage{
@@ -128,12 +127,27 @@ h1{margin:0;font-size:clamp(1.08rem,2.2vh,1.42rem);line-height:1.15}
   font-weight:800;font-size:clamp(.76rem,1.45vh,.9rem);
 }
 .meta-pill.level-pill{background:rgba(79,70,229,.14);color:#4338ca}
-.meta-pill.bonus-pill{background:#fef3c7;color:#b45309;border:2px solid #f59e0b}
 body.projector .meta-pill{background:rgba(251,113,133,.22);color:#fecdd3}
 body.projector .meta-pill.level-pill{background:rgba(129,140,248,.22);color:#c7d2fe}
-.progress-track{flex:1;min-width:100px;height:clamp(10px,1.3vh,13px);background:#e2e8f0;border-radius:999px;overflow:hidden}
-body.projector .progress-track{background:#334155}
-.progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#22c55e,#f59e0b,#e11d48);transition:width .35s ease}
+
+/* Cumulative level progress dots */
+.lvl-tracker{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:clamp(4px,0.65vh,6px) 12px;border-radius:999px;
+  background:#eef2ff;border:2px solid #c7d2fe;
+  font-weight:800;font-size:clamp(.76rem,1.4vh,.88rem);color:#3730a3;
+}
+.lvl-dots{display:inline-flex;align-items:center;gap:5px}
+.lvl-dot{
+  width:clamp(14px,2vh,18px);height:clamp(14px,2vh,18px);
+  border-radius:50%;border:2px solid #6366f1;background:#fff;
+  display:inline-grid;place-items:center;font-size:.68rem;line-height:1;
+  transition:transform .22s ease,background .22s ease,border-color .22s ease;
+}
+.lvl-dot.filled{
+  background:linear-gradient(135deg,#22c55e,#16a34a);
+  border-color:#15803d;color:#fff;transform:scale(1.12);
+}
 
 .q-box{
   flex:0 1 auto;min-height:clamp(95px,19vh,165px);
@@ -143,22 +157,13 @@ body.projector .progress-track{background:#334155}
   border-radius:20px;background:linear-gradient(135deg,#fff1f2,#f0f9ff);
   border:3px dashed #fb7185;
 }
-.q-box.bonus{
-  background:linear-gradient(135deg,#fef3c7,#fffbeb);
-  border:3px solid #f59e0b;
-  box-shadow:0 8px 24px rgba(245,158,11,.22);
-}
-.bonus-banner{
-  font-size:clamp(.82rem,1.6vh,.98rem);font-weight:900;
-  color:#b45309;background:#fde68a;padding:3px 12px;border-radius:999px;
-}
 .feedback-banner{
   flex:0 0 auto;text-align:center;font-size:clamp(.9rem,1.9vh,1.16rem);font-weight:800;
   padding:clamp(5px,0.9vh,8px) 14px;border-radius:14px;
 }
 .feedback-banner.good{background:var(--good-bg);color:var(--good)}
 .feedback-banner.bad{background:var(--bad-bg);color:var(--bad)}
-.feedback-banner.bonus{background:var(--bonus-bg);color:var(--bonus)}
+.feedback-banner.levelup{background:linear-gradient(90deg,#fef3c7,#dcfce7);color:#0f172a;border:2px solid #f59e0b}
 
 .options-grid{
   flex:0 0 auto;display:grid;
@@ -183,10 +188,10 @@ body.projector .progress-track{background:#334155}
 }
 .controls-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 
-/* Team pick step (award or strike) */
+/* Team failure/strike step */
 .team-pick-header{text-align:center}
-.team-pick-title{margin:0;font-size:clamp(1.35rem,3.4vh,2.2rem);font-weight:900}
-.team-pick-hint{margin:4px 0 0;color:var(--muted);font-size:clamp(.84rem,1.6vh,1rem);font-weight:700}
+.team-pick-title{margin:0;font-size:clamp(1.3rem,3.2vh,2.05rem);font-weight:900}
+.team-pick-hint{margin:4px 0 0;color:var(--muted);font-size:clamp(.82rem,1.55vh,.98rem);font-weight:700}
 .team-pick-grid{
   flex:1 1 auto;min-height:0;display:grid;
   grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
@@ -194,17 +199,17 @@ body.projector .progress-track{background:#334155}
 }
 .team-pick-btn{
   border:none;border-radius:20px;background:var(--tc);color:#fff;
-  padding:clamp(12px,2.4vh,22px) 14px;
+  padding:clamp(12px,2.2vh,20px) 14px;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   font-family:inherit;cursor:pointer;
   box-shadow:0 7px 0 rgba(15,23,42,.22);transition:transform .12s,filter .12s;
-  min-height:clamp(74px,13vh,120px);
+  min-height:clamp(74px,12.5vh,114px);
 }
 .team-pick-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
-.team-pick-name{font-size:clamp(1.15rem,2.8vh,1.75rem);font-weight:900}
-.team-pick-sub{font-size:clamp(.78rem,1.5vh,.94rem);font-weight:700;opacity:.94}
+.team-pick-name{font-size:clamp(1.12rem,2.6vh,1.68rem);font-weight:900}
+.team-pick-sub{font-size:clamp(.78rem,1.5vh,.92rem);font-weight:700;opacity:.95}
 
-/* Summary screen (no finals) */
+/* Summary screen */
 .end-screen{
   flex:1 1 auto;min-height:0;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:clamp(8px,1.6vh,14px);
@@ -239,6 +244,14 @@ body.projector .progress-track{background:#334155}
   opacity:0;pointer-events:none;z-index:130;transition:opacity .22s ease,transform .22s ease;
 }
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.levelup-banner{
+  position:fixed;top:18%;left:50%;transform:translateX(-50%) scale(.9);
+  background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;
+  padding:14px 28px;border-radius:999px;font-size:clamp(1.2rem,2.8vh,1.7rem);font-weight:900;
+  box-shadow:0 16px 40px rgba(239,68,68,.45);z-index:140;opacity:0;pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease;
+}
+.levelup-banner.show{opacity:1;transform:translateX(-50%) scale(1)}
 .hidden{display:none!important}
 #confettiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99}
 @media(max-width:640px){
@@ -256,7 +269,7 @@ body.projector .progress-track{background:#334155}
       <div class="brand-emoji">💡</div>
       <div>
         <h1>טריוויה מתקדמת — חמשת המקצועות</h1>
-        <p class="subtitle">רמת הקושי עולה כל 3 שאלות • 3 פסילות והקבוצה נפסלת • שאלות בונוס מבטלות פסילה!</p>
+        <p class="subtitle">עלייה לרמה הבאה אחרי 3 תשובות נכונות מצטברות • 3 פסילות והקבוצה מודחת</p>
       </div>
     </div>
     <div class="top-actions">
@@ -264,7 +277,7 @@ body.projector .progress-track{background:#334155}
       <select id="teamCountSelect" class="select-inline" aria-label="בחירת מספר קבוצות"></select>
       <button type="button" id="projectorBtn" class="control-btn secondary">📽 מצב מקרן</button>
       <button type="button" id="fullscreenBtn" class="control-btn secondary"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg> מסך מלא</button>
-      <a href="index.html?subject=general" class="control-btn pink">↩ חזרה לידע כללי</a>
+      <a href="index.html?subject=general" class="control-btn pink">↩ חזרה לפורטל</a>
     </div>
   </header>
 
@@ -279,12 +292,15 @@ body.projector .progress-track{background:#334155}
       <div class="progress-row">
         <span id="qCounter" class="meta-pill">שאלה 1</span>
         <span id="levelPill" class="meta-pill level-pill">🔥 רמה 1 מתוך 5</span>
-        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        <div class="lvl-tracker" title="תשובות נכונות מצטברות לעליית רמה">
+          <span id="lvlTrackerLabel">התקדמות ברמה: 0/3</span>
+          <span id="lvlDots" class="lvl-dots"></span>
+        </div>
         <span id="qSubject" class="meta-pill">🔢 מתמטיקה</span>
       </div>
 
       <div id="qBox" class="q-box"></div>
-      <div id="feedbackBanner" class="feedback-banner">✨ בחרו את התשובה הנכונה — תשובה שגויה יכולה לסמן פסילה לקבוצה</div>
+      <div id="feedbackBanner" class="feedback-banner">✨ בחרו תשובה — אחרי כל תשובה נציג מסך לסימון פסילה לקבוצה שנכשלה</div>
       <div id="optionsGrid" class="options-grid"></div>
 
       <div class="controls-bar">
@@ -296,21 +312,25 @@ body.projector .progress-track{background:#334155}
       </div>
     </div>
 
-    <!-- שלב 2: בחירת הקבוצה שענתה נכון -->
-    <div id="stepTeamSelect" class="step-pane hidden">
+    <!-- שלב 2: סימון פסילה לקבוצה שנכשלה בלבד -->
+    <div id="stepFailSelect" class="step-pane hidden">
       <div class="progress-row">
         <span id="qCounter2" class="meta-pill">שאלה 1</span>
-        <div class="progress-track"><div id="progressFill2" class="progress-fill"></div></div>
-        <span id="awardModePill" class="meta-pill level-pill">🏅 חלוקת נקודה</span>
+        <span id="levelPill2" class="meta-pill level-pill">🔥 רמה 1 מתוך 5</span>
+        <div class="lvl-tracker">
+          <span id="lvlTrackerLabel2">התקדמות ברמה: 0/3</span>
+          <span id="lvlDots2" class="lvl-dots"></span>
+        </div>
+        <span class="meta-pill" style="background:var(--bad-bg);color:var(--bad)">❌ סימון פסילה בלבד</span>
       </div>
-      <div id="revealedAnswerBox" class="q-box" style="min-height:0;padding:12px 18px;border-style:solid;border-color:#22c55e;font-size:clamp(1.1rem,2.4vh,1.6rem)"></div>
+      <div id="revealedAnswerBox" class="q-box" style="min-height:0;padding:12px 18px;border-style:solid;border-color:#22c55e;font-size:clamp(1.08rem,2.3vh,1.5rem)"></div>
       <div class="team-pick-header">
-        <h2 id="pickTitle" class="team-pick-title">איזו קבוצה ענתה נכון?</h2>
-        <p id="pickHint" class="team-pick-hint">לחצו על הקבוצה כדי להעניק לה נקודה ולעבור לשאלה הבאה</p>
+        <h2 id="pickTitle" class="team-pick-title">איזו קבוצה נכשלה בשאלה?</h2>
+        <p id="pickHint" class="team-pick-hint">ללא הוספת נקודות — לחצו על קבוצה שנכשלה כדי לסמן לה פסילה (3 פסילות = הדחה), או המשיכו לשאלה הבאה</p>
       </div>
-      <div id="teamPickGrid" class="team-pick-grid"></div>
+      <div id="teamFailGrid" class="team-pick-grid"></div>
       <div class="controls-bar">
-        <button type="button" id="noTeamBtn" class="control-btn secondary">⏭ אף קבוצה לא ענתה</button>
+        <button type="button" id="nextQuestionBtn" class="control-btn success">⏭ המשך לשאלה הבאה (אף קבוצה לא נכשלה)</button>
         <button type="button" id="newGameBtn2" class="control-btn secondary">🔄 משחק חדש</button>
       </div>
     </div>
@@ -323,16 +343,16 @@ body.projector .progress-track{background:#334155}
     <div id="rankingList" class="podium"></div>
     <div class="controls-bar" style="justify-content:center">
       <button type="button" id="playAgainBtn" class="control-btn success">🔄 שחקו שוב</button>
-      <a href="index.html?subject=general" class="control-btn pink">↩ חזרה לידע כללי</a>
+      <a href="index.html?subject=general" class="control-btn pink">↩ חזרה לפורטל</a>
     </div>
   </section>
 </div>
 
-<!-- Modal: Strike assignment -->
+<!-- Modal: Quick strike assignment during question -->
 <div id="strikeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
   <div class="modal-card">
     <h3>איזו קבוצה קיבלה פסילה? ❌</h3>
-    <p class="subtitle">אחרי 3 פסילות הקבוצה נפסלת ולא מופיעה יותר במשחק</p>
+    <p class="subtitle">אחרי 3 פסילות הקבוצה מודחת ולא מופיעה יותר במשחק</p>
     <div id="strikeTeamGrid" class="strike-grid"></div>
     <div class="modal-actions">
       <button type="button" id="closeStrikeModalBtn" class="control-btn secondary">סגירה</button>
@@ -343,7 +363,7 @@ body.projector .progress-track{background:#334155}
 <!-- Modal: Reset confirm -->
 <div id="confirmResetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
   <div class="modal-card">
-    <h3>להתחיל משחק חדש? כל הניקוד והפסילות יתאפסו.</h3>
+    <h3>להתחיל משחק חדש? כל הפסילות וההתקדמות ברמות יתאפסו.</h3>
     <div class="modal-actions">
       <button type="button" id="cancelResetBtn" class="control-btn secondary">ביטול</button>
       <button type="button" id="confirmResetBtn" class="control-btn danger">אפס והתחל מחדש</button>
@@ -351,6 +371,7 @@ body.projector .progress-track{background:#334155}
   </div>
 </div>
 
+<div id="levelUpBanner" class="levelup-banner" role="status" aria-live="polite"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -367,49 +388,61 @@ const TEAM_COLORS = [
   {name:'קבוצה 10', color:'#475569'}
 ];
 
-// 5 levels x 3 questions each = 15 escalating questions covering all 5 other subjects + bonus recovery questions
+// מאגר שאלות מדורג — רמה 1 מתחילה בשאלות קלות מאוד לילדים ומטפסת בהדרגה עד רמה 5
 const QUESTION_BANK = [
-  // Level 1 (קל)
-  {lvl:1, subj:'מתמטיקה', icon:'🔢', q:'כמה הם 8 × 7?', a:'56', opts:['54','56','63','48']},
-  {lvl:1, subj:'אנגלית', icon:'🔤', q:'מה פירוש המילה "library" באנגלית?', a:'ספרייה', opts:['מטבח','חנות','ספרייה','גינה']},
-  {lvl:1, subj:'שפה ועברית', icon:'📖', q:'מהי מילה נרדפת למילה "אמיץ"?', a:'גיבור', opts:['עצוב','גיבור','מהיר','שקט']},
-  // Level 2 (בינוני)
-  {lvl:2, subj:'מדעים', icon:'🔬', q:'איזה גז צמחים קולטים בתהליך הפוטוסינתזה?', a:'פחמן דו-חמצני', opts:['חמצן','חנקן','פחמן דו-חמצני','הליום']},
+  // רמה 1 — קל מאוד לילדים
+  {lvl:1, subj:'מתמטיקה', icon:'🔢', q:'כמה הם 2 + 3?', a:'5', opts:['4','5','6','7']},
+  {lvl:1, subj:'אנגלית', icon:'🔤', q:'מה פירוש המילה "cat" באנגלית?', a:'חתול', opts:['כלב','דג','חתול','ציפור']},
+  {lvl:1, subj:'שפה ועברית', icon:'📖', q:'מהו ההפך מהמילה "גדול"?', a:'קטן', opts:['גבוה','קטן','מהיר','חזק']},
+  {lvl:1, subj:'מדעים', icon:'🔬', q:'באיזה צבע השמיים ביום בהיר?', a:'כחול', opts:['כחול','ירוק','צהוב','אדום']},
+  {lvl:1, subj:'מתמטיקה', icon:'🔢', q:'כמה אצבעות יש ביד אחת?', a:'5', opts:['4','5','6','10']},
+  {lvl:1, subj:'אנגלית', icon:'🔤', q:'מה פירוש המילה "sun" באנגלית?', a:'שמש', opts:['ירח','כוכב','שמש','ענן']},
+  // רמה 2 — קל
+  {lvl:2, subj:'מתמטיקה', icon:'🔢', q:'כמה הם 6 × 4?', a:'24', opts:['20','22','24','28']},
+  {lvl:2, subj:'אנגלית', icon:'🔤', q:'מה פירוש המילה "library" באנגלית?', a:'ספרייה', opts:['מטבח','חנות','ספרייה','גינה']},
+  {lvl:2, subj:'שפה ועברית', icon:'📖', q:'מהי מילה נרדפת למילה "אמיץ"?', a:'גיבור', opts:['עצוב','גיבור','מהיר','שקט']},
+  {lvl:2, subj:'מדעים', icon:'🔬', q:'כמה כוכבי לכת יש במערכת השמש שלנו?', a:'8', opts:['7','8','9','10']},
   {lvl:2, subj:'היסטוריה ומולדת', icon:'🏛', q:'באיזו שנה הוקמה מדינת ישראל?', a:'1948', opts:['1945','1948','1952','1967']},
-  {lvl:2, subj:'מתמטיקה', icon:'🔢', q:'מהו 25% מתוך 120?', a:'30', opts:['25','30','35','40']},
-  // Bonus recovery question after level 2
-  {lvl:2, bonus:true, subj:'מדעים', icon:'🔬', q:'שאלת בונוס! כמה כוכבי לכת יש במערכת השמש שלנו?', a:'8', opts:['7','8','9','10']},
-  // Level 3 (מאתגר)
+  // רמה 3 — בינוני
+  {lvl:3, subj:'מדעים', icon:'🔬', q:'איזה גז צמחים קולטים בתהליך הפוטוסינתזה?', a:'פחמן דו-חמצני', opts:['חמצן','חנקן','פחמן דו-חמצני','הליום']},
+  {lvl:3, subj:'מתמטיקה', icon:'🔢', q:'מהו 25% מתוך 120?', a:'30', opts:['25','30','35','40']},
   {lvl:3, subj:'אנגלית', icon:'🔤', q:'בחר את ההטיה הנכונה: Yesterday, Dana ___ a book.', a:'read', opts:['reads','reading','read','will read']},
   {lvl:3, subj:'שפה ועברית', icon:'📖', q:'מהו השורש של המילה "התכתבות"?', a:'כ-ת-ב', opts:['ת-כ-ב','כ-ת-ב','ה-ת-כ','כ-ו-ת']},
   {lvl:3, subj:'היסטוריה ומולדת', icon:'🏛', q:'מי היה ראש הממשלה הראשון של מדינת ישראל?', a:'דוד בן-גוריון', opts:['משה שרת','לוי אשכול','דוד בן-גוריון','גולדה מאיר']},
-  // Level 4 (קשה)
+  // רמה 4 — מאתגר
   {lvl:4, subj:'מדעים', icon:'🔬', q:'מהו האיבר הגדול ביותר בגוף האדם?', a:'העור', opts:['הלב','הכבד','הריאות','העור']},
   {lvl:4, subj:'מתמטיקה', icon:'🔢', q:'פתרו: 3x − 7 = 20. מהו x?', a:'9', opts:['7','8','9','11']},
   {lvl:4, subj:'אנגלית', icon:'🔤', q:'מה ההפך (Antonym) של המילה "generous"?', a:'selfish', opts:['kind','selfish','brave','funny']},
-  // Bonus recovery question before final level
-  {lvl:4, bonus:true, subj:'היסטוריה ומולדת', icon:'🏛', q:'שאלת בונוס! מי חזה את המדינה היהודית וכתב את "מדינת היהודים"?', a:'בנימין זאב הרצל', opts:['חיים ויצמן','בנימין זאב הרצל','אליעזר בן-יהודה','זאב ז׳בוטינסקי']},
-  // Level 5 (אלופים)
-  {lvl:5, subj:'שפה ועברית', icon:'📖', q:'איזו מן המילים היא שם פעולה בבניין הפעיל?', a:'התלהבות', opts:['שמירה','התלהבות','הקפצה','כתיבה']},
+  {lvl:4, subj:'היסטוריה ומולדת', icon:'🏛', q:'מי חזה את המדינה היהודית וכתב את "מדינת היהודים"?', a:'בנימין זאב הרצל', opts:['חיים ויצמן','בנימין זאב הרצל','אליעזר בן-יהודה','זאב ז׳בוטינסקי']},
+  // רמה 5 — אלופים
+  {lvl:5, subj:'שפה ועברית', icon:'📖', q:'איזו מן המילים היא שם פעולה בבניין הפעיל?', a:'הקפצה', opts:['שמירה','התלהבות','הקפצה','כתיבה']},
   {lvl:5, subj:'מדעים', icon:'🔬', q:'מהי יחידת המידה הבסיסית של כוח במערכת SI?', a:'ניוטון', opts:['ג׳ול','ואט','ניוטון','וולט']},
-  {lvl:5, subj:'מתמטיקה', icon:'🔢', q:'מהו השטח של משולש שבסיסו 14 ס״מ וגובהו 9 ס״מ?', a:'63 סמ״ר', opts:['126 סמ״ר','63 סמ״ר','46 סמ״ר','72 סמ״ר']}
+  {lvl:5, subj:'מתמטיקה', icon:'🔢', q:'מהו השטח של משולש שבסיסו 14 ס״מ וגובהו 9 ס״מ?', a:'63 סמ״ר', opts:['126 סמ״ר','63 סמ״ר','46 סמ״ר','72 סמ״ר']},
+  {lvl:5, subj:'מדעים', icon:'🔬', q:'איזה יסוד כימי מסומן באותיות Au?', a:'זהב', opts:['כסף','זהב','נחושת','ברזל']}
 ];
-// Fix exact Hebrew grammar question answer
-QUESTION_BANK[14] = {lvl:5, subj:'שפה ועברית', icon:'📖', q:'איזו מן המילים היא שם פעולה בבניין הפעיל?', a:'הקפצה', opts:['שמירה','התלהבות','הקפצה','כתיבה']};
 
 const MAX_STRIKES = 3;
+const MAX_LEVEL = 5;
+const CORRECT_TO_LEVEL_UP = 3;
 const SESSION_KEY = 'kitat_session_v1';
 const PROJ_KEY = 'kitat_projector_v1';
 
 let numTeams = 4;
-let teams = []; // {idx, name, color, score, strikes, eliminated}
-let deck = [];
-let qIndex = 0;
+let teams = []; // {idx, name, color, strikes, eliminated}
+let currentLevel = 1;
+let correctInLevel = 0; // מצטבר 0..3 — אינו מתאפס בשגיאה!
+let questionNumber = 0;
+let levelQueues = {};
+let lastQuestionText = '';
+let currentQ = null;
 let currentOpts = [];
+let answerWasCorrect = false;
+let strikesInCurrentStep = 0;
 let history = [];
 let stepLocked = false;
 let stepTimer = null;
 let toastTimer = null;
+let levelUpTimer = null;
 
 function clearTimers(){ if(stepTimer){ clearTimeout(stepTimer); stepTimer = null; } }
 
@@ -422,14 +455,25 @@ function shuffle(arr){
   return a;
 }
 
-function buildEscalatingDeck(){
-  const result = [];
-  for(let lvl=1; lvl<=5; lvl++){
-    const normals = shuffle(QUESTION_BANK.filter(q=>q.lvl===lvl && !q.bonus));
-    const bonuses = shuffle(QUESTION_BANK.filter(q=>q.lvl===lvl && q.bonus));
-    result.push(...normals, ...bonuses);
+function resetLevelQueues(){
+  levelQueues = {};
+  for(let lvl=1; lvl<=MAX_LEVEL; lvl++){
+    levelQueues[lvl] = shuffle(QUESTION_BANK.filter(q=>q.lvl===lvl));
   }
-  return result;
+}
+
+function pickNextQuestionForCurrentLevel(){
+  let qList = levelQueues[currentLevel] || [];
+  if(qList.length === 0){
+    qList = shuffle(QUESTION_BANK.filter(q=>q.lvl===currentLevel));
+    if(qList.length > 1 && qList[0].q === lastQuestionText){
+      qList.push(qList.shift());
+    }
+    levelQueues[currentLevel] = qList;
+  }
+  const next = levelQueues[currentLevel].shift();
+  lastQuestionText = next.q;
+  return next;
 }
 
 function showToast(msg){
@@ -438,6 +482,15 @@ function showToast(msg){
   el.classList.add('show');
   if(toastTimer) clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>el.classList.remove('show'), 2600);
+}
+
+function showLevelUpBanner(newLevel){
+  const el = document.getElementById('levelUpBanner');
+  el.textContent = `🎉 כל הכבוד! עליתם לרמה ${newLevel}!`;
+  el.classList.add('show');
+  fireConfetti(90);
+  if(levelUpTimer) clearTimeout(levelUpTimer);
+  levelUpTimer = setTimeout(()=>el.classList.remove('show'), 2600);
 }
 
 function updateUndoBtn(){
@@ -474,18 +527,32 @@ function initTeamSelect(){
   });
 }
 
-function renderScores(bumpIdx = -1, hitIdx = -1){
+function renderLevelProgress(){
+  const dotsHtml = Array.from({length:CORRECT_TO_LEVEL_UP}, (_,i)=>
+    `<span class="lvl-dot ${i < correctInLevel ? 'filled' : ''}">${i < correctInLevel ? '★' : ''}</span>`
+  ).join('');
+  const labelText = currentLevel >= MAX_LEVEL
+    ? `רמת שיא! (${correctInLevel}/${CORRECT_TO_LEVEL_UP})`
+    : `התקדמות ברמה: ${correctInLevel}/${CORRECT_TO_LEVEL_UP}`;
+  document.getElementById('levelPill').textContent = `🔥 רמה ${currentLevel} מתוך ${MAX_LEVEL}`;
+  document.getElementById('levelPill2').textContent = `🔥 רמה ${currentLevel} מתוך ${MAX_LEVEL}`;
+  document.getElementById('lvlTrackerLabel').textContent = labelText;
+  document.getElementById('lvlTrackerLabel2').textContent = labelText;
+  document.getElementById('lvlDots').innerHTML = dotsHtml;
+  document.getElementById('lvlDots2').innerHTML = dotsHtml;
+}
+
+function renderScores(hitIdx = -1){
   const row = document.getElementById('scoresRow');
   const active = activeTeams();
   if(active.length === 0){
     row.innerHTML = '<span style="font-weight:800;color:#dc2626">כל הקבוצות נפסלו!</span>';
   } else {
     row.innerHTML = active.map(t=>{
-      const strikesText = t.strikes > 0 ? '❌'.repeat(t.strikes) : '✓';
-      return `<div class="score-chip ${t.idx===bumpIdx?'bump':''} ${t.idx===hitIdx?'strike-hit':''}" style="--tc:${t.color}">
+      const strikesText = t.strikes > 0 ? '❌'.repeat(t.strikes) : '✓ פעילה';
+      return `<div class="score-chip ${t.idx===hitIdx?'strike-hit':''}" style="--tc:${t.color}">
         <span class="score-dot"></span>
         <span>${t.name}</span>
-        <span class="score-val">${t.score}</span>
         <span class="strikes-pill" title="פסילות: ${t.strikes}/${MAX_STRIKES}">${strikesText}</span>
       </div>`;
     }).join('');
@@ -493,46 +560,27 @@ function renderScores(bumpIdx = -1, hitIdx = -1){
   updateUndoBtn();
 }
 
-function renderTeamPickButtons(isBonus){
-  const grid = document.getElementById('teamPickGrid');
+function renderFailButtons(){
+  const grid = document.getElementById('teamFailGrid');
   const active = activeTeams();
-  grid.innerHTML = active.map(t=>{
-    const sub = isBonus && t.strikes > 0
-      ? `+1 נקודה וביטול פסילה! (${t.strikes}/${MAX_STRIKES})`
-      : `+1 נקודה (כרגע: ${t.score})`;
-    return `<button type="button" class="team-pick-btn" style="--tc:${t.color}" onclick="awardTeam(${t.idx})">
+  grid.innerHTML = active.map(t=>`
+    <button type="button" class="team-pick-btn" style="--tc:${t.color}" onclick="addStrike(${t.idx}, true)">
       <span class="team-pick-name">${t.name}</span>
-      <span class="team-pick-sub">${sub}</span>
-    </button>`;
-  }).join('');
+      <span class="team-pick-sub">סמן פסילה (כרגע: ${t.strikes}/${MAX_STRIKES})</span>
+    </button>
+  `).join('');
+  const nextBtn = document.getElementById('nextQuestionBtn');
+  nextBtn.textContent = strikesInCurrentStep > 0
+    ? '⏭ המשך לשאלה הבאה'
+    : '⏭ המשך לשאלה הבאה (אף קבוצה לא נכשלה)';
 }
-
-window.awardTeam = function(idx){
-  if(stepLocked) return;
-  stepLocked = true;
-  const t = teams[idx];
-  const q = deck[qIndex];
-  const recovered = !!(q.bonus && t.strikes > 0);
-  t.score += 1;
-  if(recovered) t.strikes -= 1;
-  history.push({type:'award', idx, recovered});
-  renderScores(idx, -1);
-  if(recovered){
-    showToast(`🌟 ${t.name} קיבלה +1 נקודה וביטלה פסילה!`);
-  } else {
-    showToast(`+1 נקודה ל${t.name}!`);
-  }
-  fireConfetti(q.bonus ? 85 : 50);
-  clearTimers();
-  stepTimer = setTimeout(()=>{ qIndex++; showQuestion(); }, 650);
-};
 
 function openStrikeModal(){
   const active = activeTeams();
   if(active.length === 0) return;
   const grid = document.getElementById('strikeTeamGrid');
   grid.innerHTML = active.map(t=>`
-    <button type="button" class="team-pick-btn" style="--tc:${t.color};min-height:70px;padding:10px" onclick="addStrike(${t.idx})">
+    <button type="button" class="team-pick-btn" style="--tc:${t.color};min-height:70px;padding:10px" onclick="addStrike(${t.idx}, false)">
       <span class="team-pick-name" style="font-size:1.1rem">${t.name}</span>
       <span class="team-pick-sub">פסילות: ${t.strikes}/${MAX_STRIKES}</span>
     </button>
@@ -544,21 +592,24 @@ function closeStrikeModal(){
   document.getElementById('strikeModal').classList.add('hidden');
 }
 
-window.addStrike = function(idx){
+window.addStrike = function(idx, fromFailStep){
   closeStrikeModal();
   const t = teams[idx];
   if(!t || t.eliminated) return;
   t.strikes += 1;
   const eliminatedNow = t.strikes >= MAX_STRIKES;
   if(eliminatedNow) t.eliminated = true;
-  history.push({type:'strike', idx, eliminatedNow});
-  renderScores(-1, idx);
+  if(fromFailStep) strikesInCurrentStep += 1;
+  history.push({type:'strike', idx, eliminatedNow, fromFailStep});
+  renderScores(idx);
   if(eliminatedNow){
-    showToast(`🚫 ${t.name} צברה 3 פסילות ונפסלה מהמשחק!`);
+    showToast(`🚫 ${t.name} צברה 3 פסילות והודחה מהמשחק!`);
   } else {
     showToast(`❌ פסילה ל${t.name} (${t.strikes}/${MAX_STRIKES})`);
   }
-  // Check if all teams eliminated or only 1 remains when game started with >1
+  if(!document.getElementById('stepFailSelect').classList.contains('hidden')){
+    renderFailButtons();
+  }
   if(activeTeams().length === 0){
     clearTimers();
     stepTimer = setTimeout(()=>showEndScreen('כל הקבוצות נפסלו!'), 700);
@@ -575,59 +626,85 @@ document.getElementById('undoBtn').addEventListener('click', ()=>{
   const last = history.pop();
   if(!last) return;
   const t = teams[last.idx];
-  if(last.type === 'award'){
-    t.score = Math.max(0, t.score - 1);
-    if(last.recovered) t.strikes = Math.min(MAX_STRIKES, t.strikes + 1);
-    showToast(`בוטלה נקודה מ${t.name}`);
-  } else if(last.type === 'strike'){
+  if(last.type === 'strike'){
     t.strikes = Math.max(0, t.strikes - 1);
     if(last.eliminatedNow) t.eliminated = false;
+    if(last.fromFailStep && strikesInCurrentStep > 0) strikesInCurrentStep -= 1;
     showToast(`בוטלה פסילה מ${t.name}`);
   }
   renderScores();
-  if(!document.getElementById('stepTeamSelect').classList.contains('hidden')){
-    renderTeamPickButtons(!!deck[qIndex]?.bonus);
+  if(!document.getElementById('stepFailSelect').classList.contains('hidden')){
+    renderFailButtons();
   }
 });
 
-document.getElementById('noTeamBtn').addEventListener('click', ()=>{
+document.getElementById('nextQuestionBtn').addEventListener('click', ()=>{
   if(stepLocked) return;
   stepLocked = true;
   clearTimers();
-  qIndex++;
   showQuestion();
 });
 
-function goToTeamSelect(){
-  const q = deck[qIndex];
-  const pct = Math.round(((qIndex+1)/deck.length)*100);
-  document.getElementById('qCounter2').textContent = `שאלה ${qIndex+1} מתוך ${deck.length}`;
-  document.getElementById('progressFill2').style.width = `${pct}%`;
-  document.getElementById('revealedAnswerBox').textContent = `✅ ${q.a}`;
-  document.getElementById('awardModePill').textContent = q.bonus ? '🌟 בונוס: נקודה + ביטול פסילה' : '🏅 חלוקת נקודה';
-  document.getElementById('pickTitle').textContent = q.bonus ? 'איזו קבוצה זכתה בשאלת הבונוס?' : 'איזו קבוצה ענתה נכון?';
-  document.getElementById('pickHint').textContent = q.bonus
-    ? 'הקבוצה תקבל +1 נקודה ואם יש לה פסילה — פסילה אחת תבוטל!'
-    : 'לחצו על הקבוצה כדי להעניק לה +1 נקודה ולעבור לשאלה הבאה';
-  renderTeamPickButtons(!!q.bonus);
+function handleCorrectLevelProgress(){
+  if(currentLevel < MAX_LEVEL){
+    correctInLevel += 1;
+    if(correctInLevel >= CORRECT_TO_LEVEL_UP){
+      currentLevel += 1;
+      correctInLevel = 0;
+      renderLevelProgress();
+      showLevelUpBanner(currentLevel);
+      showToast(`🎉 3 תשובות נכונות מצטברות! עליתם לרמה ${currentLevel}!`);
+      return true;
+    }
+  } else {
+    correctInLevel = Math.min(CORRECT_TO_LEVEL_UP, correctInLevel + 1);
+  }
+  renderLevelProgress();
+  return false;
+}
+
+function goToFailSelect(wasCorrect, leveledUp){
+  strikesInCurrentStep = 0;
+  document.getElementById('qCounter2').textContent = `שאלה ${questionNumber}`;
+  document.getElementById('revealedAnswerBox').textContent = `✅ התשובה הנכונה: ${currentQ.a}`;
+  document.getElementById('pickTitle').textContent = wasCorrect
+    ? (leveledUp ? `🎉 עליתם לרמה ${currentLevel}! האם קבוצה נכשלה?` : '✅ תשובה נכונה! האם קבוצה נכשלה בשאלה?')
+    : 'איזו קבוצה נכשלה בשאלה?';
+  document.getElementById('pickHint').textContent = wasCorrect
+    ? 'ללא הוספת נקודות — אם קבוצה נכשלה לפני כן לחצו עליה לסימון פסילה, אחרת לחצו "המשך לשאלה הבאה"'
+    : `מונה ההתקדמות לא התאפס (${correctInLevel}/${CORRECT_TO_LEVEL_UP}) — סמנו פסילה לקבוצה שנכשלה או המשיכו`;
+  renderLevelProgress();
+  renderFailButtons();
   document.getElementById('stepQuestion').classList.add('hidden');
-  document.getElementById('stepTeamSelect').classList.remove('hidden');
+  document.getElementById('stepFailSelect').classList.remove('hidden');
   stepLocked = false;
 }
 
-function revealAnswer(){
+function revealAnswer(wasCorrect = false){
   if(stepLocked) return;
   stepLocked = true;
-  const q = deck[qIndex];
+  answerWasCorrect = wasCorrect;
   document.querySelectorAll('.opt-btn').forEach((b, i)=>{
-    if(currentOpts[i] === q.a) b.classList.add('correct');
+    if(currentOpts[i] === currentQ.a) b.classList.add('correct');
     b.disabled = true;
   });
+  let leveledUp = false;
   const fb = document.getElementById('feedbackBanner');
-  fb.className = q.bonus ? 'feedback-banner bonus' : 'feedback-banner good';
-  fb.textContent = `✅ התשובה הנכונה: "${q.a}"`;
+  if(wasCorrect){
+    leveledUp = handleCorrectLevelProgress();
+    if(leveledUp){
+      fb.className = 'feedback-banner levelup';
+      fb.textContent = `🎉 נכון! 3 תשובות נכונות מצטברות — עליתם לרמה ${currentLevel}!`;
+    } else {
+      fb.className = 'feedback-banner good';
+      fb.textContent = `✅ תשובה נכונה! התקדמות ברמה: ${correctInLevel}/${CORRECT_TO_LEVEL_UP}`;
+    }
+  } else {
+    fb.className = 'feedback-banner bad';
+    fb.textContent = `👀 התשובה הנכונה: "${currentQ.a}" (התקדמות ברמה נשארה ${correctInLevel}/${CORRECT_TO_LEVEL_UP})`;
+  }
   clearTimers();
-  stepTimer = setTimeout(goToTeamSelect, 850);
+  stepTimer = setTimeout(()=>goToFailSelect(wasCorrect, leveledUp), 850);
 }
 
 function showQuestion(){
@@ -637,36 +714,24 @@ function showQuestion(){
     showEndScreen('כל הקבוצות נפסלו!');
     return;
   }
-  if(qIndex >= deck.length){
-    showEndScreen('כל השאלות הסתיימו!');
-    return;
-  }
-  const q = deck[qIndex];
-  currentOpts = shuffle(q.opts);
-  const pct = Math.round(((qIndex+1)/deck.length)*100);
+  questionNumber += 1;
+  currentQ = pickNextQuestionForCurrentLevel();
+  currentOpts = shuffle(currentQ.opts);
 
   document.getElementById('gameArea').classList.remove('hidden');
   document.getElementById('endScreen').classList.add('hidden');
   document.getElementById('stepQuestion').classList.remove('hidden');
-  document.getElementById('stepTeamSelect').classList.add('hidden');
+  document.getElementById('stepFailSelect').classList.add('hidden');
 
-  document.getElementById('qCounter').textContent = `שאלה ${qIndex+1} מתוך ${deck.length}`;
-  document.getElementById('levelPill').textContent = q.bonus ? `🌟 בונוס (רמה ${q.lvl})` : `🔥 רמה ${q.lvl} מתוך 5`;
-  document.getElementById('levelPill').className = q.bonus ? 'meta-pill bonus-pill' : 'meta-pill level-pill';
-  document.getElementById('qSubject').textContent = `${q.icon} ${q.subj}`;
-  document.getElementById('progressFill').style.width = `${pct}%`;
+  document.getElementById('qCounter').textContent = `שאלה ${questionNumber}`;
+  document.getElementById('qSubject').textContent = `${currentQ.icon} ${currentQ.subj}`;
+  renderLevelProgress();
 
-  const qBox = document.getElementById('qBox');
-  qBox.className = q.bonus ? 'q-box bonus' : 'q-box';
-  qBox.innerHTML = q.bonus
-    ? `<span class="bonus-banner">🌟 שאלת בונוס — ביטול פסילה אחת + נקודה!</span><div>${q.q}</div>`
-    : `<div>${q.q}</div>`;
+  document.getElementById('qBox').innerHTML = `<div>${currentQ.q}</div>`;
 
   const fb = document.getElementById('feedbackBanner');
-  fb.className = q.bonus ? 'feedback-banner bonus' : 'feedback-banner';
-  fb.textContent = q.bonus
-    ? '🌟 הזדמנות להחזיר פסילה שפוסלת אתכם!'
-    : '✨ בחרו את התשובה הנכונה — טעות? לחצו "סמן פסילה לקבוצה"';
+  fb.className = 'feedback-banner';
+  fb.textContent = '✨ בחרו תשובה — טעות לא מאפסת את ההתקדמות, וניתן לסמן פסילה לקבוצה שנכשלה';
 
   document.getElementById('optionsGrid').innerHTML = currentOpts.map((opt, idx)=>`
     <button type="button" class="opt-btn" onclick="chooseOption(${idx})">${opt}</button>
@@ -675,51 +740,53 @@ function showQuestion(){
 
 window.chooseOption = function(idx){
   if(stepLocked) return;
-  const q = deck[qIndex];
   const chosen = currentOpts[idx];
   const btns = document.querySelectorAll('.opt-btn');
   const fb = document.getElementById('feedbackBanner');
-  if(chosen === q.a){
-    revealAnswer();
+  if(chosen === currentQ.a){
+    revealAnswer(true);
   } else {
     btns[idx].classList.add('wrong');
     btns[idx].disabled = true;
     fb.className = 'feedback-banner bad';
-    fb.textContent = `❌ תשובה שגויה ("${chosen}"). אפשר לסמן פסילה לקבוצה או לנסות שוב!`;
+    fb.textContent = `❌ "${chosen}" — לא נכון. המונה נשאר על ${correctInLevel}/${CORRECT_TO_LEVEL_UP}! אפשר לסמן פסילה או להציג תשובה`;
   }
 };
 
-document.getElementById('revealBtn').addEventListener('click', revealAnswer);
+document.getElementById('revealBtn').addEventListener('click', ()=>revealAnswer(false));
 
 function showEndScreen(reason){
   document.getElementById('gameArea').classList.add('hidden');
   document.getElementById('endScreen').classList.remove('hidden');
   document.getElementById('endTitle').textContent = reason;
-  document.getElementById('endSubtitle').textContent = 'אין שלב גמר — זהו סיכום הקבוצות שנותרו במשחק';
-  const survivors = activeTeams().sort((a,b)=>b.score - a.score);
+  document.getElementById('endSubtitle').textContent = `הגעתם לרמה ${currentLevel} מתוך ${MAX_LEVEL} • שאלות ששוחקו: ${questionNumber}`;
+  const survivors = activeTeams().sort((a,b)=>a.strikes - b.strikes);
   const list = document.getElementById('rankingList');
   if(survivors.length === 0){
     list.innerHTML = '<div class="rank-row" style="--tc:#dc2626"><span>לא נותרו קבוצות פעילות</span></div>';
   } else {
-    const medals = ['🥇','🥈','🥉'];
-    list.innerHTML = survivors.map((t, i)=>`
+    list.innerHTML = survivors.map(t=>`
       <div class="rank-row" style="--tc:${t.color}">
-        <span>${medals[i] || `#${i+1}`} ${t.name}</span>
-        <span class="rank-pts">${t.score} נק' • ${t.strikes}/${MAX_STRIKES} פסילות</span>
+        <span>${t.name}</span>
+        <span class="rank-pts">${t.strikes}/${MAX_STRIKES} פסילות</span>
       </div>
     `).join('');
-    fireConfetti(100);
+    fireConfetti(90);
   }
 }
 
 function startNewGame(){
   clearTimers();
   teams = TEAM_COLORS.slice(0, numTeams).map((t, idx)=>({
-    idx, name: t.name, color: t.color, score: 0, strikes: 0, eliminated: false
+    idx, name: t.name, color: t.color, strikes: 0, eliminated: false
   }));
-  deck = buildEscalatingDeck();
-  qIndex = 0;
+  currentLevel = 1;
+  correctInLevel = 0;
+  questionNumber = 0;
+  lastQuestionText = '';
+  strikesInCurrentStep = 0;
   history = [];
+  resetLevelQueues();
   renderScores();
   showQuestion();
 }
