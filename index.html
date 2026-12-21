@@ -170,23 +170,6 @@ body.projector .game-item{background:#0f172a}
         <button type="button" id="backBtn" class="secondary">↩️ חזרה לכל המקצועות</button>
       </div>
       <div id="gamesArea"></div>
-      <hr style="border:none;border-top:2px solid var(--border);margin:24px 0">
-      <h3>➕ הוספת משחק חדש למקצוע</h3>
-      <form id="addGameForm">
-        <div class="form-row">
-          <div>
-            <label for="gameTitle">שם המשחק</label>
-            <input id="gameTitle" type="text" required placeholder="למשל: חידון כפל מהיר">
-          </div>
-          <div>
-            <label for="gameUrl">קישור למשחק (אופציונלי)</label>
-            <input id="gameUrl" type="url" placeholder="https://...">
-          </div>
-        </div>
-        <label for="gameDesc">תיאור קצר (אופציונלי)</label>
-        <textarea id="gameDesc" rows="2" placeholder="הנחיות קצרות למורה..."></textarea>
-        <button type="submit" style="margin-top:16px">💾 הוסף משחק</button>
-      </form>
     </section>
   </section>
 </div>
@@ -227,8 +210,8 @@ function renderSubjects(){
   const games=getGames();
   const grid=document.getElementById('subjectsGrid');
   grid.innerHTML=SUBJECTS.map(s=>{
-    const total=(games[s.id]||[]).length + getBuiltInGames(s.id).length;
-    const badgeText=total ? `${total} ${total===1?'משחק מוכן':'משחקים'}` : 'משבצת מוכנה — לחצו להוספה';
+    const total=getBuiltInGames(s.id).length;
+    const badgeText=total ? `${total} ${total===1?'משחק מוכן':'משחקים'}` : 'בקרוב';
     return `<div class="card subject-card" style="--accent:${s.color};--soft:${s.soft}" onclick="openSubject('${s.id}')">
       <div class="icon-bubble">${s.icon}</div>
       <h3>${s.name}</h3>
@@ -262,32 +245,13 @@ function renderGames(){
       </div>
     `).join('');
   }
-  if(!list.length && !builtIn.length){
-    html+='<div class="empty-slot"><h3>עדיין אין משחקים במקצוע זה</h3><p>משבצת משחק ריקה ומוכנה — הוסיפו משחק חדש בטופס למטה.</p></div>';
-  } else if(list.length){
-    html+='<div class="game-list">'+list.map((g,i)=>`
-      <div class="game-item">
-        <div>
-          <strong style="font-size:1.1rem">${esc(g.title)}</strong>
-          ${g.desc?`<p class="subtitle" style="margin:6px 0">${esc(g.desc)}</p>`:''}
-          ${g.url?`<a class="btn-link" style="margin-top:6px;padding:8px 14px;font-size:.92rem" href="${esc(g.url)}" target="_blank" rel="noopener">פתיחת קישור</a>`:''}
-        </div>
-        <button type="button" class="danger" onclick="removeGame(${i})">הסרה</button>
-      </div>
-    `).join('')+'</div>';
+  if(!builtIn.length){
+    html+='<div class="empty-slot"><h3>משחקים יתווספו בקרוב</h3></div>';
   }
   area.innerHTML=html;
 }
 
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-
-window.removeGame=function(idx){
-  const games=getGames();
-  games[activeSubject.id].splice(idx,1);
-  saveGames(games);
-  renderGames();
-  renderSubjects();
-};
 
 function showDashboard(session){
   document.getElementById('loginView').classList.add('hidden');
@@ -316,21 +280,6 @@ document.getElementById('logoutBtn').addEventListener('click',()=>{
 document.getElementById('backBtn').addEventListener('click',()=>{
   document.getElementById('subjectPanel').classList.add('hidden');
   document.getElementById('subjectsGrid').classList.remove('hidden');
-  renderSubjects();
-});
-
-document.getElementById('addGameForm').addEventListener('submit',e=>{
-  e.preventDefault();
-  const title=document.getElementById('gameTitle').value.trim();
-  const url=document.getElementById('gameUrl').value.trim();
-  const desc=document.getElementById('gameDesc').value.trim();
-  if(!title||!activeSubject)return;
-  const games=getGames();
-  if(!games[activeSubject.id])games[activeSubject.id]=[];
-  games[activeSubject.id].push({title,url,desc});
-  saveGames(games);
-  e.target.reset();
-  renderGames();
   renderSubjects();
 });
 
