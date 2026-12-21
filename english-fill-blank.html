@@ -42,6 +42,7 @@ body.projector .select-inline{background:#0f172a;color:#f8fafc;border-color:#475
 body.projector .rank-row{background:#0f172a;color:#f8fafc}
 body.projector .team-pick-hint{color:#cbd5e1}
 body.projector .skip-btn{background:#334155;color:#e2e8f0;border-color:#475569}
+body.projector .modal-card{background:#1e293b;border-color:#334155;color:#f8fafc}
 
 .wrap{
   max-width:1280px;height:100%;margin:0 auto;
@@ -80,16 +81,18 @@ h1{margin:0;font-size:clamp(1.1rem,2.3vh,1.45rem);line-height:1.15}
   border:none;border-radius:14px;
   padding:clamp(6px,1vh,9px) clamp(10px,1.3vw,15px);
   font-size:clamp(.8rem,1.5vh,.94rem);font-weight:800;
-  cursor:pointer;transition:transform .14s,box-shadow .14s,background .14s;
+  cursor:pointer;transition:transform .14s,box-shadow .14s,background .14s,opacity .14s;
   color:#fff;background:linear-gradient(135deg,#6366f1,#4f46e5);
   box-shadow:0 4px 10px rgba(79,70,229,.22);white-space:nowrap;
 }
-.control-btn:hover{transform:translateY(-1px)}
-.control-btn:active{transform:translateY(0)}
+.control-btn:hover:not(:disabled){transform:translateY(-1px)}
+.control-btn:active:not(:disabled){transform:translateY(0)}
+.control-btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none;transform:none}
 .control-btn.secondary{background:#f1f5f9;color:var(--text);border:2px solid #cbd5e1;box-shadow:none}
 .control-btn.warn{background:linear-gradient(135deg,#f59e0b,#ea580c);box-shadow:0 4px 12px rgba(234,88,12,.25)}
 .control-btn.success{background:linear-gradient(135deg,#22c55e,#16a34a);box-shadow:0 4px 12px rgba(22,163,74,.25)}
 .control-btn.pink{background:linear-gradient(135deg,#ec4899,#db2777);box-shadow:0 4px 12px rgba(219,39,119,.25)}
+.control-btn.danger{background:linear-gradient(135deg,#ef4444,#dc2626);box-shadow:0 4px 12px rgba(220,38,38,.25)}
 
 /* Thin scoreboard strip */
 .scoreboard-bar{
@@ -144,16 +147,16 @@ body.projector .progress-track{background:#334155}
 .progress-fill{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#f97316,#facc15,#22c55e,#3b82f6);transition:width .35s ease}
 
 .sentence-box{
-  flex:1 1 auto;min-height:0;
+  flex:0 1 auto;min-height:clamp(105px,22vh,190px);
   display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
   direction:ltr;text-align:center;
-  font-size:clamp(1.5rem,4.3vh,3.1rem);font-weight:800;line-height:1.35;
-  padding:clamp(12px,2.4vh,28px) clamp(16px,2.5vw,32px);
+  font-size:clamp(1.5rem,4.1vh,3rem);font-weight:800;line-height:1.35;
+  padding:clamp(16px,2.8vh,30px) clamp(18px,2.8vw,34px);
   border-radius:20px;
   background:linear-gradient(135deg,#eff6ff,#fefce8);border:3px dashed #60a5fa;
 }
 .sentence-box.compact{
-  flex:0 0 auto;
+  flex:0 0 auto;min-height:0;
   font-size:clamp(1.25rem,3vh,2.2rem);
   padding:clamp(10px,1.8vh,18px) clamp(14px,2vw,24px);
   border-style:solid;border-color:#22c55e;
@@ -202,7 +205,10 @@ body.projector .sentence-box.compact{
 
 .controls-bar{
   flex:0 0 auto;
-  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;
+}
+.controls-bar.split-bar{
+  justify-content:space-between;width:100%;
 }
 
 /* Step 2: Team Picker */
@@ -270,6 +276,34 @@ body.projector .sentence-box.compact{
 .rank-medal{font-size:clamp(1.3rem,2.8vh,1.8rem)}
 .rank-pts{font-size:clamp(1.15rem,2.5vh,1.5rem);color:var(--tc);font-weight:900}
 
+/* In-page confirm modal */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:120;
+  background:rgba(15,23,42,.55);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.modal-card{
+  width:100%;max-width:420px;
+  background:#fff;border:2px solid #e2e8f0;border-radius:22px;
+  padding:24px 22px;text-align:center;
+  box-shadow:0 20px 50px rgba(15,23,42,.28);
+  animation:fadeIn .18s ease;
+}
+.modal-card h3{margin:0 0 18px;font-size:1.25rem;line-height:1.4}
+.modal-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* Toast notification */
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(18px);
+  background:#0f172a;color:#fff;
+  padding:10px 20px;border-radius:999px;
+  font-weight:800;font-size:clamp(.88rem,1.7vh,1rem);
+  box-shadow:0 10px 28px rgba(15,23,42,.35);
+  opacity:0;pointer-events:none;z-index:130;
+  transition:opacity .22s ease,transform .22s ease;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
 .hidden{display:none!important}
 #confettiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99}
 
@@ -295,14 +329,14 @@ body.projector .sentence-box.compact{
       <label for="teamCountSelect" style="font-weight:800;font-size:.88rem">👥</label>
       <select id="teamCountSelect" class="select-inline" aria-label="בחירת מספר קבוצות"></select>
       <button type="button" id="projectorBtn" class="control-btn secondary">📽 מצב מקרן</button>
-      <button type="button" id="fullscreenBtn" class="control-btn secondary">⛶ מסך מלא</button>
-      <a href="index.html" class="control-btn pink">↩ חזרה למשחקי אנגלית</a>
+      <button type="button" id="fullscreenBtn" class="control-btn secondary"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg> מסך מלא</button>
+      <a href="index.html?subject=english" class="control-btn pink">↩ חזרה למשחקי אנגלית</a>
     </div>
   </header>
 
   <section class="card scoreboard-bar" aria-label="לוח ניקוד חי">
     <div id="scoresRow" class="scores-row"></div>
-    <button type="button" id="undoBtn" class="control-btn secondary">↩ בטל נקודה אחרונה</button>
+    <button type="button" id="undoBtn" class="control-btn secondary" disabled>↩ בטל נקודה אחרונה</button>
   </section>
 
   <main id="gameArea" class="card stage">
@@ -318,7 +352,7 @@ body.projector .sentence-box.compact{
       <div id="feedbackBanner" class="feedback-banner">✨ לחצו על אפשרות התשובה הנכונה</div>
       <div id="optionsGrid" class="options-grid" dir="ltr"></div>
 
-      <div class="controls-bar">
+      <div class="controls-bar split-bar">
         <button type="button" id="revealBtn" class="control-btn warn">👀 הצג תשובה נכונה</button>
         <button type="button" id="newGameBtn" class="control-btn secondary">🔄 משחק חדש</button>
       </div>
@@ -341,7 +375,7 @@ body.projector .sentence-box.compact{
 
       <div id="teamPickGrid" class="team-pick-grid"></div>
 
-      <div class="controls-bar">
+      <div class="controls-bar split-bar">
         <button type="button" id="noTeamBtn" class="skip-btn">⏭ אף קבוצה לא ענתה</button>
         <button type="button" id="newGameBtn2" class="control-btn secondary">🔄 משחק חדש</button>
       </div>
@@ -354,10 +388,22 @@ body.projector .sentence-box.compact{
     <div id="rankingList" class="podium"></div>
     <div class="controls-bar">
       <button type="button" id="playAgainBtn" class="control-btn success">🔄 שחקו שוב</button>
-      <a href="index.html" class="control-btn pink">↩ חזרה למשחקי אנגלית</a>
+      <a href="index.html?subject=english" class="control-btn pink">↩ חזרה למשחקי אנגלית</a>
     </div>
   </section>
 </div>
+
+<div id="confirmResetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmResetTitle">
+  <div class="modal-card">
+    <h3 id="confirmResetTitle">להתחיל משחק חדש? כל הניקוד יתאפס.</h3>
+    <div class="modal-actions">
+      <button type="button" id="cancelResetBtn" class="control-btn secondary">ביטול</button>
+      <button type="button" id="confirmResetBtn" class="control-btn danger">אפס והתחל מחדש</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 const TEAM_COLORS = [
@@ -385,7 +431,7 @@ const QUESTIONS = [
   {cat:'זמנים', s:'Right now, Maya _____ a funny story.', a:'is reading', opts:['is reading','read','reads','will read']},
   {cat:'שמות תואר', s:'This lemon tastes very _____.', a:'sour', opts:['sour','loud','heavy','soft','tall']},
   {cat:'אוצר מילים', s:'We borrow interesting books from the _____.', a:'library', opts:['library','kitchen','garden','airport']},
-  {cat:'פעלים', s:'Let us _____ a picture of the sunset.', a:'draw', opts:['draw','eat','jump']},
+  {cat:'פעלים', s:"Let's _____ a picture of the sunset.", a:'draw', opts:['draw','eat','jump']},
   {cat:'מילות יחס', s:'The cat is hiding _____ the bed.', a:'under', opts:['under','between','fast','yellow']},
   {cat:'זמנים', s:'Tomorrow, we _____ a math test at school.', a:'will have', opts:['will have','had','having','has']},
   {cat:'שמות תואר', s:'Please be _____ inside the hospital.', a:'quiet', opts:['quiet','angry','sweet','wet']},
@@ -394,7 +440,7 @@ const QUESTIONS = [
   {cat:'מילות יחס', s:'School starts _____ 8:00 in the morning.', a:'at', opts:['at','in','on','over']},
   {cat:'זמנים', s:'They _____ soccer in the park last Friday.', a:'played', opts:['played','play','plays','playing','will play']},
   {cat:'שמות תואר', s:'Ice cream is _____ and delicious in summer.', a:'cold', opts:['cold','warm','dry']},
-  {cat:'אוצר מילים', s:'Take an _____ because it is raining!', a:'umbrella', opts:['umbrella','eraser','apple','hat']},
+  {cat:'אוצר מילים', s:'Take an _____ because it is raining!', a:'umbrella', opts:['umbrella','eraser','apple','orange']},
   {cat:'פעלים', s:'We _____ English and Hebrew at school.', a:'study', opts:['study','build','drive','throw']},
   {cat:'מילות יחס', s:'The school is _____ the park and the bakery.', a:'between', opts:['between','on','at','into','from']},
   {cat:'זמנים', s:'He usually _____ his homework at 4:00 PM.', a:'does', opts:['does','do','doing','did']},
@@ -415,9 +461,25 @@ let qIndex = 0;
 let currentOpts = [];
 let stepLocked = false;
 let stepTimer = null;
+let toastTimer = null;
 
 function clearTimers(){
   if(stepTimer){ clearTimeout(stepTimer); stepTimer = null; }
+}
+
+function showToast(msg){
+  const el = document.getElementById('toast');
+  if(!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2400);
+}
+
+function updateUndoBtn(){
+  const btn = document.getElementById('undoBtn');
+  if(!btn) return;
+  btn.disabled = scoreHistory.length === 0;
 }
 
 function shuffle(arr){
@@ -478,6 +540,7 @@ function renderScores(bumpIdx = -1){
       if(chips[bumpIdx]) chips[bumpIdx].classList.remove('bump');
     }, 320);
   }
+  updateUndoBtn();
 }
 
 function renderTeamPickButtons(){
@@ -514,11 +577,16 @@ document.getElementById('noTeamBtn').addEventListener('click', ()=>{
 });
 
 document.getElementById('undoBtn').addEventListener('click', ()=>{
+  if(scoreHistory.length === 0) return;
   const last = scoreHistory.pop();
   if(last !== undefined && scores[last] > 0){
     scores[last]--;
     renderScores();
     renderTeamPickButtons();
+    const teamName = TEAM_COLORS[last] ? TEAM_COLORS[last].name : `קבוצה ${last + 1}`;
+    showToast(`בוטלה נקודה מ${teamName}`);
+  } else {
+    updateUndoBtn();
   }
 });
 
@@ -610,7 +678,13 @@ document.getElementById('revealBtn').addEventListener('click', revealCorrectAnsw
 
 function startNewGame(){
   clearTimers();
-  deck = shuffle(QUESTIONS);
+  const prevFirst = deck.length > 0 ? deck[0].s : null;
+  const nextDeck = shuffle(QUESTIONS);
+  if(prevFirst && nextDeck.length > 1 && nextDeck[0].s === prevFirst){
+    const swapIdx = 1 + Math.floor(Math.random() * (nextDeck.length - 1));
+    [nextDeck[0], nextDeck[swapIdx]] = [nextDeck[swapIdx], nextDeck[0]];
+  }
+  deck = nextDeck;
   qIndex = 0;
   scores = Array.from({length: numTeams}, ()=>0);
   scoreHistory = [];
@@ -618,8 +692,24 @@ function startNewGame(){
   showQuestion();
 }
 
-document.getElementById('newGameBtn').addEventListener('click', startNewGame);
-document.getElementById('newGameBtn2').addEventListener('click', startNewGame);
+const confirmResetModal = document.getElementById('confirmResetModal');
+function openResetModal(){
+  confirmResetModal.classList.remove('hidden');
+}
+function closeResetModal(){
+  confirmResetModal.classList.add('hidden');
+}
+
+document.getElementById('newGameBtn').addEventListener('click', openResetModal);
+document.getElementById('newGameBtn2').addEventListener('click', openResetModal);
+document.getElementById('cancelResetBtn').addEventListener('click', closeResetModal);
+document.getElementById('confirmResetBtn').addEventListener('click', ()=>{
+  closeResetModal();
+  startNewGame();
+});
+confirmResetModal.addEventListener('click', (e)=>{
+  if(e.target === confirmResetModal) closeResetModal();
+});
 document.getElementById('playAgainBtn').addEventListener('click', startNewGame);
 
 function showEndScreen(){
