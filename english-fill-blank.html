@@ -61,7 +61,7 @@ body.projector .modal-card{background:#1e293b;border-color:#334155;color:#f8fafc
 .topbar{
   flex:0 0 auto;
   display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;
-  padding:clamp(6px,1vh,10px) clamp(12px,1.5vw,18px);
+  padding:clamp(6px,1vh,10px) clamp(12px,1.5vw,18px);padding-left:195px;
 }
 .brand{display:flex;align-items:center;gap:10px}
 .brand-emoji{
@@ -73,7 +73,7 @@ h1{margin:0;font-size:clamp(1.1rem,2.3vh,1.45rem);line-height:1.15}
 .subtitle{margin:2px 0 0;color:var(--muted);font-size:clamp(.75rem,1.4vh,.88rem);font-weight:600}
 .top-actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .select-inline{
-  padding:6px 10px;border-radius:12px;border:2px solid #cbd5e1;
+  padding:6px 10px;padding-inline-end:28px;padding-left:28px;border-radius:12px;border:2px solid #cbd5e1;
   background:#fff;font-size:clamp(.8rem,1.5vh,.9rem);font-weight:700;cursor:pointer;color:var(--text);
 }
 .control-btn,a.control-btn{
@@ -330,7 +330,7 @@ body.projector .sentence-box.compact{
       <select id="teamCountSelect" class="select-inline" aria-label="בחירת מספר קבוצות"></select>
       <button type="button" id="projectorBtn" class="control-btn secondary">📽 מצב מקרן</button>
       <button type="button" id="fullscreenBtn" class="control-btn secondary"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg> מסך מלא</button>
-      <a href="index.html?subject=english" class="control-btn pink">↩ חזרה למשחקי אנגלית</a>
+      <a href="index.html?subject=english" class="control-btn pink" style="position: fixed; top: 12px; left: 12px; z-index: 9999; display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 999px; background: linear-gradient(135deg, #e11d48, #db2777); color: #ffffff !important; font-weight: 800; font-size: 15px; text-decoration: none; border: 2px solid #ffffff; box-shadow: 0 6px 18px rgba(225, 29, 72, 0.45); white-space: nowrap; transition: transform .15s ease;">↩ חזרה למשחקים</a>
     </div>
   </header>
 
@@ -504,7 +504,7 @@ function detectInitialTeams(){
 
 function initTeamSelect(){
   const sel = document.getElementById('teamCountSelect');
-  sel.innerHTML = Array.from({length:10}, (_,i)=>`<option value="${i+1}">${i+1} קבוצות</option>`).join('');
+  sel.innerHTML = Array.from({length:10}, (_,i)=>`<option value="${i+1}">${i+1 === 1 ? 'קבוצה אחת' : (i+1) + ' קבוצות'}</option>`).join('');
   sel.value = String(numTeams);
   sel.addEventListener('change', ()=>{
     const val = Math.min(10, Math.max(1, parseInt(sel.value, 10) || 2));
