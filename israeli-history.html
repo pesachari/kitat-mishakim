@@ -733,6 +733,8 @@
       <option value="identify">זיהוי דמויות</option>
       <option value="quote">משפטים מפורסמים</option>
       <option value="war_years">מלחמות ושנות כהונה</option>
+      <option value="modern">מנהיגי ימינו</option>
+      <option value="rabbis">רבנים ואדמו"רים</option>
     </select>
   </div>
 
@@ -1005,6 +1007,102 @@
       initials: 'דא',
       wiki: 'דווייט_אייזנהאואר',
       fact: 'דווייט אייזנהאואר היה המפקד העליון של בעלות הברית במלחמת העולם השנייה ולאחר מכן נשיא ארה"ב.'
+    },
+    {
+      id: 'netanyahu',
+      name: 'בנימין נתניהו',
+      initials: 'בנ',
+      wiki: 'בנימין_נתניהו',
+      category: 'modern',
+      fact: 'בנימין נתניהו הוא ראש ממשלת ישראל. הוא כיהן בתפקיד בשנים 1996–1999, 2009–2021, ומ-2022.'
+    },
+    {
+      id: 'bennett',
+      name: 'נפתלי בנט',
+      initials: 'נב',
+      wiki: 'נפתלי_בנט',
+      category: 'modern',
+      fact: 'נפתלי בנט כיהן כראש הממשלה ה-13 של ישראל בשנים 2021–2022.'
+    },
+    {
+      id: 'lapid',
+      name: 'יאיר לפיד',
+      initials: 'יל',
+      wiki: 'יאיר_לפיד',
+      category: 'modern',
+      fact: 'יאיר לפיד כיהן כראש הממשלה ה-14 של ישראל ב-2022, וכן כשר החוץ וכשר האוצר לשעבר.'
+    },
+    {
+      id: 'eisenkot',
+      name: 'גדי איזנקוט',
+      initials: 'גא',
+      wiki: 'גדי_איזנקוט',
+      category: 'modern',
+      fact: 'גדי איזנקוט כיהן כרמטכ"ל ה-21 של צה"ל בשנים 2015–2019.'
+    },
+    {
+      id: 'lubavitcher_rebbe',
+      name: 'רבי מנחם מנדל שניאורסון',
+      initials: 'ממ',
+      wiki: 'מנחם_מנדל_שניאורסון',
+      category: 'rabbis',
+      fact: 'רבי מנחם מנדל שניאורסון (הרבי מלובביץ\') היה האדמו"ר השביעי והמנהיג המפורסם של חסידות חב"ד-לובביץ\'.'
+    },
+    {
+      id: 'rayatz',
+      name: 'רבי יוסף יצחק שניאורסון',
+      initials: 'יי',
+      wiki: 'יוסף_יצחק_שניאורסון',
+      category: 'rabbis',
+      fact: 'רבי יוסף יצחק שניאורסון (הריי"ץ) היה האדמו"ר השישי של חסידות חב"ד.'
+    },
+    {
+      id: 'ger_rebbe',
+      name: 'רבי יעקב אריה אלתר',
+      initials: 'יא',
+      wiki: 'יעקב_אריה_אלתר',
+      category: 'rabbis',
+      fact: 'רבי יעקב אריה אלתר הוא האדמו"ר השביעי והמכהן של חסידות גור.'
+    },
+    {
+      id: 'shaul_alter',
+      name: 'הרב שאול אלתר',
+      initials: 'שא',
+      wiki: 'שאול_אלתר',
+      category: 'rabbis',
+      fact: 'הרב שאול אלתר הוא ראש ישיבה ומנהיג קהילת "פני מנחם", בנו של ה"פני מנחם" מגור.'
+    },
+    {
+      id: 'shach',
+      name: 'הרב אלעזר מנחם מן שך',
+      initials: 'אש',
+      wiki: 'אלעזר_מנחם_מן_שך',
+      category: 'rabbis',
+      fact: 'הרב אלעזר מנחם מן שך (הרב שך) היה ראש ישיבת פוניבז\' וממנהיגי הציבור הליטאי.'
+    },
+    {
+      id: 'kanievsky',
+      name: 'הרב חיים קנייבסקי',
+      initials: 'חק',
+      wiki: 'חיים_קנייבסקי',
+      category: 'rabbis',
+      fact: 'הרב חיים קנייבסקי היה פוסק הלכה בולט בבני ברק וממנהיגי הציבור הליטאי, מחבר "דרך אמונה".'
+    },
+    {
+      id: 'chazon_ish',
+      name: 'הרב אברהם ישעיהו קרליץ',
+      initials: 'חא',
+      wiki: 'חזון_איש',
+      category: 'rabbis',
+      fact: 'הרב אברהם ישעיהו קרליץ (החזון איש) היה פוסק הלכה מרכזי בבני ברק וממעצבי העולם הליטאי-חרדי, מחבר "חזון איש".'
+    },
+    {
+      id: 'steinman',
+      name: 'הרב אהרן יהודה לייב שטינמן',
+      initials: 'אש',
+      wiki: 'אהרן_יהודה_לייב_שטינמן',
+      category: 'rabbis',
+      fact: 'הרב אהרן יהודה לייב שטינמן היה ראש ישיבה וממנהיגי הציבור הליטאי-חרדי.'
     }
   ];
 
@@ -1117,7 +1215,83 @@
       options: ['מלחמת ששת הימים (1967)', 'מלחמת העצמאות (1948)', 'מלחמת יום הכיפורים (1973)', 'מבצע קדש (1956)'], answer: 0 },
     { id: 'w_sharon_years', type: 'war_years', diff: 'hard', personId: 'sharon', hideName: false,
       prompt: 'באילו שנים כיהן אריאל שרון כראש ממשלת ישראל?',
-      options: ['1992–1995', '2001–2006', '1977–1983', '1969–1974'], answer: 1 }
+      options: ['1992–1995', '2001–2006', '1977–1983', '1969–1974'], answer: 1 },
+
+    // Contemporary leaders (8 questions - neutral facts only)
+    { id: 'id_netanyahu', type: 'identify', category: 'modern', diff: 'easy', personId: 'netanyahu', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (כיהן כראש ממשלת ישראל במספר כהונות מאז 1996)',
+      options: ['בנימין נתניהו', 'נפתלי בנט', 'יאיר לפיד', 'אריאל שרון'], answer: 0 },
+    { id: 'w_netanyahu_years', type: 'war_years', category: 'modern', diff: 'medium', personId: 'netanyahu', hideName: false,
+      prompt: 'באילו שנים כיהן בנימין נתניהו כראש ממשלת ישראל?',
+      options: ['1996–1999, 2009–2021, ומ-2022', '2001–2006 בלבד', '2021–2022 בלבד', '1992–1995, 1999–2001'], answer: 0 },
+    { id: 'id_bennett', type: 'identify', category: 'modern', diff: 'easy', personId: 'bennett', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (כיהן כראש הממשלה ה-13 של ישראל)',
+      options: ['יאיר לפיד', 'נפתלי בנט', 'גדי איזנקוט', 'בנימין נתניהו'], answer: 1 },
+    { id: 'w_bennett_years', type: 'war_years', category: 'modern', diff: 'medium', personId: 'bennett', hideName: false,
+      prompt: 'מה היה תפקידו של נפתלי בנט ובאילו שנים כיהן בו?',
+      options: ['ראש הממשלה ה-14 ב-2022', 'הרמטכ"ל ה-21 בשנים 2015–2019', 'ראש הממשלה ה-13 של ישראל, 2021–2022', 'ראש הממשלה הראשון, 1948–1953'], answer: 2 },
+    { id: 'id_lapid', type: 'identify', category: 'modern', diff: 'easy', personId: 'lapid', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (כיהן כראש הממשלה ה-14 של ישראל וכן כשר החוץ והאוצר)',
+      options: ['בנימין נתניהו', 'גדי איזנקוט', 'נפתלי בנט', 'יאיר לפיד'], answer: 3 },
+    { id: 'w_lapid_years', type: 'war_years', category: 'modern', diff: 'medium', personId: 'lapid', hideName: false,
+      prompt: 'איזה תפקידים רשמיים מילא יאיר לפיד?',
+      options: ['ראש הממשלה ה-14 של ישראל ב-2022, וכן שר החוץ והאוצר לשעבר', 'הרמטכ"ל ה-21 של צה"ל בשנים 2015–2019', 'ראש הממשלה ה-13 בשנים 2021–2022', 'נשיא המדינה הראשון'], answer: 0 },
+    { id: 'id_eisenkot', type: 'identify', category: 'modern', diff: 'medium', personId: 'eisenkot', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (כיהן כרמטכ"ל ה-21 של צה"ל)',
+      options: ['נפתלי בנט', 'גדי איזנקוט', 'יאיר לפיד', 'משה דיין'], answer: 1 },
+    { id: 'w_eisenkot_years', type: 'war_years', category: 'modern', diff: 'medium', personId: 'eisenkot', hideName: false,
+      prompt: 'מה היה תפקידו הצבאי הבכיר של גדי איזנקוט ובאילו שנים?',
+      options: ['הרמטכ"ל ה-21 של צה"ל בשנים 2015–2019', 'מפקד חיל האוויר במלחמת ששת הימים', 'ראש הממשלה ה-13 בשנים 2021–2022', 'הרמטכ"ל הראשון של צה"ל ב-1948'], answer: 0 },
+
+    // Admorim, Chabad, Ger & Lithuanian rabbis (16 questions)
+    { id: 'id_lubavitcher', type: 'identify', category: 'rabbis', diff: 'easy', personId: 'lubavitcher_rebbe', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (הרבי מלובביץ\')',
+      options: ['רבי מנחם מנדל שניאורסון', 'רבי יוסף יצחק שניאורסון', 'רבי יעקב אריה אלתר', 'הרב חיים קנייבסקי'], answer: 0 },
+    { id: 'r_lubavitcher_role', type: 'war_years', category: 'rabbis', diff: 'easy', personId: 'lubavitcher_rebbe', hideName: false,
+      prompt: 'מה היה תפקידו של רבי מנחם מנדל שניאורסון (הרבי מלובביץ\')?',
+      options: ['האדמו"ר השישי של חסידות חב"ד', 'האדמו"ר השביעי והמנהיג המפורסם של חסידות חב"ד-לובביץ\'', 'האדמו"ר השביעי של חסידות גור', 'ראש ישיבת פוניבז\''], answer: 1 },
+    { id: 'id_rayatz', type: 'identify', category: 'rabbis', diff: 'medium', personId: 'rayatz', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (הריי"ץ)',
+      options: ['רבי מנחם מנדל שניאורסון', 'הרב שאול אלתר', 'רבי יוסף יצחק שניאורסון', 'הרב אלעזר מנחם מן שך'], answer: 2 },
+    { id: 'r_rayatz_role', type: 'war_years', category: 'rabbis', diff: 'medium', personId: 'rayatz', hideName: false,
+      prompt: 'מה היה תפקידו של רבי יוסף יצחק שניאורסון (הריי"ץ)?',
+      options: ['האדמו"ר השביעי של חסידות חב"ד', 'מנהיג קהילת "פני מנחם"', 'פוסק הלכה בבני ברק, מחבר "חזון איש"', 'האדמו"ר השישי של חסידות חב"ד'], answer: 3 },
+    { id: 'id_ger_rebbe', type: 'identify', category: 'rabbis', diff: 'medium', personId: 'ger_rebbe', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (האדמו"ר מגור)',
+      options: ['רבי יעקב אריה אלתר', 'הרב שאול אלתר', 'רבי יוסף יצחק שניאורסון', 'הרב אהרן יהודה לייב שטינמן'], answer: 0 },
+    { id: 'r_ger_rebbe_role', type: 'war_years', category: 'rabbis', diff: 'medium', personId: 'ger_rebbe', hideName: false,
+      prompt: 'מה תפקידו של רבי יעקב אריה אלתר?',
+      options: ['האדמו"ר השביעי והמכהן של חסידות גור', 'האדמו"ר השישי של חסידות חב"ד', 'ראש ישיבת פוניבז\'', 'מחבר הספר "דרך אמונה"'], answer: 0 },
+    { id: 'id_shaul_alter', type: 'identify', category: 'rabbis', diff: 'hard', personId: 'shaul_alter', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (מנהיג קהילת "פני מנחם")',
+      options: ['רבי יעקב אריה אלתר', 'הרב שאול אלתר', 'הרב חיים קנייבסקי', 'רבי מנחם מנדל שניאורסון'], answer: 1 },
+    { id: 'r_shaul_alter_role', type: 'war_years', category: 'rabbis', diff: 'hard', personId: 'shaul_alter', hideName: false,
+      prompt: 'מה תפקידו של הרב שאול אלתר?',
+      options: ['האדמו"ר השביעי של חסידות חב"ד', 'ראש ישיבת פוניבז\'', 'ראש ישיבה ומנהיג קהילת "פני מנחם", בנו של ה"פני מנחם" מגור', 'פוסק הלכה מחבר "חזון איש"'], answer: 2 },
+    { id: 'id_shach', type: 'identify', category: 'rabbis', diff: 'medium', personId: 'shach', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (הרב שך)',
+      options: ['הרב חיים קנייבסקי', 'הרב אברהם ישעיהו קרליץ', 'הרב אלעזר מנחם מן שך', 'הרב אהרן יהודה לייב שטינמן'], answer: 2 },
+    { id: 'r_shach_role', type: 'war_years', category: 'rabbis', diff: 'medium', personId: 'shach', hideName: false,
+      prompt: 'מה היה תפקידו של הרב אלעזר מנחם מן שך (הרב שך)?',
+      options: ['ראש ישיבת פוניבז\' וממנהיגי הציבור הליטאי', 'האדמו"ר השביעי של חסידות גור', 'האדמו"ר השישי של חסידות חב"ד', 'מנהיג קהילת "פני מנחם"'], answer: 0 },
+    { id: 'id_kanievsky', type: 'identify', category: 'rabbis', diff: 'easy', personId: 'kanievsky', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (מחבר הספר "דרך אמונה")',
+      options: ['הרב אלעזר מנחם מן שך', 'הרב חיים קנייבסקי', 'הרב אברהם ישעיהו קרליץ', 'הרב שאול אלתר'], answer: 1 },
+    { id: 'r_kanievsky_role', type: 'war_years', category: 'rabbis', diff: 'medium', personId: 'kanievsky', hideName: false,
+      prompt: 'מה היה פועלו המרכזי של הרב חיים קנייבסקי?',
+      options: ['פוסק הלכה בולט בבני ברק וממנהיגי הציבור הליטאי, מחבר "דרך אמונה"', 'האדמו"ר השביעי של חסידות חב"ד', 'האדמו"ר השביעי של חסידות גור', 'ראש ממשלה ושר אוצר'], answer: 0 },
+    { id: 'id_chazon_ish', type: 'identify', category: 'rabbis', diff: 'easy', personId: 'chazon_ish', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (החזון איש)',
+      options: ['רבי יוסף יצחק שניאורסון', 'הרב אהרן יהודה לייב שטינמן', 'הרב אברהם ישעיהו קרליץ', 'הרב חיים קנייבסקי'], answer: 2 },
+    { id: 'r_chazon_ish_role', type: 'war_years', category: 'rabbis', diff: 'medium', personId: 'chazon_ish', hideName: false,
+      prompt: 'מה היה תפקידו של הרב אברהם ישעיהו קרליץ (החזון איש)?',
+      options: ['האדמו"ר השישי של חסידות חב"ד', 'פוסק הלכה מרכזי בבני ברק וממעצבי העולם הליטאי-חרדי, מחבר "חזון איש"', 'ראש ישיבה ומנהיג קהילת "פני מנחם"', 'הרמטכ"ל ה-21 של צה"ל'], answer: 1 },
+    { id: 'id_steinman', type: 'identify', category: 'rabbis', diff: 'medium', personId: 'steinman', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (ממנהיגי הציבור הליטאי-חרדי)',
+      options: ['הרב אהרן יהודה לייב שטינמן', 'רבי מנחם מנדל שניאורסון', 'רבי יעקב אריה אלתר', 'הרב שאול אלתר'], answer: 0 },
+    { id: 'r_steinman_role', type: 'war_years', category: 'rabbis', diff: 'medium', personId: 'steinman', hideName: false,
+      prompt: 'מה היה תפקידו של הרב אהרן יהודה לייב שטינמן?',
+      options: ['האדמו"ר השביעי של חסידות גור', 'האדמו"ר השישי של חסידות חב"ד', 'ראש ישיבה וממנהיגי הציבור הליטאי-חרדי', 'ראש הממשלה ה-14 של ישראל'], answer: 2 }
   ];
 
   // Runtime state
@@ -1185,6 +1359,8 @@
     if (t === 'identify') return 'זיהוי דמויות';
     if (t === 'quote') return 'משפטים מפורסמים';
     if (t === 'war_years') return 'מלחמות ושנות כהונה';
+    if (t === 'modern') return 'מנהיגי ימינו';
+    if (t === 'rabbis') return 'רבנים ואדמו"רים';
     return 'היסטוריה';
   }
 
@@ -1206,7 +1382,7 @@
 
   function buildDeck() {
     const filtered = QUESTIONS.filter(q => {
-      const okType = activeType === 'all' || q.type === activeType;
+      const okType = activeType === 'all' || q.type === activeType || q.category === activeType || (peopleById[q.personId] && peopleById[q.personId].category === activeType);
       const okDiff = activeDiff === 'all' || q.diff === activeDiff;
       return okType && okDiff;
     });
