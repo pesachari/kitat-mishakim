@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>זירת המתמטיקה לכיתה</title>
 <style>
-:root{--bg1:#e0f2fe;--bg2:#fef3c7;--card:#ffffff;--ink:#0f172a;--muted:#475569;--ok:#16a34a;--bad:#dc2626;--accent:#2563eb;--pink:#e11d48;--shadow:0 10px 30px rgba(15,23,42,.12);}
+:root{--bg1:#e0f2fe;--bg2:#fef3c7;--card:rgba(255,255,255,0.96);--ink:#0f172a;--muted:#475569;--ok:#16a34a;--bad:#dc2626;--accent:#2563eb;--pink:#e11d48;--shadow:0 12px 34px rgba(15,23,42,.12);}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100vh;width:100vw;overflow:hidden;font-family:Rubik,Heebo,sans-serif;color:var(--ink);background:linear-gradient(135deg,var(--bg1) 0%,#f0fdf4 50%,var(--bg2) 100%)}
-body.projector{--shadow:0 12px 32px rgba(15,23,42,.22)}
-body.projector .eq{font-size:clamp(54px,9.5vw,98px)!important}
-body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 16px!important}
-.hamburger{position:fixed;top:10px;left:10px;z-index:9999;width:46px;height:46px;border:none;border-radius:12px;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.35);transition:transform .15s}
+body.projector{--shadow:0 14px 36px rgba(15,23,42,.22)}
+body.projector .eq{font-size:clamp(54px,9vw,96px)!important}
+body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 16px!important}
+.hamburger{position:fixed;top:12px;left:12px;z-index:9999;width:46px;height:46px;border:none;border-radius:12px;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.35);transition:transform .15s}
 .hamburger:hover{transform:scale(1.06)}
 .drawer-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:9990;opacity:0;pointer-events:none;transition:opacity .2s}
 .drawer-backdrop.open{opacity:1;pointer-events:auto}
@@ -32,62 +32,81 @@ body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 
 .menu-btn:disabled{opacity:.45;cursor:not-allowed}
 .menu-btn.gold{background:linear-gradient(135deg,#f59e0b,#eab308);color:#fff;border-color:#d97706}
 .menu-btn.danger{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
-.app{height:100vh;width:100vw;display:flex;flex-direction:column;padding:8px 14px 10px;gap:8px;overflow:hidden}
-.top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-left:66px;min-height:50px;flex-shrink:0;flex-wrap:nowrap}
-.stages-row{display:flex;align-items:center;gap:6px;flex:1;min-width:0;overflow:hidden}
-.stage-pill{display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;border:2px solid #cbd5e1;background:#fff;font-family:inherit;font-size:13px;font-weight:700;color:#0f172a;cursor:pointer;white-space:nowrap;transition:.15s;box-shadow:0 2px 6px rgba(15,23,42,.08)}
+.app{height:100vh;width:100vw;display:flex;flex-direction:column;padding:10px 16px 12px;gap:10px;overflow:hidden}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-left:66px;min-height:50px;flex-shrink:0;flex-wrap:nowrap}
+.stages-row{display:flex;align-items:center;gap:6px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.stages-row::-webkit-scrollbar{display:none}
+.stage-pill{display:flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;border:2px solid #cbd5e1;background:#fff;font-family:inherit;font-size:13px;font-weight:700;color:#0f172a;cursor:pointer;white-space:nowrap;transition:.15s;box-shadow:0 2px 6px rgba(15,23,42,.08);flex-shrink:0}
 .stage-pill.active{border-color:#2563eb;background:#eff6ff;color:#1d4ed8;transform:translateY(-1px)}
 .stage-pill.done{border-color:#16a34a;background:#f0fdf4;color:#15803d}
 .stage-pill.locked{background:#f1f5f9;color:#64748b;border-style:dashed;cursor:pointer}
-.stage-meter{font-size:11px;font-weight:800;padding:1px 6px;border-radius:999px;background:#e2e8f0;color:#334155}
+.stage-meter{font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;background:#e2e8f0;color:#334155}
 .stage-pill.done .stage-meter{background:#16a34a;color:#fff}
 .stage-pill.active .stage-meter{background:#2563eb;color:#fff}
-.score-strip{display:flex;align-items:center;gap:6px;flex-shrink:0;overflow:hidden;max-width:44vw}
-.team-chip{display:flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;opacity:.75;transition:.15s;cursor:pointer;border:2px solid transparent}
-.team-chip.active{opacity:1;transform:scale(1.06);border-color:#0f172a;box-shadow:0 4px 10px rgba(15,23,42,.2)}
-.lock-banner{display:none;align-items:center;justify-content:center;gap:10px;padding:7px 14px;border-radius:12px;background:#fef3c7;border:2px solid #f59e0b;color:#92400e;font-size:14px;font-weight:700;flex-shrink:0;flex-wrap:wrap}
-.lock-banner.show{display:flex}
-.lock-banner button{border:none;border-radius:9px;padding:5px 11px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
-.btn-free{background:#2563eb;color:#fff}
-.btn-start-add{background:#16a34a;color:#fff}
-.arena{flex:1;min-height:0;display:grid;grid-template-rows:1fr auto;gap:10px;background:rgba(255,255,255,.88);border-radius:24px;padding:16px 22px;box-shadow:var(--shadow);border:3px solid #fff;overflow:hidden}
-.q-center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0}
-.turn-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;color:#fff;font-weight:800;font-size:16px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
-.eq-box{background:linear-gradient(180deg,#f8fafc,#ffffff);border:3px solid #e2e8f0;border-radius:22px;padding:12px 32px;box-shadow:inset 0 2px 8px rgba(15,23,42,.05);text-align:center}
-.eq{font-size:clamp(42px,8vw,88px);font-weight:800;letter-spacing:1px;color:#0f172a;line-height:1.15;display:inline-block}
-.answers{width:100%;max-width:860px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.ans-btn{border:3px solid #cbd5e1;background:#fff;border-radius:18px;padding:14px 16px;font-family:inherit;font-size:clamp(24px,3.2vw,40px);font-weight:800;color:#0f172a;cursor:pointer;transition:transform .12s,background .15s,border-color .15s;box-shadow:0 4px 0 #cbd5e1}
+.score-strip{display:flex;align-items:center;gap:6px;flex-shrink:0;overflow-x:auto;scrollbar-width:none;max-width:44vw;padding:2px 0}
+.score-strip::-webkit-scrollbar{display:none}
+.team-chip{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;opacity:.75;transition:.15s;cursor:pointer;border:2px solid transparent;flex-shrink:0}
+.team-chip.active{opacity:1;transform:scale(1.05);border-color:#0f172a;box-shadow:0 4px 10px rgba(15,23,42,.2)}
+.arena{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:rgba(255,255,255,0.96);border-radius:26px;padding:18px 28px 16px;box-shadow:var(--shadow);border:2px solid #e2e8f0;overflow:hidden}
+.q-center{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;gap:12px;padding:4px 0}
+.turn-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 20px;border-radius:999px;color:#fff;font-weight:800;font-size:17px;box-shadow:0 4px 12px rgba(0,0,0,.15);flex-shrink:0}
+.eq-box{background:#f8fafc;border:2.5px solid #e2e8f0;border-radius:22px;padding:14px 36px;box-shadow:inset 0 2px 8px rgba(15,23,42,.04);text-align:center;flex-shrink:0;max-width:100%}
+.eq{font-size:clamp(38px,7.2vw,82px);font-weight:800;letter-spacing:1.5px;color:#0f172a;line-height:1.15;display:inline-block}
+.answers{width:100%;max-width:860px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;flex-shrink:0}
+.ans-btn{border:3px solid #cbd5e1;background:#fff;border-radius:18px;padding:14px 16px;font-family:inherit;font-size:clamp(22px,3vw,38px);font-weight:800;color:#0f172a;cursor:pointer;transition:transform .12s,background .15s,border-color .15s;box-shadow:0 4px 0 #cbd5e1;min-height:60px}
 .ans-btn:hover:not(:disabled){transform:translateY(-2px);border-color:#2563eb;background:#eff6ff}
 .ans-btn:active:not(:disabled){transform:translateY(2px)}
 .ans-btn.correct{background:#dcfce7;border-color:#16a34a;color:#14532d;box-shadow:0 4px 0 #16a34a}
 .ans-btn.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d;box-shadow:0 4px 0 #dc2626}
 .ans-btn:disabled{cursor:default}
-.bottom-strip{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:82px;flex-shrink:0}
-.lion-area{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
-.lion-img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #f59e0b;box-shadow:0 4px 14px rgba(0,0,0,.18);flex-shrink:0;background:#fff}
-.comic-bubble{position:relative;background:#fffbeb;border:2.5px solid #f59e0b;border-radius:16px;padding:10px 14px;font-size:15px;font-weight:600;color:#1e293b;line-height:1.35;max-width:680px;box-shadow:0 4px 12px rgba(245,158,11,.15)}
+.bottom-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px;padding-top:12px;border-top:2px solid #f1f5f9;flex-shrink:0}
+.lion-area{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+.lion-img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #f59e0b;box-shadow:0 4px 14px rgba(0,0,0,.18);flex-shrink:0;background:#fff}
+.comic-bubble{position:relative;background:#fffbeb;border:2.5px solid #f59e0b;border-radius:16px;padding:10px 16px;font-size:15px;font-weight:600;color:#1e293b;line-height:1.35;max-width:680px;box-shadow:0 4px 12px rgba(245,158,11,.12)}
 .comic-bubble::after{content:"";position:absolute;right:-10px;top:50%;transform:translateY(-50%);border-width:8px 0 8px 10px;border-style:solid;border-color:transparent transparent transparent #f59e0b}
 .comic-bubble.good{background:#f0fdf4;border-color:#16a34a}
 .comic-bubble.good::after{border-color:transparent transparent transparent #16a34a}
 .comic-bubble.bad{background:#fef2f2;border-color:#dc2626}
 .comic-bubble.bad::after{border-color:transparent transparent transparent #dc2626}
-.next-btn{padding:14px 26px;border:none;border-radius:16px;background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;font-family:inherit;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #1e3a8a;white-space:nowrap;flex-shrink:0;transition:.12s}
-.next-btn:hover{filter:brightness(1.06)}
+.next-btn{padding:14px 26px;border:none;border-radius:16px;background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;font-family:inherit;font-size:19px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #1e3a8a;white-space:nowrap;flex-shrink:0;transition:.12s}
+.next-btn:hover:not(:disabled){filter:brightness(1.06)}
 .next-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:0 3px 0 #64748b}
+.btn-free{background:#2563eb;color:#fff}
+.btn-start-add{background:#16a34a;color:#fff}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(90px);background:#0f172a;color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px;z-index:10050;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
-.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:10020;display:none;align-items:center;justify-content:center;padding:16px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);z-index:10020;display:none;align-items:center;justify-content:center;padding:16px}
 .modal.open{display:flex}
-.modal-card{background:#fff;border-radius:22px;padding:22px 24px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:14px}
-.modal-card h3{font-size:24px;font-weight:800}
-.modal-actions{display:flex;gap:10px;justify-content:center}
-.modal-actions button{flex:1;padding:11px 14px;border-radius:12px;border:none;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.modal-card{background:#fff;border-radius:24px;padding:26px 28px;max-width:460px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;align-items:center;gap:14px;border:2px solid #e2e8f0}
+.modal-card h3{font-size:24px;font-weight:800;color:#0f172a}
+.modal-card p{font-size:15px;color:#475569;line-height:1.5}
+.modal-lion{width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #f59e0b;box-shadow:0 6px 18px rgba(0,0,0,.18);background:#fff}
+.modal-actions{display:flex;gap:10px;justify-content:center;width:100%;margin-top:4px}
+.modal-actions button{flex:1;padding:12px 14px;border-radius:12px;border:none;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:.15s}
+.modal-actions button:hover{filter:brightness(1.06)}
 .btn-confirm{background:#dc2626;color:#fff}
 .btn-cancel{background:#e2e8f0;color:#0f172a}
-.podium-list{display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow-y:auto}
+.podium-list{display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow-y:auto;width:100%}
 .podium-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:12px;color:#fff;font-weight:800;font-size:16px}
 #confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:10040}
-@media(max-width:760px){.top-bar{flex-wrap:wrap;padding-left:58px}.score-strip{max-width:100%}.lion-img{width:56px;height:56px}.comic-bubble{font-size:13px}.next-btn{padding:11px 16px;font-size:16px}}
+@media(max-width:760px){
+  .top-bar{flex-wrap:wrap;padding-left:58px}
+  .score-strip{max-width:100%}
+  .arena{padding:14px 14px 12px;gap:10px}
+  .eq-box{padding:10px 18px}
+  .lion-img{width:54px;height:54px}
+  .comic-bubble{font-size:13px;padding:8px 12px}
+  .next-btn{padding:11px 16px;font-size:16px}
+  .bottom-strip{gap:10px;min-height:66px;padding-top:8px}
+}
+@media(max-height:640px){
+  .arena{padding:12px 20px 10px;gap:8px}
+  .q-center{gap:8px}
+  .eq-box{padding:8px 24px}
+  .ans-btn{padding:10px 12px;min-height:48px}
+  .lion-img{width:56px;height:56px}
+  .bottom-strip{min-height:62px;padding-top:8px}
+}
 </style>
 </head>
 <body>
@@ -102,7 +121,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 
 <div id="drawerBackdrop" class="drawer-backdrop"></div>
 <aside id="menuDrawer" aria-hidden="true">
   <div class="drawer-head">
-    <h2>⚙️ תפריט המשחק</h2>
+    <h2>⚙ תפריט המשחק</h2>
     <button id="closeDrawerBtn" class="close-drawer" aria-label="סגור">×</button>
   </div>
   <a href="index.html?subject=math" class="back-btn">↩ חזרה למשחקים</a>
@@ -143,11 +162,6 @@ body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 
     <div id="stagesRow" class="stages-row"></div>
     <div id="scoreStrip" class="score-strip"></div>
   </header>
-  <div id="lockBanner" class="lock-banner">
-    <span id="lockBannerText">השלב שבחרת עדיין נעול במסע בשלבים.</span>
-    <button id="openFreeFromBanner" class="btn-free" type="button">פתח במצב חופשי</button>
-    <button id="startAddFromBanner" class="btn-start-add" type="button">התחל משלב חיבור</button>
-  </div>
   <section class="arena">
     <div class="q-center">
       <div id="turnBadge" class="turn-badge">קבוצה 1</div>
@@ -163,6 +177,18 @@ body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 
     </div>
   </section>
 </main>
+
+<div id="lockedModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="lockedModalTitle">
+  <div class="modal-card">
+    <img src="lion_mascot.jpg" alt="אריה המדען" class="modal-lion" onerror="this.style.display='none'">
+    <h3 id="lockedModalTitle">שלב עדיין נעול! 🔒</h3>
+    <p id="lockedModalText">השלימו 15 תשובות נכונות בשלבים הקודמים כדי לפתוח את השלב הזה, או עברו למשחק חופשי.</p>
+    <div class="modal-actions">
+      <button id="openFreeFromModal" class="btn-free" type="button">פתח במצב חופשי</button>
+      <button id="startAddFromModal" class="btn-start-add" type="button">התחל משלב חיבור</button>
+    </div>
+  </div>
+</div>
 
 <div id="confirmModal" class="modal">
   <div class="modal-card">
@@ -191,7 +217,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 
 <script>
 (function(){
   const STORAGE_KEY="kitat_math_stages_v1";
-  const GOAL=5;
+  const STAGE_TARGET=15;
   const MODES=[
     {id:"add",label:"חיבור"},
     {id:"sub",label:"חיסור"},
@@ -203,6 +229,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 
   const params=new URLSearchParams(window.location.search);
   const urlMode=params.get("mode");
   const urlTeams=parseInt(params.get("teams"),10);
+  const askedSet=new Set();
 
   let state={
     progressionMode:"journey",
@@ -230,7 +257,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 
   function saveProgress(){
     try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state.progress));}catch(e){}
   }
-  function isDone(m){return (state.progress[m]||0)>=GOAL;}
+  function isDone(m){return (state.progress[m]||0)>=STAGE_TARGET;}
   function isUnlocked(m){
     if(state.progressionMode==="free")return true;
     if(m==="add"||m==="sub")return true;
@@ -248,7 +275,25 @@ body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 
     levelSelect=$("levelSelect"),teamCountSelect=$("teamCountSelect"),
     eqText=$("eqText"),answersGrid=$("answersGrid"),lionBubble=$("lionBubble"),
     nextBtn=$("nextBtn"),turnBadge=$("turnBadge"),undoBtn=$("undoBtn"),
-    lockBanner=$("lockBanner"),lockBannerText=$("lockBannerText");
+    lockedModal=$("lockedModal"),lockedModalTitle=$("lockedModalTitle"),
+    lockedModalText=$("lockedModalText");
+
+  function openLockedModal(modeId,customMsg){
+    const info=MODES.find(x=>x.id===modeId);
+    const label=info?info.label:modeId;
+    lockedModalTitle.textContent="שלב "+label+" עדיין נעול! 🔒";
+    if(customMsg){
+      lockedModalText.textContent=customMsg;
+    }else if(modeId==="mul"||modeId==="div"){
+      lockedModalText.textContent="כדי לפתוח את שלב "+label+", השלימו "+STAGE_TARGET+" תשובות נכונות בחיבור ובחיסור ("+Math.min(state.progress.add||0,STAGE_TARGET)+"/"+STAGE_TARGET+" ו-"+Math.min(state.progress.sub||0,STAGE_TARGET)+"/"+STAGE_TARGET+"), או עברו למשחק חופשי.";
+    }else{
+      lockedModalText.textContent="כדי לפתוח את שלב "+label+", השלימו "+STAGE_TARGET+" תשובות נכונות בכל ארבע הפעולות, או עברו למשחק חופשי.";
+    }
+    lockedModal.classList.add("open");
+  }
+  function closeLockedModal(){
+    lockedModal.classList.remove("open");
+  }
 
   function showToast(msg){
     const t=$("toast");t.textContent=msg;t.classList.add("show");
@@ -306,19 +351,18 @@ body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 
     MODES.forEach(m=>{
       const btn=document.createElement("button");
       btn.type="button";
-      const cnt=Math.min(state.progress[m.id]||0,GOAL);
+      const cnt=Math.min(state.progress[m.id]||0,STAGE_TARGET);
       const locked=!isUnlocked(m.id);
       btn.className="stage-pill"+(m.id===state.mode?" active":"")+(isDone(m.id)?" done":"")+(locked?" locked":"");
-      btn.innerHTML=(locked?"🔒 ":isDone(m.id)?"✅ ":"")+m.label+' <span class="stage-meter" dir="ltr">'+cnt+"/"+GOAL+"</span>";
+      btn.innerHTML=(locked?"🔒 ":isDone(m.id)?"✅ ":"")+m.label+' <span class="stage-meter" dir="ltr">'+cnt+"/"+STAGE_TARGET+"</span>";
       btn.addEventListener("click",()=>{
         if(locked){
-          lockBannerText.textContent="שלב \""+m.label+"\" עדיין נעול! השלימו את השלבים הקודמים או עברו למשחק חופשי.";
-          lockBanner.classList.add("show");
-          showToast("🔒 שלב "+m.label+" נעול כרגע");
+          openLockedModal(m.id);
           return;
         }
-        lockBanner.classList.remove("show");
+        closeLockedModal();
         state.mode=m.id;
+        askedSet.clear();
         populateModeSelect();renderStages();nextQuestion();
       });
       stagesRow.appendChild(btn);
@@ -352,39 +396,122 @@ body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 
     }
     return arr;
   }
-  function generateQuestion(mode,level){
+  function createRawQuestion(mode,level){
     let actual=mode;
+    const missingChance=level==="easy"?0:level==="medium"?0.2:level==="hard"?0.4:0.45;
     if(mode==="mixed"){
-      if(level==="pro"&&Math.random()<0.55){
-        const a=rand(2,12),b=rand(2,9),c=rand(2,9);
+      if(level==="pro"&&Math.random()<0.6){
+        const pattern=rand(0,3);
+        const a=rand(2,14),b=rand(2,10),c=rand(2,10);
+        if(pattern===0){
+          const ans=a+b*c;
+          return buildQ(a+" + "+b+" × "+c+" = ?",ans,"לפי סדר פעולות חשבון קודם כופלים: "+b+" × "+c+" = "+(b*c)+", ואז מחברים ל-"+a+" לקבלת "+ans+".");
+        }else if(pattern===1){
+          const ans=(a+b)*c;
+          return buildQ("("+a+" + "+b+") × "+c+" = ?",ans,"קודם מחשבים בסוגריים: "+a+" + "+b+" = "+(a+b)+", ואז כופלים ב-"+c+" לקבלת "+ans+".");
+        }else if(pattern===2){
+          const big=a*b;
+          const sub=rand(1,Math.min(big-1,40));
+          const ans=big-sub;
+          return buildQ(a+" × "+b+" - "+sub+" = ?",ans,"קודם כופלים: "+a+" × "+b+" = "+big+", ואז מחסרים "+sub+" לקבלת "+ans+".");
+        }else{
+          const q=rand(2,12),d=rand(2,10),add=rand(3,25);
+          const ans=q+add;
+          return buildQ((q*d)+" ÷ "+d+" + "+add+" = ?",ans,"קודם מחלקים: "+(q*d)+" ÷ "+d+" = "+q+", ואז מחברים "+add+" לקבלת "+ans+".");
+        }
+      }
+      if(level==="hard"&&Math.random()<0.35){
+        const a=rand(2,12),b=rand(2,9),c=rand(2,12);
         const ans=a+b*c;
-        return buildQ(a+" + "+b+" × "+c+" = ?",ans,"לפי סדר פעולות חשבון קודם כופלים: "+b+" × "+c+" = "+(b*c)+", ואז מחברים ל-"+a+" לקבלת "+ans+".");
+        return buildQ(a+" + "+b+" × "+c+" = ?",ans,"לפי סדר פעולות חשבון קודם כופלים: "+b+" × "+c+" = "+(b*c)+", ואז מחברים "+a+" לקבלת "+ans+".");
       }
       actual=["add","sub","mul","div"][rand(0,3)];
     }
     let a,b,ans,eq,explain;
+    const isMissing=Math.random()<missingChance;
     if(actual==="add"){
       const mx=level==="easy"?20:level==="medium"?50:level==="hard"?150:400;
-      a=rand(1,mx);b=rand(1,mx);ans=a+b;
-      eq=a+" + "+b+" = ?";
-      explain="מחברים "+a+" ועוד "+b+" ומקבלים "+ans+". אפשר לפרק לעשרות ואחדות!";
+      a=rand(1,mx);b=rand(1,mx);
+      const sum=a+b;
+      if(isMissing){
+        if(Math.random()<0.5){
+          eq=a+" + ? = "+sum;ans=b;
+          explain="כדי למצוא את הנעלם מחסרים: "+sum+" - "+a+" = "+b+".";
+        }else{
+          eq="? + "+b+" = "+sum;ans=a;
+          explain="כדי למצוא את הנעלם מחסרים: "+sum+" - "+b+" = "+a+".";
+        }
+      }else{
+        eq=a+" + "+b+" = ?";ans=sum;
+        explain="מחברים "+a+" ועוד "+b+" ומקבלים "+ans+". אפשר לפרק לעשרות ואחדות!";
+      }
     }else if(actual==="sub"){
       const mx=level==="easy"?20:level==="medium"?60:level==="hard"?150:400;
-      a=rand(5,mx);b=rand(1,a);ans=a-b;
-      eq=a+" - "+b+" = ?";
-      explain="מ-"+a+" מורידים "+b+" ונשארים עם "+ans+". בדיקה: "+ans+" + "+b+" = "+a+".";
+      a=rand(5,mx);b=rand(1,a);
+      const diff=a-b;
+      if(isMissing){
+        if(Math.random()<0.5){
+          eq=a+" - ? = "+diff;ans=b;
+          explain="כדי למצוא את הנעלם מחסרים: "+a+" - "+diff+" = "+b+".";
+        }else{
+          eq="? - "+b+" = "+diff;ans=a;
+          explain="כדי למצוא את הנעלם מחברים: "+diff+" + "+b+" = "+a+".";
+        }
+      }else{
+        eq=a+" - "+b+" = ?";ans=diff;
+        explain="מ-"+a+" מורידים "+b+" ונשארים עם "+ans+". בדיקה: "+ans+" + "+b+" = "+a+".";
+      }
     }else if(actual==="mul"){
       const mx=level==="easy"?5:level==="medium"?10:level==="hard"?12:20;
-      a=rand(2,mx);b=rand(2,level==="pro"?15:mx);ans=a*b;
-      eq=a+" × "+b+" = ?";
-      explain=a+" פעמים "+b+" זה "+ans+". מצוין ללוח הכפל!";
+      a=rand(2,mx);b=rand(2,level==="pro"?15:mx);
+      const prod=a*b;
+      if(isMissing){
+        if(Math.random()<0.5){
+          eq=a+" × ? = "+prod;ans=b;
+          explain="מחלקים את המכפלה: "+prod+" ÷ "+a+" = "+b+".";
+        }else{
+          eq="? × "+b+" = "+prod;ans=a;
+          explain="מחלקים את המכפלה: "+prod+" ÷ "+b+" = "+a+".";
+        }
+      }else{
+        eq=a+" × "+b+" = ?";ans=prod;
+        explain=a+" פעמים "+b+" זה "+ans+". מצוין ללוח הכפל!";
+      }
     }else{
       const mx=level==="easy"?5:level==="medium"?10:level==="hard"?12:15;
-      b=rand(2,mx);ans=rand(1,mx);a=b*ans;
-      eq=a+" ÷ "+b+" = ?";
-      explain="שואלים: כמה פעמים "+b+" נכנס ב-"+a+"? בדיוק "+ans+" פעמים, כי "+ans+" × "+b+" = "+a+".";
+      b=rand(2,mx);const quot=rand(1,mx);a=b*quot;
+      if(isMissing){
+        if(Math.random()<0.5){
+          eq=a+" ÷ ? = "+quot;ans=b;
+          explain="מחלקים: "+a+" ÷ "+quot+" = "+b+". בדיקה: "+b+" × "+quot+" = "+a+".";
+        }else{
+          eq="? ÷ "+b+" = "+quot;ans=a;
+          explain="כופלים: "+quot+" × "+b+" = "+a+".";
+        }
+      }else{
+        eq=a+" ÷ "+b+" = ?";ans=quot;
+        explain="שואלים: כמה פעמים "+b+" נכנס ב-"+a+"? בדיוק "+ans+" פעמים, כי "+ans+" × "+b+" = "+a+".";
+      }
     }
     return buildQ(eq,ans,explain);
+  }
+  function generateQuestion(mode,level){
+    const keyPrefix=mode+"|"+level+"|";
+    let q=null;
+    for(let attempt=0;attempt<80;attempt++){
+      const cand=createRawQuestion(mode,level);
+      if(!askedSet.has(keyPrefix+cand.eq)){
+        q=cand;
+        break;
+      }
+    }
+    if(!q){
+      askedSet.clear();
+      q=createRawQuestion(mode,level);
+    }
+    askedSet.add(keyPrefix+q.eq);
+    if(askedSet.size>400)askedSet.clear();
+    return q;
   }
   function buildQ(eq,ans,explain){
     const set=new Set([ans]);
@@ -439,7 +566,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 
     if(val===q.ans){
       btn.classList.add("correct");
       state.scores[state.currentTeam]+=1;
-      state.progress[state.mode]=Math.min(GOAL,(state.progress[state.mode]||0)+1);
+      state.progress[state.mode]=Math.min(STAGE_TARGET,(state.progress[state.mode]||0)+1);
       saveProgress();
       lionBubble.className="comic-bubble good";
       lionBubble.textContent="כל הכבוד! +1 נקודה! "+q.explain;
@@ -480,40 +607,38 @@ body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 
   $("menuBtn").addEventListener("click",()=>$("menuDrawer").classList.contains("open")?closeDrawer():openDrawer());
   $("closeDrawerBtn").addEventListener("click",closeDrawer);
   $("drawerBackdrop").addEventListener("click",closeDrawer);
-  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();closeLockedModal();}});
 
   $("btnJourneyMode").addEventListener("click",()=>{
     state.progressionMode="journey";renderToggle();populateModeSelect();renderStages();
     if(!isUnlocked(state.mode)){
-      lockBannerText.textContent="במצב מסע בשלבים, הקטגוריה שבחרת נעולה עדיין.";
-      lockBanner.classList.add("show");
+      openLockedModal(state.mode,"במצב מסע בשלבים, הקטגוריה שבחרת עדיין נעולה. השלימו "+STAGE_TARGET+" תשובות נכונות בשלבים הקודמים או פתחו במצב חופשי.");
     }
   });
   $("btnFreeMode").addEventListener("click",()=>{
-    state.progressionMode="free";lockBanner.classList.remove("show");
+    state.progressionMode="free";closeLockedModal();
     renderToggle();populateModeSelect();renderStages();
     showToast("🎮 משחק חופשי הופעל — כל הקטגוריות פתוחות!");
   });
-  $("openFreeFromBanner").addEventListener("click",()=>{
-    state.progressionMode="free";lockBanner.classList.remove("show");
+  $("openFreeFromModal").addEventListener("click",()=>{
+    state.progressionMode="free";closeLockedModal();
     renderToggle();populateModeSelect();renderStages();nextQuestion();
   });
-  $("startAddFromBanner").addEventListener("click",()=>{
-    state.mode="add";lockBanner.classList.remove("show");
+  $("startAddFromModal").addEventListener("click",()=>{
+    state.mode="add";askedSet.clear();closeLockedModal();
     populateModeSelect();renderStages();nextQuestion();
   });
+  lockedModal.addEventListener("click",e=>{if(e.target===lockedModal)closeLockedModal();});
   modeSelect.addEventListener("change",()=>{
     const val=modeSelect.value;
     if(!isUnlocked(val)){
-      showToast("🔒 שלב זה נעול כרגע");
-      lockBannerText.textContent="השלב שבחרת נעול! השלימו את השלבים הקודמים או פתחו במצב חופשי.";
-      lockBanner.classList.add("show");
+      openLockedModal(val);
       populateModeSelect();return;
     }
-    lockBanner.classList.remove("show");
-    state.mode=val;renderStages();nextQuestion();
+    closeLockedModal();
+    state.mode=val;askedSet.clear();renderStages();nextQuestion();
   });
-  levelSelect.addEventListener("change",()=>{state.level=levelSelect.value;nextQuestion();});
+  levelSelect.addEventListener("change",()=>{state.level=levelSelect.value;askedSet.clear();nextQuestion();});
   teamCountSelect.addEventListener("change",()=>{
     state.teamCount=parseInt(teamCountSelect.value,10)||1;
     initScores();renderScores();
@@ -531,13 +656,13 @@ body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 
   $("cancelNewGame").addEventListener("click",()=>$("confirmModal").classList.remove("open"));
   $("confirmNewGame").addEventListener("click",()=>{
     $("confirmModal").classList.remove("open");
-    state.history=[];undoBtn.disabled=true;
+    state.history=[];undoBtn.disabled=true;askedSet.clear();
     initScores();renderScores();nextQuestion();showToast("🔄 משחק חדש התחיל!");
   });
   $("resetProgressBtn").addEventListener("click",()=>{
-    state.progress=defaultProgress();saveProgress();
+    state.progress=defaultProgress();saveProgress();askedSet.clear();
     if(!isUnlocked(state.mode))state.mode="add";
-    lockBanner.classList.remove("show");
+    closeLockedModal();
     populateModeSelect();renderStages();nextQuestion();
     showToast("🔄 התקדמות השלבים אופסה");
   });
@@ -553,7 +678,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 
   $("closePodium").addEventListener("click",()=>$("podiumModal").classList.remove("open"));
   $("podiumNewGame").addEventListener("click",()=>{
     $("podiumModal").classList.remove("open");
-    state.history=[];undoBtn.disabled=true;
+    state.history=[];undoBtn.disabled=true;askedSet.clear();
     initScores();renderScores();nextQuestion();
   });
   $("projectorBtn").addEventListener("click",()=>{
@@ -574,8 +699,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 
     if(isUnlocked(urlMode)){state.mode=urlMode;}
     else{
       state.mode="add";
-      lockBannerText.textContent="ביקשת לפתוח את \""+MODES.find(m=>m.id===urlMode).label+"\", אך השלב עדיין נעול במסע בשלבים.";
-      lockBanner.classList.add("show");
+      openLockedModal(urlMode);
     }
   }
   populateTeamSelect();
