@@ -242,6 +242,38 @@ function getBuiltInGames(subjectId){
       url:`general-trivia.html?teams=${teams}`
     }];
   }
+  if(subjectId==='math'){return [
+      {
+        icon:'➕',
+        title:'חיבור',
+        desc:'תרגילי חיבור רנדומליים ב-4 רמות קושי ומסע בשלבים',
+        url:`math-arena.html?mode=add&teams=${teams}`
+      },
+      {
+        icon:'➖',
+        title:'חיסור',
+        desc:'תרגילי חיסור רנדומליים עם תוצאות חיוביות ומסע בשלבים',
+        url:`math-arena.html?mode=sub&teams=${teams}`
+      },
+      {
+        icon:'✖️',
+        title:'כפל',
+        desc:'לוח הכפל ותרגילי כפל מתקדמים (נפתח אחרי חיבור וחיסור במצב שלבים)',
+        url:`math-arena.html?mode=mul&teams=${teams}`
+      },
+      {
+        icon:'➗',
+        title:'חילוק',
+        desc:'חילוק מדויק ללא שארית (נפתח אחרי חיבור וחיסור במצב שלבים)',
+        url:`math-arena.html?mode=div&teams=${teams}`
+      },
+      {
+        icon:'🎯',
+        title:'הכל מעורב',
+        desc:'שילוב של חיבור, חיסור, כפל וחילוק (השלב המסכם!)',
+        url:`math-arena.html?mode=mixed&teams=${teams}`
+      }
+    ];}
   return [];
 }
 
