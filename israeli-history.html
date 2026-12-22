@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>היסטוריה ישראלית — כיתת משחקים</title>
+<style>
+  :root {
+    --bg-cream: #faf5ec;
+    --bg-parchment: #f3e9d6;
+    --navy: #14213d;
+    --navy-light: #1f355e;
+    --gold: #c59b27;
+    --gold-soft: #e5c86b;
+    --text-main: #1b2434;
+    --text-muted: #566175;
+    --card-bg: #ffffff;
+    --correct: #16a34a;
+    --correct-bg: #dcfce7;
+    --wrong: #dc2626;
+    --wrong-bg: #fee2e2;
+    --back-pink: #e11d48;
+    --shadow: 0 8px 24px rgba(20, 33, 61, 0.12);
+    --radius: 16px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Rubik', 'Heebo', sans-serif;
+    background: radial-gradient(circle at top right, #fffaf0 0%, var(--bg-cream) 48%, var(--bg-parchment) 100%);
+    color: var(--text-main);
+    user-select: none;
+  }
+
+  body.projector-mode {
+    font-size: 112%;
+  }
+
+  /* Fixed Top-Left Hamburger Button */
+  #hamburgerBtn {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 9999;
+    width: 46px;
+    height: 46px;
+    border: 2px solid var(--gold-soft);
+    border-radius: 12px;
+    background: var(--navy);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(20, 33, 61, 0.28);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  #hamburgerBtn:hover { background: var(--navy-light); transform: scale(1.05); }
+  #hamburgerBtn:active { transform: scale(0.96); }
+
+  /* Top Turn & Score Bar */
+  #topBar {
+    height: 66px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--navy) 0%, var(--navy-light) 100%);
+    border-bottom: 3px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px 8px 66px;
+    gap: 12px;
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(20, 33, 61, 0.18);
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--gold-soft);
+    letter-spacing: 0.2px;
+    white-space: nowrap;
+  }
+  .progress-pill {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(229,200,107,0.45);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  #scoreStrip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 2px 0;
+    flex: 1;
+    justify-content: flex-end;
+  }
+  #scoreStrip::-webkit-scrollbar { display: none; }
+
+  .team-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.12);
+    border: 2px solid transparent;
+    font-size: 0.88rem;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .team-chip .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1.5px solid #fff;
+  }
+  .team-chip.active {
+    background: #ffffff;
+    color: var(--navy);
+    transform: scale(1.06);
+    box-shadow: 0 0 0 3px rgba(229, 200, 107, 0.75);
+  }
+  .team-chip .pts {
+    background: rgba(0,0,0,0.22);
+    color: #fff;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+  }
+  .team-chip.active .pts {
+    background: var(--navy);
+    color: var(--gold-soft);
+  }
+
+  /* Main Stage (strict 100vh layout) */
+  #gameStage {
+    height: calc(100vh - 66px);
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 20px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #questionCard {
+    flex: 1;
+    min-height: 0;
+    background: var(--card-bg);
+    border-radius: 22px;
+    border: 2px solid rgba(197, 155, 39, 0.35);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    padding: 16px 22px;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  #questionCard::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; left: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--navy), var(--gold), var(--navy));
+  }
+
+  .card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+  .badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge {
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #eef2f8;
+    color: var(--navy);
+    border: 1px solid #d5deec;
+  }
+  .badge.cat { background: #fdf3d7; color: #7c5806; border-color: #ebd082; }
+  .turn-banner {
+    font-size: 0.92rem;
+    font-weight: 800;
+    padding: 4px 14px;
+    border-radius: 999px;
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+
+  .q-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .portrait-frame {
+    width: clamp(170px, 24vh, 260px);
+    height: clamp(190px, 31vh, 300px);
+    flex-shrink: 0;
+    border-radius: 18px;
+    border: 4px solid var(--gold);
+    background: linear-gradient(145deg, #1f355e, #14213d);
+    box-shadow: 0 10px 22px rgba(20, 33, 61, 0.22);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+  .portrait-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--gold-soft);
+    background: radial-gradient(circle at 30% 25%, #274475 0%, #14213d 85%);
+    text-align: center;
+    padding: 12px;
+  }
+  .portrait-fallback .initials {
+    font-size: 3.1rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: 2px;
+  }
+  .portrait-fallback .emblem-sub {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.75);
+    font-weight: 600;
+  }
+  .portrait-caption {
+    position: absolute;
+    bottom: 0; right: 0; left: 0;
+    background: rgba(20, 33, 61, 0.86);
+    color: #fff;
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 5px 6px;
+  }
+
+  .q-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    height: 100%;
+  }
+
+  #questionPrompt {
+    font-size: clamp(1.25rem, 2.7vh, 1.85rem);
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.32;
+  }
+
+  #quoteBox {
+    display: none;
+    background: #fdf8eb;
+    border-right: 5px solid var(--gold);
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: clamp(1.05rem, 2.3vh, 1.45rem);
+    font-weight: 700;
+    color: #2d3748;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  #optionsGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 11px;
+    width: 100%;
+  }
+
+  .opt-btn {
+    background: #f8f5ee;
+    border: 2px solid #dfd5c0;
+    border-radius: 14px;
+    padding: clamp(10px, 1.8vh, 16px) 16px;
+    font-family: inherit;
+    font-size: clamp(0.95rem, 2.05vh, 1.25rem);
+    font-weight: 700;
+    color: var(--navy);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: right;
+    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    line-height: 1.25;
+  }
+  .opt-btn:hover:not(:disabled) {
+    background: #fff4d6;
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .opt-btn:disabled { cursor: default; }
+  .opt-letter {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--navy);
+    color: var(--gold-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .opt-btn.correct {
+    background: var(--correct-bg);
+    border-color: var(--correct);
+    color: #14532d;
+  }
+  .opt-btn.correct .opt-letter { background: var(--correct); color: #fff; }
+  .opt-btn.wrong {
+    background: var(--wrong-bg);
+    border-color: var(--wrong);
+    color: #7f1d1d;
+  }
+  .opt-btn.wrong .opt-letter { background: var(--wrong); color: #fff; }
+
+  /* Footer Feedback & Next Button */
+  #bottomBar {
+    min-height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    background: #fff;
+    border: 2px solid rgba(197, 155, 39, 0.35);
+    border-radius: 16px;
+    padding: 8px 16px;
+    box-shadow: 0 4px 12px rgba(20, 33, 61, 0.08);
+  }
+  #feedbackText {
+    flex: 1;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+  #feedbackText.good { color: #15803d; }
+  #feedbackText.bad { color: #b91c1c; }
+
+  #nextBtn {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: var(--gold-soft);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 10px 22px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  #nextBtn:hover:not(:disabled) { transform: scale(1.04); }
+  #nextBtn:disabled { opacity: 0.45; cursor: default; }
+
+  /* Menu Drawer */
+  #drawerBackdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    z-index: 9997;
+    display: none;
+  }
+  #drawerBackdrop.open { display: block; }
+
+  #menuDrawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 310px;
+    max-width: 90vw;
+    background: #ffffff;
+    z-index: 9998;
+    box-shadow: 8px 0 32px rgba(20, 33, 61, 0.25);
+    transform: translateX(-105%);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    padding: 68px 18px 18px;
+    gap: 12px;
+    overflow-y: auto;
+    direction: rtl;
+  }
+  #menuDrawer.open { transform: translateX(0); }
+
+  .drawer-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--navy);
+    border-bottom: 2px solid var(--gold-soft);
+    padding-bottom: 6px;
+  }
+
+  .btn-back-games {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f43f5e, #e11d48);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 1rem;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+    transition: transform 0.12s ease;
+  }
+  .btn-back-games:hover { transform: scale(1.02); }
+
+  .drawer-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .drawer-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .drawer-group select {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 2px solid #d7cfbe;
+    background: #fcfaf5;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--navy);
+    cursor: pointer;
+  }
+
+  .drawer-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .drawer-btn {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 2px solid #d5deec;
+    background: #f4f6fa;
+    color: var(--navy);
+    font-family: inherit;
+    font-size: 0.93rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: right;
+    transition: background 0.15s ease;
+  }
+  .drawer-btn:hover { background: #e8eef7; }
+  .drawer-btn.danger {
+    background: #fff1f2;
+    border-color: #fecdd3;
+    color: #9f1239;
+  }
+
+  /* Modals */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal-box {
+    background: #fff;
+    border-radius: 24px;
+    border: 3px solid var(--gold);
+    padding: 24px;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    position: relative;
+    animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes popIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  /* Jumping Lion Celebration Modal */
+  #lionCelebrateModal .modal-box {
+    background: linear-gradient(180deg, #fffdf6 0%, #fff4d8 100%);
+    max-width: 540px;
+  }
+  .lion-wrap {
+    width: 136px;
+    height: 136px;
+    margin: 0 auto 8px;
+    border-radius: 50%;
+    border: 4px solid var(--gold);
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 10px 24px rgba(197, 155, 39, 0.35);
+    animation: lionJump 0.65s ease-in-out infinite alternate;
+  }
+  .lion-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  @keyframes lionJump {
+    from { transform: translateY(0) scale(1); }
+    to { transform: translateY(-14px) scale(1.06); }
+  }
+  .cel-title {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .cel-team {
+    display: inline-block;
+    padding: 5px 16px;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+  }
+  .comic-bubble {
+    position: relative;
+    background: #ffffff;
+    border: 2px solid var(--navy);
+    border-radius: 16px;
+    padding: 12px 16px;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.45;
+    margin-bottom: 14px;
+    text-align: right;
+  }
+  .comic-bubble::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 0 10px 12px 10px;
+    border-style: solid;
+    border-color: transparent transparent var(--navy) transparent;
+  }
+
+  .modal-btn {
+    background: var(--navy);
+    color: var(--gold-soft);
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    padding: 10px 24px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .modal-btn.secondary {
+    background: #f1f5f9;
+    color: var(--navy);
+    border-color: #cbd5e1;
+  }
+  .modal-btns {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  /* Rankings Table */
+  .rank-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 14px 0;
+    max-height: 50vh;
+    overflow-y: auto;
+  }
+  .rank-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #f8f5ee;
+    border: 2px solid #e5dcc6;
+    font-weight: 800;
+  }
+  .rank-row.first {
+    background: #fef3c7;
+    border-color: var(--gold);
+    font-size: 1.08rem;
+  }
+
+  /* Confetti Canvas */
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10001;
+  }
+
+  /* Toast */
+  #toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--navy);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    border: 2px solid var(--gold);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 10002;
+  }
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 780px) {
+    .q-body { flex-direction: column; gap: 10px; }
+    .portrait-frame { width: 135px; height: 150px; }
+    #optionsGrid { grid-template-columns: 1fr; gap: 8px; }
+    .brand-title { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+
+<!-- Fixed Top-Left Hamburger Button -->
+<button id="hamburgerBtn" aria-label="פתח תפריט">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round">
+    <line x1="3" y1="6" x2="21" y2="6"></line>
+    <line x1="3" y1="12" x2="21" y2="12"></line>
+    <line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</button>
+
+<!-- Menu Drawer -->
+<div id="drawerBackdrop"></div>
+<aside id="menuDrawer" aria-label="תפריט המשחק">
+  <div class="drawer-title">🏛 היסטוריה ישראלית</div>
+  <a href="index.html?subject=history" class="btn-back-games">↩ חזרה למשחקים</a>
+
+  <div class="drawer-group">
+    <label for="typeFilter">סוג שאלה</label>
+    <select id="typeFilter">
+      <option value="all">כל השאלות</option>
+      <option value="identify">זיהוי דמויות</option>
+      <option value="quote">משפטים מפורסמים</option>
+      <option value="war_years">מלחמות ושנות כהונה</option>
+    </select>
+  </div>
+
+  <div class="drawer-group">
+    <label for="diffFilter">רמת קושי</label>
+    <select id="diffFilter">
+      <option value="all">כל הרמות</option>
+      <option value="easy">קל (א'–ד')</option>
+      <option value="medium">בינוני (ה'–ו')</option>
+      <option value="hard">מאתגר (ז'–ט')</option>
+    </select>
+  </div>
+
+  <div class="drawer-group">
+    <label for="teamCountSelect">מספר קבוצות</label>
+    <select id="teamCountSelect">
+      <option value="1">קבוצה אחת</option>
+      <option value="2">2 קבוצות</option>
+      <option value="3">3 קבוצות</option>
+      <option value="4" selected>4 קבוצות</option>
+      <option value="5">5 קבוצות</option>
+      <option value="6">6 קבוצות</option>
+      <option value="7">7 קבוצות</option>
+      <option value="8">8 קבוצות</option>
+      <option value="9">9 קבוצות</option>
+      <option value="10">10 קבוצות</option>
+    </select>
+  </div>
+
+  <div class="drawer-actions">
+    <button class="drawer-btn" id="undoBtn">↩ בטל פעולה</button>
+    <button class="drawer-btn danger" id="newGameBtn">🔄 משחק חדש</button>
+    <button class="drawer-btn" id="finishBtn">🏆 סיים ודרג</button>
+    <button class="drawer-btn" id="projectorBtn">📽 מצב מקרן</button>
+    <button class="drawer-btn" id="fullscreenBtn">⛶ מסך מלא</button>
+  </div>
+</aside>
+
+<!-- Top Bar -->
+<header id="topBar">
+  <div class="brand-area">
+    <span class="brand-title">🏛 היסטוריה ישראלית</span>
+    <span class="progress-pill" id="progressPill">שאלה 1 / 32</span>
+  </div>
+  <div id="scoreStrip"></div>
+</header>
+
+<!-- Main Game Stage -->
+<main id="gameStage">
+  <section id="questionCard">
+    <div class="card-meta">
+      <div class="badges">
+        <span class="badge cat" id="categoryBadge">זיהוי דמויות</span>
+        <span class="badge" id="diffBadge">קל (א'–ד')</span>
+      </div>
+      <div class="turn-banner" id="turnBanner">תור: קבוצה 1</div>
+    </div>
+
+    <div class="q-body">
+      <div class="portrait-frame" id="portraitFrame">
+        <div class="portrait-fallback">
+          <div class="initials">?</div>
+          <div class="emblem-sub">טוען דיוקן...</div>
+        </div>
+      </div>
+
+      <div class="q-content">
+        <h1 id="questionPrompt">טוען שאלה...</h1>
+        <div id="quoteBox"></div>
+        <div id="optionsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="bottomBar">
+    <div id="feedbackText">בחרו את התשובה הנכונה מתוך האפשרויות למעלה.</div>
+    <button id="nextBtn" disabled>שאלה הבאה ⬅</button>
+  </footer>
+</main>
+
+<!-- Jumping Lion Celebration Modal -->
+<div class="modal-overlay" id="lionCelebrateModal">
+  <div class="modal-box">
+    <div class="lion-wrap">
+      <img src="lion_mascot.jpg" alt="אריה חוגג" onerror="this.style.display='none'" />
+    </div>
+    <div class="cel-title">כל הכבוד! 🎉</div>
+    <div class="cel-team" id="celTeamBadge">+1 נקודה לקבוצה 1</div>
+    <div class="comic-bubble" id="celFact">הסבר היסטורי קצר</div>
+    <button class="modal-btn" id="celNextBtn">המשך לשאלה הבאה ⬅</button>
+  </div>
+</div>
+
+<!-- Confirm New Game Modal -->
+<div class="modal-overlay" id="confirmNewModal">
+  <div class="modal-box">
+    <h2 style="color: var(--navy); margin-bottom: 10px;">🔄 להתחיל משחק חדש?</h2>
+    <p style="color: var(--text-muted); font-weight: 600;">כל הניקוד וההתקדמות הנוכחית יאופסו.</p>
+    <div class="modal-btns">
+      <button class="modal-btn" id="confirmNewYes">כן, התחל מחדש</button>
+      <button class="modal-btn secondary" id="confirmNewNo">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<!-- Final Ranking Modal -->
+<div class="modal-overlay" id="rankModal">
+  <div class="modal-box">
+    <h2 style="color: var(--navy);">🏆 סיכום ודירוג הקבוצות</h2>
+    <div class="rank-list" id="rankList"></div>
+    <div class="modal-btns">
+      <button class="modal-btn" id="rankNewGameBtn">🔄 משחק חדש</button>
+      <button class="modal-btn secondary" id="rankCloseBtn">סגור</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  const TEAM_COLORS = [
+    '#f97316', '#2563eb', '#16a34a', '#9333ea', '#e11d48',
+    '#0d9488', '#d97706', '#4f46e5', '#db2777', '#475569'
+  ];
+
+  const PEOPLE = [
+    {
+      id: 'bengurion',
+      name: 'דוד בן-גוריון',
+      initials: 'דב',
+      wiki: 'דוד_בן-גוריון',
+      fact: 'דוד בן-גוריון היה ראש הממשלה הראשון של ישראל, הכריז על הקמת המדינה ב-1948, וכיהן בשנים 1948–1953 ו-1955–1963.'
+    },
+    {
+      id: 'golda',
+      name: 'גולדה מאיר',
+      initials: 'גמ',
+      wiki: 'גולדה_מאיר',
+      fact: 'גולדה מאיר הייתה האישה הראשונה והיחידה עד כה שכיהנה כראש ממשלת ישראל (1969–1974), בתקופת מלחמת יום הכיפורים.'
+    },
+    {
+      id: 'begin',
+      name: 'מנחם בגין',
+      initials: 'מב',
+      wiki: 'מנחם_בגין',
+      fact: 'מנחם בגין כיהן כראש הממשלה בשנים 1977–1983, חתם על הסכם השלום ההיסטורי עם מצרים וזכה בפרס נובל לשלום.'
+    },
+    {
+      id: 'rabin',
+      name: 'יצחק רבין',
+      initials: 'יר',
+      wiki: 'יצחק_רבין',
+      fact: 'יצחק רבין היה הרמטכ"ל במלחמת ששת הימים וראש ממשלת ישראל (1974–1977, 1992–1995), חתם על הסכם השלום עם ירדן וזכה בפרס נובל לשלום.'
+    },
+    {
+      id: 'peres',
+      name: 'שמעון פרס',
+      initials: 'שפ',
+      wiki: 'שמעון_פרס',
+      fact: 'שמעון פרס היה מדינאי בולט שכיהן הן כראש ממשלת ישראל והן כנשיא המדינה התשיעי, וזכה בפרס נובל לשלום.'
+    },
+    {
+      id: 'sharon',
+      name: 'אריאל שרון',
+      initials: 'אש',
+      wiki: 'אריאל_שרון',
+      fact: 'אריאל שרון היה מפקד צבאי בכיר וראש הממשלה האחד עשר של ישראל בשנים 2001–2006.'
+    },
+    {
+      id: 'eshkol',
+      name: 'לוי אשכול',
+      initials: 'לא',
+      wiki: 'לוי_אשכול',
+      fact: 'לוי אשכול כיהן כראש הממשלה השלישי של ישראל והנהיג את המדינה בזמן מלחמת ששת הימים (1967).'
+    },
+    {
+      id: 'herzl',
+      name: 'בנימין זאב הרצל',
+      initials: 'בה',
+      wiki: 'בנימין_זאב_הרצל',
+      fact: 'הרצל, "חוזה המדינה", כתב את הספר "מדינת היהודים" וכינס את הקונגרס הציוני הראשון בבאזל.'
+    },
+    {
+      id: 'weizmann',
+      name: 'חיים ויצמן',
+      initials: 'חו',
+      wiki: 'חיים_ויצמן',
+      fact: 'חיים ויצמן היה מדען ומנהיג ציוני, ונבחר לנשיאה הראשון של מדינת ישראל.'
+    },
+    {
+      id: 'jabotinsky',
+      name: 'זאב ז\'בוטינסקי',
+      initials: 'זז',
+      wiki: 'זאב_ז\'בוטינסקי',
+      fact: 'זאב ז\'בוטינסקי היה מנהיג התנועה הרוויזיוניסטית, הוגה דעות, סופר ומייסד תנועת הנוער בית"ר.'
+    },
+    {
+      id: 'benyehuda',
+      name: 'אליעזר בן-יהודה',
+      initials: 'אב',
+      wiki: 'אליעזר_בן-יהודה',
+      fact: 'אליעזר בן-יהודה נודע כמחיה השפה העברית, שחידש מאות מילים והפך את העברית לשפת דיבור יומיומית.'
+    },
+    {
+      id: 'bialik',
+      name: 'חיים נחמן ביאליק',
+      initials: 'חב',
+      wiki: 'חיים_נחמן_ביאליק',
+      fact: 'חיים נחמן ביאליק נחשב למשורר הלאומי של ישראל, ויצירותיו עיצבו את התרבות העברית החדשה.'
+    },
+    {
+      id: 'shemer',
+      name: 'נעמי שמר',
+      initials: 'נש',
+      wiki: 'נעמי_שמר',
+      fact: 'נעמי שמר הייתה פזמונאית ומלחינה ישראלית, כלת פרס ישראל ויוצרת השיר המפורסם "ירושלים של זהב".'
+    },
+    {
+      id: 'dayan',
+      name: 'משה דיין',
+      initials: 'מד',
+      wiki: 'משה_דיין',
+      fact: 'משה דיין היה הרמטכ"ל במבצע קדש (1956) ושר הביטחון של ישראל במלחמת ששת הימים (1967).'
+    },
+    {
+      id: 'trumpeldor',
+      name: 'יוסף טרומפלדור',
+      initials: 'יט',
+      wiki: 'יוסף_טרומפלדור',
+      fact: 'יוסף טרומפלדור לחם בתל חי ב-1920 ונכנס להיסטוריה עם המשפט המפורסם "טוב למות בעד ארצנו".'
+    },
+    {
+      id: 'ravkook',
+      name: 'הרב אברהם יצחק הכהן קוק',
+      initials: 'אק',
+      wiki: 'אברהם_יצחק_הכהן_קוק',
+      fact: 'הרב קוק כיהן כרב הראשי האשכנזי הראשון לארץ ישראל ונודע במשפטו: "הישן יתחדש והחדש יתקדש".'
+    },
+    {
+      id: 'ravovadia',
+      name: 'הרב עובדיה יוסף',
+      initials: 'עי',
+      wiki: 'עובדיה_יוסף',
+      fact: 'הרב עובדיה יוסף היה הראשון לציון, הרב הראשי הספרדי לישראל ואחד מפוסקי ההלכה המרכזיים בדורנו.'
+    },
+    {
+      id: 'churchill',
+      name: 'ווינסטון צ\'רצ\'יל',
+      initials: 'וצ',
+      wiki: 'וינסטון_צ\'רצ\'יל',
+      fact: 'וינסטון צ\'רצ\'יל הוביל את בריטניה במלחמת העולם השנייה ונשא את נאום "דם, עמל, דמעות וזיעה".'
+    },
+    {
+      id: 'einstein',
+      name: 'אלברט איינשטיין',
+      initials: 'אא',
+      wiki: 'אלברט_איינשטיין',
+      fact: 'אלברט איינשטיין פיתח את תורת היחסות וזכה בפרס נובל לפיזיקה בשנת 1921.'
+    },
+    {
+      id: 'eisenhower',
+      name: 'דווייט אייזנהאואר',
+      initials: 'דא',
+      wiki: 'דווייט_אייזנהאואר',
+      fact: 'דווייט אייזנהאואר היה המפקד העליון של בעלות הברית במלחמת העולם השנייה ולאחר מכן נשיא ארה"ב.'
+    }
+  ];
+
+  const peopleById = Object.fromEntries(PEOPLE.map(p => [p.id, p]));
+
+  const QUESTIONS = [
+    // Identify (20 questions - one per figure, hides name until answered)
+    { id: 'id_bg', type: 'identify', diff: 'easy', personId: 'bengurion', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (הכריז על הקמת המדינה וראש הממשלה הראשון)',
+      options: ['דוד בן-גוריון', 'לוי אשכול', 'חיים ויצמן', 'מנחם בגין'], answer: 0 },
+    { id: 'id_golda', type: 'identify', diff: 'easy', personId: 'golda', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (ראש הממשלה הרביעית של ישראל)',
+      options: ['נעמי שמר', 'גולדה מאיר', 'חנה סנש', 'דבורה עומר'], answer: 1 },
+    { id: 'id_begin', type: 'identify', diff: 'easy', personId: 'begin', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (חתם על הסכם השלום עם מצרים)',
+      options: ['יצחק רבין', 'שמעון פרס', 'מנחם בגין', 'אריאל שרון'], answer: 2 },
+    { id: 'id_rabin', type: 'identify', diff: 'easy', personId: 'rabin', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (רמטכ"ל ששת הימים וראש ממשלה שזכה בפרס נובל לשלום)',
+      options: ['משה דיין', 'דוד בן-גוריון', 'לוי אשכול', 'יצחק רבין'], answer: 3 },
+    { id: 'id_peres', type: 'identify', diff: 'medium', personId: 'peres', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (כיהן גם כראש ממשלה וגם כנשיא המדינה התשיעי)',
+      options: ['שמעון פרס', 'חיים ויצמן', 'מנחם בגין', 'אריאל שרון'], answer: 0 },
+    { id: 'id_sharon', type: 'identify', diff: 'medium', personId: 'sharon', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (ראש הממשלה האחד עשר של ישראל, 2001–2006)',
+      options: ['משה דיין', 'אריאל שרון', 'לוי אשכול', 'יצחק רבין'], answer: 1 },
+    { id: 'id_eshkol', type: 'identify', diff: 'hard', personId: 'eshkol', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (ראש הממשלה בזמן מלחמת ששת הימים, 1967)',
+      options: ['דוד בן-גוריון', 'מנחם בגין', 'לוי אשכול', 'שמעון פרס'], answer: 2 },
+    { id: 'id_herzl', type: 'identify', diff: 'easy', personId: 'herzl', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (מחבר הספר "מדינת היהודים" וחוזה המדינה)',
+      options: ['אליעזר בן-יהודה', 'חיים נחמן ביאליק', 'זאב ז\'בוטינסקי', 'בנימין זאב הרצל'], answer: 3 },
+    { id: 'id_weizmann', type: 'identify', diff: 'medium', personId: 'weizmann', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (נשיאה הראשון של מדינת ישראל)',
+      options: ['חיים ויצמן', 'בנימין זאב הרצל', 'שמעון פרס', 'לוי אשכול'], answer: 0 },
+    { id: 'id_jabo', type: 'identify', diff: 'hard', personId: 'jabotinsky', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (מנהיג התנועה הרוויזיוניסטית ומייסד בית"ר)',
+      options: ['יוסף טרומפלדור', 'זאב ז\'בוטינסקי', 'משה דיין', 'חיים נחמן ביאליק'], answer: 1 },
+    { id: 'id_benyehuda', type: 'identify', diff: 'easy', personId: 'benyehuda', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (מחיה השפה העברית)',
+      options: ['בנימין זאב הרצל', 'חיים נחמן ביאליק', 'אליעזר בן-יהודה', 'יוסף טרומפלדור'], answer: 2 },
+    { id: 'id_bialik', type: 'identify', diff: 'easy', personId: 'bialik', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (המשורר הלאומי של ישראל)',
+      options: ['אליעזר בן-יהודה', 'זאב ז\'בוטינסקי', 'הרב אברהם יצחק הכהן קוק', 'חיים נחמן ביאליק'], answer: 3 },
+    { id: 'id_shemer', type: 'identify', diff: 'easy', personId: 'shemer', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (יוצרת השיר המפורסם "ירושלים של זהב")',
+      options: ['נעמי שמר', 'גולדה מאיר', 'לאה גולדברג', 'רחל המשוררת'], answer: 0 },
+    { id: 'id_dayan', type: 'identify', diff: 'medium', personId: 'dayan', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (רמטכ"ל במבצע קדש ושר הביטחון במלחמת ששת הימים)',
+      options: ['יצחק רבין', 'משה דיין', 'אריאל שרון', 'יוסף טרומפלדור'], answer: 1 },
+    { id: 'id_trumpeldor', type: 'identify', diff: 'medium', personId: 'trumpeldor', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (ממגיני תל חי והסמל ל"טוב למות בעד ארצנו")',
+      options: ['זאב ז\'בוטינסקי', 'משה דיין', 'יוסף טרומפלדור', 'אליעזר בן-יהודה'], answer: 2 },
+    { id: 'id_ravkook', type: 'identify', diff: 'medium', personId: 'ravkook', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (הרב הראשי האשכנזי הראשון לארץ ישראל)',
+      options: ['הרב עובדיה יוסף', 'חיים נחמן ביאליק', 'חיים ויצמן', 'הרב אברהם יצחק הכהן קוק'], answer: 3 },
+    { id: 'id_ravovadia', type: 'identify', diff: 'medium', personId: 'ravovadia', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (הראשון לציון, הרב הראשי הספרדי ופוסק הלכה מרכזי)',
+      options: ['הרב עובדיה יוסף', 'הרב אברהם יצחק הכהן קוק', 'חיים ויצמן', 'דוד בן-גוריון'], answer: 0 },
+    { id: 'id_churchill', type: 'identify', diff: 'hard', personId: 'churchill', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (ראש ממשלת בריטניה במלחמת העולם השנייה)',
+      options: ['דווייט אייזנהאואר', 'ווינסטון צ\'רצ\'יל', 'אלברט איינשטיין', 'פרנקלין רוזוולט'], answer: 1 },
+    { id: 'id_einstein', type: 'identify', diff: 'easy', personId: 'einstein', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (פיתח את תורת היחסות וזכה בפרס נובל לפיזיקה)',
+      options: ['חיים ויצמן', 'ווינסטון צ\'רצ\'יל', 'אלברט איינשטיין', 'דווייט אייזנהאואר'], answer: 2 },
+    { id: 'id_eisenhower', type: 'identify', diff: 'hard', personId: 'eisenhower', hideName: true,
+      prompt: 'מי הדמות שבתמונה? (המפקד העליון של בעלות הברית במלחמת העולם השנייה ונשיא ארה"ב)',
+      options: ['ווינסטון צ\'רצ\'יל', 'ג\'ורג\' פטון', 'אלברט איינשטיין', 'דווייט אייזנהאואר'], answer: 3 },
+
+    // Quotes (6 questions)
+    { id: 'q_herzl', type: 'quote', diff: 'easy', personId: 'herzl', hideName: true,
+      prompt: 'מי אמר את המשפט המפורסם הבא?',
+      quote: '"אם תרצו, אין זו אגדה"',
+      options: ['בנימין זאב הרצל', 'דוד בן-גוריון', 'אליעזר בן-יהודה', 'חיים נחמן ביאליק'], answer: 0 },
+    { id: 'q_bg', type: 'quote', diff: 'medium', personId: 'bengurion', hideName: true,
+      prompt: 'מי אמר את המשפט המפורסם הבא?',
+      quote: '"אם לא נאמין בניסים, לא נהיה ריאליסטים"',
+      options: ['מנחם בגין', 'דוד בן-גוריון', 'יצחק רבין', 'לוי אשכול'], answer: 1 },
+    { id: 'q_golda', type: 'quote', diff: 'medium', personId: 'golda', hideName: true,
+      prompt: 'מי אמרה את המשפט המפורסם הבא?',
+      quote: '"יש לנו נשק סודי — אין לנו מקום אחר"',
+      options: ['נעמי שמר', 'אליעזר בן-יהודה', 'גולדה מאיר', 'הרב עובדיה יוסף'], answer: 2 },
+    { id: 'q_trumpeldor', type: 'quote', diff: 'easy', personId: 'trumpeldor', hideName: true,
+      prompt: 'מי מזוהה עם המשפט המפורסם הבא?',
+      quote: '"טוב למות בעד ארצנו"',
+      options: ['משה דיין', 'זאב ז\'בוטינסקי', 'אריאל שרון', 'יוסף טרומפלדור'], answer: 3 },
+    { id: 'q_ravkook', type: 'quote', diff: 'hard', personId: 'ravkook', hideName: true,
+      prompt: 'מי טבע את המשפט המפורסם הבא?',
+      quote: '"הישן יתחדש והחדש יתקדש"',
+      options: ['הרב אברהם יצחק הכהן קוק', 'הרב עובדיה יוסף', 'חיים נחמן ביאליק', 'בנימין זאב הרצל'], answer: 0 },
+    { id: 'q_churchill', type: 'quote', diff: 'hard', personId: 'churchill', hideName: true,
+      prompt: 'מי אמר בנאום מלחמת העולם השנייה את המילים הבאות?',
+      quote: '"דם, עמל, דמעות וזיעה"',
+      options: ['דווייט אייזנהאואר', 'ווינסטון צ\'רצ\'יל', 'אלברט איינשטיין', 'דוד בן-גוריון'], answer: 1 },
+
+    // Wars & PM Years (6 questions)
+    { id: 'w_bg_years', type: 'war_years', diff: 'medium', personId: 'bengurion', hideName: false,
+      prompt: 'באילו שנים כיהן דוד בן-גוריון כראש ממשלת ישראל?',
+      options: ['1948–1953, 1955–1963', '1969–1974', '1977–1983', '2001–2006'], answer: 0 },
+    { id: 'w_golda_war', type: 'war_years', diff: 'easy', personId: 'golda', hideName: false,
+      prompt: 'בזמן איזו מלחמה כיהנה גולדה מאיר כראש הממשלה (1969–1974)?',
+      options: ['מלחמת העצמאות', 'מלחמת יום הכיפורים', 'מלחמת ששת הימים', 'מבצע קדש'], answer: 1 },
+    { id: 'w_begin_years', type: 'war_years', diff: 'medium', personId: 'begin', hideName: false,
+      prompt: 'באילו שנים כיהן מנחם בגין כראש הממשלה וחתם על השלום עם מצרים?',
+      options: ['1948–1953', '1963–1969', '1977–1983', '1992–1995'], answer: 2 },
+    { id: 'w_rabin_years', type: 'war_years', diff: 'hard', personId: 'rabin', hideName: false,
+      prompt: 'באילו שנים כיהן יצחק רבין כראש ממשלת ישראל?',
+      options: ['1969–1974', '1977–1983', '2001–2006', '1974–1977, 1992–1995'], answer: 3 },
+    { id: 'w_eshkol_war', type: 'war_years', diff: 'medium', personId: 'eshkol', hideName: false,
+      prompt: 'בזמן איזו מלחמה כיהן לוי אשכול כראש ממשלת ישראל?',
+      options: ['מלחמת ששת הימים (1967)', 'מלחמת העצמאות (1948)', 'מלחמת יום הכיפורים (1973)', 'מבצע קדש (1956)'], answer: 0 },
+    { id: 'w_sharon_years', type: 'war_years', diff: 'hard', personId: 'sharon', hideName: false,
+      prompt: 'באילו שנים כיהן אריאל שרון כראש ממשלת ישראל?',
+      options: ['1992–1995', '2001–2006', '1977–1983', '1969–1974'], answer: 1 }
+  ];
+
+  // Runtime state
+  const imgCache = new Map();
+  let teamCount = 4;
+  let scores = [];
+  let currentTeam = 0;
+  let deck = [];
+  let qIndex = 0;
+  let answered = false;
+  let historyStack = [];
+  let activeType = 'all';
+  let activeDiff = 'all';
+
+  // DOM refs
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const menuDrawer = document.getElementById('menuDrawer');
+  const drawerBackdrop = document.getElementById('drawerBackdrop');
+  const typeFilter = document.getElementById('typeFilter');
+  const diffFilter = document.getElementById('diffFilter');
+  const teamCountSelect = document.getElementById('teamCountSelect');
+  const undoBtn = document.getElementById('undoBtn');
+  const newGameBtn = document.getElementById('newGameBtn');
+  const finishBtn = document.getElementById('finishBtn');
+  const projectorBtn = document.getElementById('projectorBtn');
+  const fullscreenBtn = document.getElementById('fullscreenBtn');
+  const progressPill = document.getElementById('progressPill');
+  const scoreStrip = document.getElementById('scoreStrip');
+  const categoryBadge = document.getElementById('categoryBadge');
+  const diffBadge = document.getElementById('diffBadge');
+  const turnBanner = document.getElementById('turnBanner');
+  const portraitFrame = document.getElementById('portraitFrame');
+  const questionPrompt = document.getElementById('questionPrompt');
+  const quoteBox = document.getElementById('quoteBox');
+  const optionsGrid = document.getElementById('optionsGrid');
+  const feedbackText = document.getElementById('feedbackText');
+  const nextBtn = document.getElementById('nextBtn');
+  const lionCelebrateModal = document.getElementById('lionCelebrateModal');
+  const celTeamBadge = document.getElementById('celTeamBadge');
+  const celFact = document.getElementById('celFact');
+  const celNextBtn = document.getElementById('celNextBtn');
+  const confirmNewModal = document.getElementById('confirmNewModal');
+  const confirmNewYes = document.getElementById('confirmNewYes');
+  const confirmNewNo = document.getElementById('confirmNewNo');
+  const rankModal = document.getElementById('rankModal');
+  const rankList = document.getElementById('rankList');
+  const rankNewGameBtn = document.getElementById('rankNewGameBtn');
+  const rankCloseBtn = document.getElementById('rankCloseBtn');
+  const toastEl = document.getElementById('toast');
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  function teamLabel(idx) {
+    return teamCount === 1 ? 'קבוצה אחת' : `קבוצה ${idx + 1}`;
+  }
+
+  function typeLabel(t) {
+    if (t === 'identify') return 'זיהוי דמויות';
+    if (t === 'quote') return 'משפטים מפורסמים';
+    if (t === 'war_years') return 'מלחמות ושנות כהונה';
+    return 'היסטוריה';
+  }
+
+  function diffLabel(d) {
+    if (d === 'easy') return "קל (א'–ד')";
+    if (d === 'medium') return "בינוני (ה'–ו')";
+    if (d === 'hard') return "מאתגר (ז'–ט')";
+    return 'כל הרמות';
+  }
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function buildDeck() {
+    const filtered = QUESTIONS.filter(q => {
+      const okType = activeType === 'all' || q.type === activeType;
+      const okDiff = activeDiff === 'all' || q.diff === activeDiff;
+      return okType && okDiff;
+    });
+    return shuffle(filtered.length ? filtered : QUESTIONS);
+  }
+
+  async function fetchWikiPortrait(person) {
+    if (imgCache.has(person.wiki)) return imgCache.get(person.wiki);
+    try {
+      const url = 'https://he.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(person.wiki);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const src = data && data.thumbnail && data.thumbnail.source ? data.thumbnail.source : null;
+      imgCache.set(person.wiki, src);
+      return src;
+    } catch (_) {
+      imgCache.set(person.wiki, null);
+      return null;
+    }
+  }
+
+  function renderFallbackPortrait(person, revealName) {
+    portraitFrame.innerHTML = '';
+    const box = document.createElement('div');
+    box.className = 'portrait-fallback';
+    const ini = document.createElement('div');
+    ini.className = 'initials';
+    ini.textContent = revealName ? person.initials : '?';
+    const sub = document.createElement('div');
+    sub.className = 'emblem-sub';
+    sub.textContent = revealName ? person.name : 'דמות היסטורית';
+    box.appendChild(ini);
+    box.appendChild(sub);
+    portraitFrame.appendChild(box);
+  }
+
+  async function loadPortraitForQuestion(q, revealName) {
+    const person = peopleById[q.personId];
+    if (!person) return;
+    renderFallbackPortrait(person, revealName);
+    const currentQId = q.id;
+    const src = await fetchWikiPortrait(person);
+    if (!deck[qIndex] || deck[qIndex].id !== currentQId) return;
+    if (src) {
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = revealName ? person.name : 'דיוקן דמות היסטורית';
+      img.onerror = () => renderFallbackPortrait(person, revealName);
+      portraitFrame.innerHTML = '';
+      portraitFrame.appendChild(img);
+      if (revealName) {
+        const cap = document.createElement('div');
+        cap.className = 'portrait-caption';
+        cap.textContent = person.name;
+        portraitFrame.appendChild(cap);
+      }
+    }
+  }
+
+  function revealPortraitCaption(person) {
+    const existing = portraitFrame.querySelector('.portrait-caption');
+    if (existing) {
+      existing.textContent = person.name;
+      return;
+    }
+    const img = portraitFrame.querySelector('img');
+    if (img) {
+      img.alt = person.name;
+      const cap = document.createElement('div');
+      cap.className = 'portrait-caption';
+      cap.textContent = person.name;
+      portraitFrame.appendChild(cap);
+    } else {
+      renderFallbackPortrait(person, true);
+    }
+  }
+
+  function renderScores() {
+    scoreStrip.innerHTML = '';
+    for (let i = 0; i < teamCount; i++) {
+      const chip = document.createElement('div');
+      chip.className = 'team-chip' + (i === currentTeam ? ' active' : '');
+      const dot = document.createElement('span');
+      dot.className = 'dot';
+      dot.style.background = TEAM_COLORS[i % TEAM_COLORS.length];
+      const lbl = document.createElement('span');
+      lbl.textContent = teamLabel(i);
+      const pts = document.createElement('span');
+      pts.className = 'pts';
+      pts.textContent = scores[i];
+      chip.appendChild(dot);
+      chip.appendChild(lbl);
+      chip.appendChild(pts);
+      scoreStrip.appendChild(chip);
+    }
+    turnBanner.textContent = `תור: ${teamLabel(currentTeam)}`;
+    turnBanner.style.background = TEAM_COLORS[currentTeam % TEAM_COLORS.length];
+  }
+
+  function renderQuestion() {
+    if (qIndex >= deck.length) {
+      openRankings();
+      return;
+    }
+    const q = deck[qIndex];
+    answered = false;
+    nextBtn.disabled = true;
+    progressPill.textContent = `שאלה ${qIndex + 1} / ${deck.length}`;
+    categoryBadge.textContent = typeLabel(q.type);
+    diffBadge.textContent = diffLabel(q.diff);
+    questionPrompt.textContent = q.prompt;
+
+    if (q.quote) {
+      quoteBox.style.display = 'block';
+      quoteBox.textContent = q.quote;
+    } else {
+      quoteBox.style.display = 'none';
+      quoteBox.textContent = '';
+    }
+
+    feedbackText.className = '';
+    feedbackText.textContent = 'בחרו את התשובה הנכונה מתוך האפשרויות למעלה.';
+
+    loadPortraitForQuestion(q, !q.hideName);
+
+    const letters = ['א', 'ב', 'ג', 'ד'];
+    optionsGrid.innerHTML = '';
+    q.options.forEach((optText, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.type = 'button';
+      const letEl = document.createElement('span');
+      letEl.className = 'opt-letter';
+      letEl.textContent = letters[idx] || (idx + 1);
+      const txtEl = document.createElement('span');
+      txtEl.textContent = optText;
+      btn.appendChild(letEl);
+      btn.appendChild(txtEl);
+      btn.addEventListener('click', () => handleAnswer(idx, btn));
+      optionsGrid.appendChild(btn);
+    });
+
+    renderScores();
+  }
+
+  function handleAnswer(chosenIdx, clickedBtn) {
+    if (answered) return;
+    answered = true;
+    const q = deck[qIndex];
+    const person = peopleById[q.personId];
+    const buttons = optionsGrid.querySelectorAll('.opt-btn');
+    buttons.forEach(b => { b.disabled = true; });
+
+    historyStack.push({
+      scores: scores.slice(),
+      currentTeam,
+      qIndex
+    });
+
+    revealPortraitCaption(person);
+    nextBtn.disabled = false;
+
+    if (chosenIdx === q.answer) {
+      clickedBtn.classList.add('correct');
+      scores[currentTeam] += 1;
+      const color = TEAM_COLORS[currentTeam % TEAM_COLORS.length];
+      feedbackText.className = 'good';
+      feedbackText.textContent = `תשובה נכונה! +1 נקודה ל${teamLabel(currentTeam)}. ${person.fact}`;
+      renderScores();
+      fireConfetti();
+      celTeamBadge.textContent = `+1 נקודה ל${teamLabel(currentTeam)}`;
+      celTeamBadge.style.background = color;
+      celFact.textContent = person.fact;
+      lionCelebrateModal.classList.add('open');
+    } else {
+      clickedBtn.classList.add('wrong');
+      if (buttons[q.answer]) buttons[q.answer].classList.add('correct');
+      feedbackText.className = 'bad';
+      feedbackText.textContent = `לא מדויק — התשובה הנכונה: ${q.options[q.answer]}. ${person.fact}`;
+    }
+  }
+
+  function goNextQuestion() {
+    lionCelebrateModal.classList.remove('open');
+    if (qIndex < deck.length - 1) {
+      qIndex += 1;
+      currentTeam = (currentTeam + 1) % teamCount;
+      renderQuestion();
+    } else {
+      qIndex = deck.length;
+      openRankings();
+    }
+  }
+
+  function undoAction() {
+    if (!historyStack.length) {
+      showToast('אין פעולה קודמת לביטול');
+      return;
+    }
+    const prev = historyStack.pop();
+    scores = prev.scores;
+    currentTeam = prev.currentTeam;
+    qIndex = prev.qIndex;
+    lionCelebrateModal.classList.remove('open');
+    renderQuestion();
+    showToast('הפעולה האחרונה בוטלה ↩');
+  }
+
+  function resetGame() {
+    scores = Array(teamCount).fill(0);
+    currentTeam = 0;
+    qIndex = 0;
+    historyStack = [];
+    deck = buildDeck();
+    lionCelebrateModal.classList.remove('open');
+    rankModal.classList.remove('open');
+    confirmNewModal.classList.remove('open');
+    renderQuestion();
+    showToast('המשחק התחיל מחדש!');
+  }
+
+  function openRankings() {
+    const items = [];
+    for (let i = 0; i < teamCount; i++) {
+      items.push({ idx: i, score: scores[i] });
+    }
+    items.sort((a, b) => b.score - a.score);
+    const medals = ['🥇', '🥈', '🥉'];
+    rankList.innerHTML = '';
+    items.forEach((item, pos) => {
+      const row = document.createElement('div');
+      row.className = 'rank-row' + (pos === 0 ? ' first' : '');
+      const left = document.createElement('span');
+      left.style.color = TEAM_COLORS[item.idx % TEAM_COLORS.length];
+      left.textContent = `${medals[pos] || (pos + 1) + '.'} ${teamLabel(item.idx)}`;
+      const right = document.createElement('span');
+      right.textContent = `${item.score} נק'`;
+      row.appendChild(left);
+      row.appendChild(right);
+      rankList.appendChild(row);
+    });
+    rankModal.classList.add('open');
+    fireConfetti();
+  }
+
+  // Confetti
+  function fireConfetti() {
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const pieces = [];
+    const colors = ['#f97316', '#2563eb', '#16a34a', '#9333ea', '#e5c86b', '#e11d48'];
+    for (let i = 0; i < 95; i++) {
+      pieces.push({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 140,
+        r: 4 + Math.random() * 6,
+        vy: 3 + Math.random() * 4.5,
+        vx: -2 + Math.random() * 4,
+        rot: Math.random() * 360,
+        vr: -6 + Math.random() * 12,
+        c: colors[i % colors.length]
+      });
+    }
+    let frame = 0;
+    function tick() {
+      frame += 1;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
+        ctx.restore();
+      });
+      if (frame < 120) {
+        requestAnimationFrame(tick);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // Drawer helpers
+  function toggleDrawer(force) {
+    const open = typeof force === 'boolean' ? force : !menuDrawer.classList.contains('open');
+    menuDrawer.classList.toggle('open', open);
+    drawerBackdrop.classList.toggle('open', open);
+  }
+
+  hamburgerBtn.addEventListener('click', () => toggleDrawer());
+  drawerBackdrop.addEventListener('click', () => toggleDrawer(false));
+
+  typeFilter.addEventListener('change', () => {
+    activeType = typeFilter.value;
+    resetGame();
+    toggleDrawer(false);
+  });
+
+  diffFilter.addEventListener('change', () => {
+    activeDiff = diffFilter.value;
+    resetGame();
+    toggleDrawer(false);
+  });
+
+  teamCountSelect.addEventListener('change', () => {
+    teamCount = parseInt(teamCountSelect.value, 10) || 4;
+    resetGame();
+    toggleDrawer(false);
+  });
+
+  undoBtn.addEventListener('click', () => {
+    toggleDrawer(false);
+    undoAction();
+  });
+
+  newGameBtn.addEventListener('click', () => {
+    toggleDrawer(false);
+    confirmNewModal.classList.add('open');
+  });
+
+  confirmNewYes.addEventListener('click', resetGame);
+  confirmNewNo.addEventListener('click', () => confirmNewModal.classList.remove('open'));
+
+  finishBtn.addEventListener('click', () => {
+    toggleDrawer(false);
+    openRankings();
+  });
+
+  rankNewGameBtn.addEventListener('click', resetGame);
+  rankCloseBtn.addEventListener('click', () => rankModal.classList.remove('open'));
+
+  projectorBtn.addEventListener('click', () => {
+    document.body.classList.toggle('projector-mode');
+    showToast(document.body.classList.contains('projector-mode') ? 'מצב מקרן הופעל' : 'מצב מקרן כובה');
+  });
+
+  fullscreenBtn.addEventListener('click', () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
+  nextBtn.addEventListener('click', goNextQuestion);
+  celNextBtn.addEventListener('click', goNextQuestion);
+
+  // Read ?teams=N from URL
+  const params = new URLSearchParams(window.location.search);
+  const urlTeams = parseInt(params.get('teams'), 10);
+  if (urlTeams >= 1 && urlTeams <= 10) {
+    teamCount = urlTeams;
+  }
+  teamCountSelect.value = String(teamCount);
+
+  resetGame();
+})();
+</script>
+</body>
+</html>
