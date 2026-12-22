@@ -826,9 +826,9 @@
       <div class="cel-correct-answer" id="celCorrectAnswer"></div>
       <div id="celFact">הסבר היסטורי קצר</div>
     </div>
-    <div class="cel-award-label">איזו קבוצה מקבלת נקודה?</div>
+    <div class="cel-award-label" id="celAwardLabel">איזו קבוצה מקבלת נקודה?</div>
     <div class="cel-team-btns" id="celTeamBtns"></div>
-    <button class="modal-btn secondary" id="celNextBtn">אף קבוצה — לשאלה הבאה ←</button>
+    <button class="modal-btn secondary" id="celNextBtn">ללא ניקוד — לשאלה הבאה ←</button>
   </div>
 </div>
 
@@ -1640,7 +1640,7 @@
   const lionCelebrateModal = document.getElementById('lionCelebrateModal');
   const celTitle = document.getElementById('celTitle');
   const celCorrectAnswer = document.getElementById('celCorrectAnswer');
-  const celTeamBtns = document.getElementById('celTeamBtns');
+  const celAwardLabel = document.getElementById('celAwardLabel'); const celTeamBtns = document.getElementById('celTeamBtns');
   const celFact = document.getElementById('celFact');
   const celNextBtn = document.getElementById('celNextBtn');
   const confirmNewModal = document.getElementById('confirmNewModal');
@@ -1875,7 +1875,7 @@
     celCorrectAnswer.textContent = 'התשובה הנכונה: ' + correctText;
     celFact.textContent = factText;
     celTeamBtns.innerHTML = '';
-    for (let t = 0; t < teamCount; t++) {
+    const isLast = qIndex >= deck.length - 1; if (celAwardLabel) celAwardLabel.style.display = isCorrect ? '' : 'none'; celTeamBtns.style.display = isCorrect ? '' : 'none'; celNextBtn.className = isCorrect ? 'modal-btn secondary' : 'modal-btn'; celNextBtn.textContent = isCorrect ? (isLast ? 'ללא ניקוד — לתוצאות הסופיות ←' : 'ללא ניקוד — לשאלה הבאה ←') : (isLast ? 'לתוצאות הסופיות ←' : 'לשאלה הבאה ←'); if (isCorrect) for (let t = 0; t < teamCount; t++) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'cel-team-btn';
