@@ -876,13 +876,6 @@
       fact: 'דוד בן-גוריון היה ראש הממשלה הראשון של ישראל, הכריז על הקמת המדינה ב-1948, וכיהן בשנים 1948–1953 ו-1955–1963.'
     },
     {
-      id: 'golda',
-      name: 'גולדה מאיר',
-      initials: 'גמ',
-      wiki: 'גולדה_מאיר',
-      fact: 'גולדה מאיר הייתה האישה הראשונה והיחידה עד כה שכיהנה כראש ממשלת ישראל (1969–1974), בתקופת מלחמת יום הכיפורים.'
-    },
-    {
       id: 'begin',
       name: 'מנחם בגין',
       initials: 'מב',
@@ -951,13 +944,6 @@
       initials: 'חב',
       wiki: 'חיים_נחמן_ביאליק',
       fact: 'חיים נחמן ביאליק נחשב למשורר הלאומי של ישראל, ויצירותיו עיצבו את התרבות העברית החדשה.'
-    },
-    {
-      id: 'shemer',
-      name: 'נעמי שמר',
-      initials: 'נש',
-      wiki: 'נעמי_שמר',
-      fact: 'נעמי שמר הייתה פזמונאית ומלחינה ישראלית, כלת פרס ישראל ויוצרת השיר המפורסם "ירושלים של זהב".'
     },
     {
       id: 'dayan',
@@ -1289,9 +1275,6 @@
     { id: 'id_bg', type: 'identify', diff: 'easy', personId: 'bengurion', hideName: true,
       prompt: 'מי הדמות שבתמונה? (הכריז על הקמת המדינה וראש הממשלה הראשון)',
       options: ['דוד בן-גוריון', 'לוי אשכול', 'חיים ויצמן', 'מנחם בגין'], answer: 0 },
-    { id: 'id_golda', type: 'identify', diff: 'easy', personId: 'golda', hideName: true,
-      prompt: 'מי הדמות שבתמונה? (ראש הממשלה הרביעית של ישראל)',
-      options: ['נעמי שמר', 'גולדה מאיר', 'חנה סנש', 'דבורה עומר'], answer: 1 },
     { id: 'id_begin', type: 'identify', diff: 'easy', personId: 'begin', hideName: true,
       prompt: 'מי הדמות שבתמונה? (חתם על הסכם השלום עם מצרים)',
       options: ['יצחק רבין', 'שמעון פרס', 'מנחם בגין', 'אריאל שרון'], answer: 2 },
@@ -1322,9 +1305,6 @@
     { id: 'id_bialik', type: 'identify', diff: 'easy', personId: 'bialik', hideName: true,
       prompt: 'מי הדמות שבתמונה? (המשורר הלאומי של ישראל)',
       options: ['אליעזר בן-יהודה', 'זאב ז\'בוטינסקי', 'הרב אברהם יצחק הכהן קוק', 'חיים נחמן ביאליק'], answer: 3 },
-    { id: 'id_shemer', type: 'identify', diff: 'easy', personId: 'shemer', hideName: true,
-      prompt: 'מי הדמות שבתמונה? (יוצרת השיר המפורסם "ירושלים של זהב")',
-      options: ['נעמי שמר', 'גולדה מאיר', 'לאה גולדברג', 'רחל המשוררת'], answer: 0 },
     { id: 'id_dayan', type: 'identify', diff: 'medium', personId: 'dayan', hideName: true,
       prompt: 'מי הדמות שבתמונה? (רמטכ"ל במבצע קדש ושר הביטחון במלחמת ששת הימים)',
       options: ['יצחק רבין', 'משה דיין', 'אריאל שרון', 'יוסף טרומפלדור'], answer: 1 },
@@ -1356,10 +1336,6 @@
       prompt: 'מי אמר את המשפט המפורסם הבא?',
       quote: '"אם לא נאמין בניסים, לא נהיה ריאליסטים"',
       options: ['מנחם בגין', 'דוד בן-גוריון', 'יצחק רבין', 'לוי אשכול'], answer: 1 },
-    { id: 'q_golda', type: 'quote', diff: 'medium', personId: 'golda', hideName: true,
-      prompt: 'מי אמרה את המשפט המפורסם הבא?',
-      quote: '"יש לנו נשק סודי — אין לנו מקום אחר"',
-      options: ['נעמי שמר', 'אליעזר בן-יהודה', 'גולדה מאיר', 'הרב עובדיה יוסף'], answer: 2 },
     { id: 'q_trumpeldor', type: 'quote', diff: 'easy', personId: 'trumpeldor', hideName: true,
       prompt: 'מי מזוהה עם המשפט המפורסם הבא?',
       quote: '"טוב למות בעד ארצנו"',
@@ -1377,9 +1353,6 @@
     { id: 'w_bg_years', type: 'war_years', diff: 'medium', personId: 'bengurion', hideName: false,
       prompt: 'באילו שנים כיהן דוד בן-גוריון כראש ממשלת ישראל?',
       options: ['1948–1953, 1955–1963', '1969–1974', '1977–1983', '2001–2006'], answer: 0 },
-    { id: 'w_golda_war', type: 'war_years', diff: 'easy', personId: 'golda', hideName: false,
-      prompt: 'בזמן איזו מלחמה כיהנה גולדה מאיר כראש הממשלה (1969–1974)?',
-      options: ['מלחמת העצמאות', 'מלחמת יום הכיפורים', 'מלחמת ששת הימים', 'מבצע קדש'], answer: 1 },
     { id: 'w_begin_years', type: 'war_years', diff: 'medium', personId: 'begin', hideName: false,
       prompt: 'באילו שנים כיהן מנחם בגין כראש הממשלה וחתם על השלום עם מצרים?',
       options: ['1948–1953', '1963–1969', '1977–1983', '1992–1995'], answer: 2 },
