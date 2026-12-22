@@ -230,10 +230,10 @@
   }
 
   .portrait-frame {
-    width: clamp(170px, 24vh, 260px);
-    height: clamp(190px, 31vh, 300px);
+    width: clamp(240px, 28vw, 350px);
+    height: clamp(290px, 50vh, 430px);
     flex-shrink: 0;
-    border-radius: 18px;
+    border-radius: 22px;
     border: 4px solid var(--gold);
     background: linear-gradient(145deg, #1f355e, #14213d);
     box-shadow: 0 10px 22px rgba(20, 33, 61, 0.22);
@@ -612,6 +612,12 @@
     border-color: transparent transparent var(--navy) transparent;
   }
 
+  .cel-correct-answer { font-size: 1.08rem; font-weight: 800; color: var(--correct); margin-bottom: 8px; }
+  .cel-award-label { font-size: 0.98rem; font-weight: 800; color: var(--navy); margin-bottom: 8px; }
+  .cel-team-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
+  .cel-team-btn { border: none; border-radius: 12px; padding: 9px 16px; color: #fff; font-family: inherit; font-size: 0.96rem; font-weight: 800; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.14); transition: transform 0.12s ease, opacity 0.12s ease; }
+  .cel-team-btn:hover { transform: translateY(-2px); opacity: 0.95; }
+
   .modal-btn {
     background: var(--navy);
     color: var(--gold-soft);
@@ -813,10 +819,14 @@
     <div class="lion-wrap">
       <img src="lion_mascot.jpg" alt="אריה חוגג" onerror="this.style.display='none'" />
     </div>
-    <div class="cel-title">כל הכבוד! 🎉</div>
-    <div class="cel-team" id="celTeamBadge">+1 נקודה לקבוצה 1</div>
-    <div class="comic-bubble" id="celFact">הסבר היסטורי קצר</div>
-    <button class="modal-btn" id="celNextBtn">המשך לשאלה הבאה ⬅</button>
+    <div class="cel-title" id="celTitle">כל הכבוד! תשובה נכונה! 🎉</div>
+    <div class="comic-bubble">
+      <div class="cel-correct-answer" id="celCorrectAnswer"></div>
+      <div id="celFact">הסבר היסטורי קצר</div>
+    </div>
+    <div class="cel-award-label">איזו קבוצה מקבלת נקודה?</div>
+    <div class="cel-team-btns" id="celTeamBtns"></div>
+    <button class="modal-btn secondary" id="celNextBtn">אף קבוצה — לשאלה הבאה ←</button>
   </div>
 </div>
 
@@ -1146,7 +1156,9 @@
   const feedbackText = document.getElementById('feedbackText');
   const nextBtn = document.getElementById('nextBtn');
   const lionCelebrateModal = document.getElementById('lionCelebrateModal');
-  const celTeamBadge = document.getElementById('celTeamBadge');
+  const celTitle = document.getElementById('celTitle');
+  const celCorrectAnswer = document.getElementById('celCorrectAnswer');
+  const celTeamBtns = document.getElementById('celTeamBtns');
   const celFact = document.getElementById('celFact');
   const celNextBtn = document.getElementById('celNextBtn');
   const confirmNewModal = document.getElementById('confirmNewModal');
@@ -1358,24 +1370,43 @@
     revealPortraitCaption(person);
     nextBtn.disabled = false;
 
+    const correctText = q.options[q.answer];
     if (chosenIdx === q.answer) {
       clickedBtn.classList.add('correct');
-      scores[currentTeam] += 1;
-      const color = TEAM_COLORS[currentTeam % TEAM_COLORS.length];
       feedbackText.className = 'good';
-      feedbackText.textContent = `תשובה נכונה! +1 נקודה ל${teamLabel(currentTeam)}. ${person.fact}`;
-      renderScores();
+      feedbackText.textContent = 'תשובה נכונה! ' + correctText + '. ' + person.fact;
       fireConfetti();
-      celTeamBadge.textContent = `+1 נקודה ל${teamLabel(currentTeam)}`;
-      celTeamBadge.style.background = color;
-      celFact.textContent = person.fact;
-      lionCelebrateModal.classList.add('open');
+      openLionPopup(true, correctText, person.fact);
     } else {
       clickedBtn.classList.add('wrong');
       if (buttons[q.answer]) buttons[q.answer].classList.add('correct');
       feedbackText.className = 'bad';
-      feedbackText.textContent = `לא מדויק — התשובה הנכונה: ${q.options[q.answer]}. ${person.fact}`;
+      feedbackText.textContent = 'לא מדויק — התשובה הנכונה: ' + correctText + '. ' + person.fact;
+      openLionPopup(false, correctText, person.fact);
     }
+  }
+
+  function openLionPopup(isCorrect, correctText, factText) {
+    celTitle.textContent = isCorrect ? 'כל הכבוד! תשובה נכונה! 🎉' : 'לא מדויק — הנה התשובה הנכונה! 💡';
+    celCorrectAnswer.textContent = 'התשובה הנכונה: ' + correctText;
+    celFact.textContent = factText;
+    celTeamBtns.innerHTML = '';
+    for (let t = 0; t < teamCount; t++) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cel-team-btn';
+      btn.style.background = TEAM_COLORS[t % TEAM_COLORS.length];
+      btn.textContent = teamLabel(t) + ' (+1)';
+      btn.addEventListener('click', () => {
+        scores[t] += 1;
+        renderScores();
+        fireConfetti();
+        showToast('+1 נקודה ל' + teamLabel(t) + '!');
+        goNextQuestion();
+      });
+      celTeamBtns.appendChild(btn);
+    }
+    lionCelebrateModal.classList.add('open');
   }
 
   function goNextQuestion() {
