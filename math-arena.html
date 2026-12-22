@@ -107,7 +107,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
   .lion-img{width:56px;height:56px}
   .bottom-strip{min-height:62px;padding-top:8px}
 }
-</style>
+@keyframes lionPopJump{0%{transform:scale(0.3) translateY(80px);opacity:0;}60%{transform:scale(1.08) translateY(-10px);opacity:1;}100%{transform:scale(1) translateY(0);opacity:1;}} #lionCelebrateModal{position:fixed;inset:0;background:rgba(15,23,42,0.55);backdrop-filter:blur(3px);z-index:9600;display:none;align-items:center;justify-content:center;padding:16px;} #lionCelebrateModal.open{display:flex;} .lion-cel-card{background:#fff;border-radius:28px;padding:28px 24px;max-width:460px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(15,23,42,0.35);animation:lionPopJump 0.55s cubic-bezier(0.22,1.2,0.36,1) both;position:relative;} .lion-cel-img{width:120px;height:120px;border-radius:50%;border:5px solid #f59e0b;box-shadow:0 10px 28px rgba(245,158,11,0.45);object-fit:cover;margin:0 auto 12px;display:block;} .lion-cel-title{font-size:2rem;font-weight:900;color:#1e293b;margin:0 0 10px;line-height:1.15;} .lion-cel-badge{display:inline-block;padding:8px 18px;border-radius:999px;color:#fff;font-weight:800;font-size:1.05rem;margin-bottom:14px;box-shadow:0 6px 16px rgba(15,23,42,0.18);} .lion-cel-bubble{background:#f8fafc;border:2px solid #cbd5e1;border-radius:18px;padding:12px 16px;color:#0f172a;font-size:1.05rem;font-weight:700;margin-bottom:18px;line-height:1.45;} .lion-cel-btn{background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border:none;border-radius:16px;padding:14px 32px;font-size:1.15rem;font-weight:900;cursor:pointer;box-shadow:0 8px 20px rgba(234,88,12,0.35);width:100%;max-width:280px;} .lion-cel-btn:hover{filter:brightness(1.06);} </style>
 </head>
 <body>
 <canvas id="confettiCanvas"></canvas>
@@ -214,10 +214,10 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
 
 <div id="toast" class="toast"></div>
 
-<script>
+<div id="lionCelebrateModal" role="dialog" aria-modal="true" aria-labelledby="lionCelTitle"><div class="lion-cel-card"><img src="lion_mascot.jpg" alt="אריה מעודד" class="lion-cel-img"><h2 class="lion-cel-title" id="lionCelTitle">כל הכבוד! 🎉</h2><div class="lion-cel-badge" id="lionCelBadge">+1 נקודה לקבוצה!</div><div class="lion-cel-bubble" id="lionCelBubble"></div><button type="button" class="lion-cel-btn" id="lionCelNextBtn">לשאלה הבאה ←</button></div></div><script>
 (function(){
   const STORAGE_KEY="kitat_math_stages_v1";
-  const STAGE_TARGET=15;
+  const STAGE_TARGET=15; function getStageGoal(modeId){return modeId==="mixed"?30:15;}
   const MODES=[
     {id:"add",label:"חיבור"},
     {id:"sub",label:"חיסור"},
@@ -257,7 +257,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
   function saveProgress(){
     try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state.progress));}catch(e){}
   }
-  function isDone(m){return (state.progress[m]||0)>=STAGE_TARGET;}
+  function isDone(m){return (state.progress[m]||0)>=getStageGoal(m);}
   function isUnlocked(m){
     return true;
     if(m==="add"||m==="sub")return true;
@@ -351,10 +351,10 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
     MODES.forEach(m=>{
       const btn=document.createElement("button");
       btn.type="button";
-      const cnt=Math.min(state.progress[m.id]||0,STAGE_TARGET);
+      const goal=getStageGoal(m.id); const cnt=Math.min(state.progress[m.id]||0,goal);
       const locked=!isUnlocked(m.id);
       btn.className="stage-pill"+(m.id===state.mode?" active":"")+(isDone(m.id)?" done":"")+(locked?" locked":"");
-      btn.innerHTML=(locked?" ":isDone(m.id)?"✅ ":"")+m.label+' <span class="stage-meter" dir="ltr">'+cnt+"/"+STAGE_TARGET+"</span>";
+      btn.innerHTML=(locked?" ":isDone(m.id)?"✅ ":"")+m.label+' <span class="stage-meter" dir="ltr">'+cnt+"/"+goal+"</span>";
       btn.addEventListener("click",()=>{
         if(locked){
           openLockedModal(m.id);
@@ -398,9 +398,9 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
   }
   function createRawQuestion(mode,level){
     let actual=mode;
-    const missingChance=level==="easy"?0:level==="medium"?0.2:level==="hard"?0.4:0.45;
+    const mixedPool=(level==="hard"||level==="pro")?["add","sub","mul","div","missing","order"]:["add","sub","mul","div","missing"]; const mixedPick=mode==="mixed"?mixedPool[rand(0,mixedPool.length-1)]:null; const missingChance=mode==="mixed"?(mixedPick==="missing"?1:0):(level==="easy"?0:level==="medium"?0.2:level==="hard"?0.4:0.45);
     if(mode==="mixed"){
-      if(level==="pro"&&Math.random()<0.6){
+      if(level==="pro"&&mixedPick==="order"){
         const pattern=rand(0,3);
         const a=rand(2,14),b=rand(2,10),c=rand(2,10);
         if(pattern===0){
@@ -420,12 +420,12 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
           return buildQ((q*d)+" ÷ "+d+" + "+add+" = ?",ans,"קודם מחלקים: "+(q*d)+" ÷ "+d+" = "+q+", ואז מחברים "+add+" לקבלת "+ans+".");
         }
       }
-      if(level==="hard"&&Math.random()<0.35){
+      if(level==="hard"&&mixedPick==="order"){
         const a=rand(2,12),b=rand(2,9),c=rand(2,12);
         const ans=a+b*c;
         return buildQ(a+" + "+b+" × "+c+" = ?",ans,"לפי סדר פעולות חשבון קודם כופלים: "+b+" × "+c+" = "+(b*c)+", ואז מחברים "+a+" לקבלת "+ans+".");
       }
-      actual=["add","sub","mul","div"][rand(0,3)];
+      actual=(mixedPick&&mixedPick!=="missing"&&mixedPick!=="order")?mixedPick:["add","sub","mul","div"][rand(0,3)];
     }
     let a,b,ans,eq,explain;
     const isMissing=Math.random()<missingChance;
@@ -566,11 +566,11 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
     if(val===q.ans){
       btn.classList.add("correct");
       state.scores[state.currentTeam]+=1;
-      state.progress[state.mode]=Math.min(STAGE_TARGET,(state.progress[state.mode]||0)+1);
+      state.progress[state.mode]=Math.min(getStageGoal(state.mode),(state.progress[state.mode]||0)+1);
       saveProgress();
       lionBubble.className="comic-bubble good";
       lionBubble.textContent="כל הכבוד! +1 נקודה! "+q.explain;
-      fireConfetti();
+      fireConfetti(); openLionCelebrateModal(q);
       const nowMulDiv=isDone("add")&&isDone("sub");
       const nowMixed=isDone("add")&&isDone("sub")&&isDone("mul")&&isDone("div");
       if((!prevMulDiv&&nowMulDiv)||(!prevMixed&&nowMixed)){
@@ -589,7 +589,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
     renderScores();
   }
 
-  function advanceAndNext(){
+  const TEAM_COLOR_NAMES=["כתום","כחול","ירוק","סגול","אדום","טורקיז","ורוד","זהב","אינדיגו","אפור"]; function openLionCelebrateModal(q){const m=$("lionCelebrateModal");if(!m)return;const idx=state.currentTeam%TEAM_COLORS.length;const color=TEAM_COLORS[idx];const colorName=TEAM_COLOR_NAMES[idx]||"";const teamName="קבוצה "+(state.currentTeam+1);$("lionCelBadge").style.background=color;$("lionCelBadge").textContent="+1 נקודה ל"+teamName+(colorName?" ("+colorName+")":"")+"!";$("lionCelBubble").textContent=q&&q.explain?q.explain:"";m.classList.add("open");} function closeLionCelebrateModal(andNext){const m=$("lionCelebrateModal");if(!m||!m.classList.contains("open"))return false;m.classList.remove("open");if(andNext)advanceAndNext();return true;} function advanceAndNext(){
     if(state.teamCount>1)state.currentTeam=(state.currentTeam+1)%state.teamCount;
     renderScores();nextQuestion();
   }
@@ -607,7 +607,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
   $("menuBtn").addEventListener("click",()=>$("menuDrawer").classList.contains("open")?closeDrawer():openDrawer());
   $("closeDrawerBtn").addEventListener("click",closeDrawer);
   $("drawerBackdrop").addEventListener("click",closeDrawer);
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();closeLockedModal();}});
+  if($("lionCelNextBtn"))$("lionCelNextBtn").addEventListener("click",()=>closeLionCelebrateModal(true)); if($("lionCelebrateModal"))$("lionCelebrateModal").addEventListener("click",e=>{if(e.target.id==="lionCelebrateModal")closeLionCelebrateModal(true);}); document.addEventListener("keydown",e=>{const celOpen=$("lionCelebrateModal")&&$("lionCelebrateModal").classList.contains("open"); if(celOpen&&(e.key==="Enter"||e.key===" "||e.key==="Escape")){e.preventDefault();closeLionCelebrateModal(true);return;} if(e.key==="Escape"){closeDrawer();closeLockedModal();}});
 
   $("btnJourneyMode").addEventListener("click",()=>{
     state.progressionMode="journey";renderToggle();populateModeSelect();renderStages();
@@ -672,7 +672,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
     $("podiumList").innerHTML=ranked.map((r,idx)=>
       '<div class="podium-row" style="background:'+TEAM_COLORS[r.i%TEAM_COLORS.length]+'"><span>'+(medals[idx]||"#"+(idx+1))+" "+(state.teamCount===1?"קבוצה אחת":"קבוצה "+(r.i+1))+'</span><span>'+pointsLabel(r.s)+"</span></div>"
     ).join("");
-    $("podiumModal").classList.add("open");fireConfetti();
+    $("podiumModal").classList.add("open");fireConfetti(); openLionCelebrateModal(q);
   }
   $("podiumBtn").addEventListener("click",()=>{closeDrawer();openPodium();});
   $("closePodium").addEventListener("click",()=>$("podiumModal").classList.remove("open"));
