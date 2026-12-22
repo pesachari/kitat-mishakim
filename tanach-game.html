@@ -353,7 +353,7 @@
     flex-shrink: 0;
   }
 
-  /* Answer Areas */
+  .q-top-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-shrink: 0; } .q-top-row .q-prompt { flex: 1; text-align: right; } .q-image-wrap { flex-shrink: 0; } .q-illustration { width: clamp(180px, 21vw, 250px); height: clamp(104px, 13.5vh, 136px); border-radius: 16px; object-fit: cover; border: 2.5px solid var(--gold-bright); box-shadow: 0 6px 18px rgba(180, 83, 9, 0.22); display: block; background: #fef3c7; } .podium-banner { width: 100%; max-width: 680px; height: clamp(105px, 17vh, 150px); border-radius: 16px; overflow: hidden; border: 2.5px solid var(--gold-bright); box-shadow: 0 6px 18px rgba(180, 83, 9, 0.22); flex-shrink: 0; } .podium-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; } @media (max-width: 720px) { .q-top-row { flex-direction: column; gap: 8px; } .q-top-row .q-prompt { text-align: center; } .q-illustration { width: 200px; height: 112px; } } /* Answer Areas */
   .answers-area {
     flex: 1;
     min-height: 0;
@@ -995,7 +995,7 @@
         <span class="mode-badge" id="modeBadge">📜 שאלת מגילה</span>
         <span class="points-pill" id="pointsPill">שווי: נקודה אחת</span>
       </div>
-      <div class="q-prompt" id="qPrompt">טוען שאלה...</div>
+      <div class="q-top-row"><div class="q-prompt" id="qPrompt">טוען שאלה...</div><div class="q-image-wrap"><img id="qIllustration" class="q-illustration" src="tanach_scroll.jpg" alt="איור תנ״כי לשאלה" onerror="this.style.display='none'"></div></div>
       <div class="answers-area" id="answersArea"></div>
     </section>
 
@@ -1864,7 +1864,7 @@
       : `שווי: ${formatPoints(pts)}`;
   }
 
-  function renderQuestion() {
+  function getQuestionImage(q) { const text = [q.prompt || "", q.answer || "", q.a || "", q.b || "", q.explain || "", q.section || "", Array.isArray(q.clues) ? q.clues.join(" ") : "", Array.isArray(q.options) ? q.options.join(" ") : ""].join(" "); const words = new Set(text.split(/[\s.,?!:;\-–—()"'״׳]+/).filter(Boolean)); const hasWord = (w) => words.has(w); if (text.includes("יונה") && (hasWord("דג") || text.includes("נינוה") || text.includes("אונייה") || text.includes("אניה") || text.includes("ספינה") || hasWord("ים"))) return "tanach_jonah.jpg"; if (hasWord("דג") || text.includes("נינוה") || text.includes("אונייה") || text.includes("אניה") || text.includes("ספינה")) return "tanach_jonah.jpg"; if (hasWord("נח") || text.includes("תיבה") || text.includes("מבול") || text.includes("קשת") || text.includes("יונה")) return "tanach_noah.jpg"; if (text.includes("ים סוף") || text.includes("קריעת") || text.includes("מצרים") || text.includes("פרעה") || text.includes("מכות") || text.includes("יציאת") || text.includes("ירדן")) return "tanach_red_sea.jpg"; if (text.includes("סיני") || text.includes("לוחות") || text.includes("דיברות") || text.includes("משה") || text.includes("מדבר") || hasWord("מן") || text.includes("משכן") || text.includes("שמואל") || text.includes("אליהו")) return "tanach_sinai.jpg"; if (text.includes("ירושלים") || text.includes("מקדש") || text.includes("שלמה") || text.includes("דוד") || text.includes("בית ראשון") || text.includes("בית שני") || text.includes("נחמיה") || text.includes("עזרא") || text.includes("יהושע") || text.includes("יריחו") || text.includes("חומות")) return "tanach_jerusalem.jpg"; if (hasWord("ים")) return "tanach_jonah.jpg"; return "tanach_scroll.jpg"; } function renderQuestion() {
     if (state.currentIndex >= state.questions.length) {
       showPodium();
       return;
@@ -1873,7 +1873,7 @@
     questionCard.style.display = "flex";
     podiumScreen.classList.remove("open");
 
-    const q = state.questions[state.currentIndex];
+    const q = state.questions[state.currentIndex]; const qIll = document.getElementById("qIllustration"); if (qIll) { qIll.style.display = "block"; qIll.src = getQuestionImage(q); qIll.alt = "איור תנ״כי לשאלה"; }
     state.clueStep = 1;
     state.answeredCurrent = false;
 
