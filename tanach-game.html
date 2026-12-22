@@ -1,0 +1,2233 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מרוץ המגילה — מסע בתנ״ך</title>
+<style>
+  :root {
+    --parchment-bg: #fdf8ee;
+    --parchment-2: #f5ebd6;
+    --parchment-border: #d6c39c;
+    --gold-deep: #b45309;
+    --gold-mid: #d97706;
+    --gold-bright: #f59e0b;
+    --gold-soft: #fef3c7;
+    --royal-blue: #1e3a8a;
+    --royal-blue-2: #1e40af;
+    --royal-blue-soft: #dbeafe;
+    --text-dark: #1f2937;
+    --text-muted: #57534e;
+    --card-bg: #ffffff;
+    --shadow-soft: 0 6px 22px rgba(30, 58, 138, 0.10), 0 2px 6px rgba(180, 83, 9, 0.08);
+    --shadow-gold: 0 0 0 3px #f59e0b, 0 8px 28px rgba(245, 158, 11, 0.35);
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Segoe UI", "Heebo", "Rubik", "Arial Hebrew", Arial, sans-serif;
+    background:
+      radial-gradient(circle at 12% 10%, rgba(245, 158, 11, 0.14), transparent 36%),
+      radial-gradient(circle at 88% 90%, rgba(30, 58, 138, 0.12), transparent 38%),
+      linear-gradient(160deg, var(--parchment-bg) 0%, var(--parchment-2) 100%);
+    color: var(--text-dark);
+    direction: rtl;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    padding: 8px 14px 10px;
+    gap: 8px;
+  }
+
+  /* Hamburger Button - Fixed Top Left */
+  .hamburger-btn {
+    position: fixed;
+    top: 8px;
+    left: 12px;
+    z-index: 900;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 2px solid var(--gold-deep);
+    background: linear-gradient(145deg, #fffdf7, #fef3c7);
+    color: var(--royal-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(30, 58, 138, 0.18);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .hamburger-btn:hover { transform: scale(1.06); background: #fef3c7; }
+  .hamburger-btn svg { width: 24px; height: 24px; stroke: var(--royal-blue); stroke-width: 2.8; stroke-linecap: round; }
+
+  /* Top Bar */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 14px 6px 56px;
+    background: linear-gradient(90deg, #1e3a8a 0%, #2447a3 55%, #1e3a8a 100%);
+    border: 2px solid var(--gold-bright);
+    border-radius: 14px;
+    color: #fff;
+    min-height: 54px;
+    box-shadow: 0 4px 14px rgba(30, 58, 138, 0.22);
+    flex-shrink: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .brand-icon { font-size: 24px; line-height: 1; }
+  .brand-title {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    color: #fef3c7;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+  }
+
+  .scores-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    justify-content: center;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .score-badge {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 13.5px;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+    border: 2px solid rgba(255,255,255,0.65);
+    transition: transform 0.25s ease;
+  }
+  .score-badge.bump { transform: scale(1.18); }
+  .score-badge .pts {
+    background: rgba(255,255,255,0.26);
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-size: 13px;
+  }
+
+  .q-counter {
+    background: linear-gradient(135deg, #f59e0b, #b45309);
+    color: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+    border: 2px solid #fef3c7;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    flex-shrink: 0;
+  }
+
+  /* Race Track Board */
+  .race-board {
+    background: var(--card-bg);
+    border: 2px solid var(--parchment-border);
+    border-radius: 14px;
+    padding: 8px 14px 10px;
+    box-shadow: var(--shadow-soft);
+    flex-shrink: 0;
+  }
+
+  .race-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .race-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--royal-blue);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .race-tags {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .tag-pill {
+    font-size: 13px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    white-space: nowrap;
+  }
+  .tag-torah { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+  .tag-neviim { background: #dbeafe; color: #1e3a8a; border-color: #60a5fa; }
+  .tag-ketuvim { background: #f3e8ff; color: #6b21a8; border-color: #c084fc; }
+  .tag-diff { background: #f5f5f4; color: #44403c; border-color: #d6d3d1; }
+  .tag-gold {
+    background: linear-gradient(135deg, #f59e0b, #b45309);
+    color: #fff;
+    border-color: #fde68a;
+    animation: pulseGold 1.4s infinite;
+  }
+  @keyframes pulseGold {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+    50% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); }
+  }
+
+  .track-wrap {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(15, 1fr);
+    gap: 4px;
+    align-items: stretch;
+  }
+  .track-line {
+    position: absolute;
+    top: 50%;
+    left: 2%;
+    right: 2%;
+    height: 4px;
+    background: linear-gradient(90deg, #b45309, #f59e0b, #1e3a8a);
+    border-radius: 4px;
+    transform: translateY(-50%);
+    z-index: 0;
+    opacity: 0.35;
+  }
+
+  .station {
+    position: relative;
+    z-index: 1;
+    height: 48px;
+    border-radius: 10px;
+    border: 1.5px solid #e7d7b8;
+    background: #fffaf0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 3px;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--text-muted);
+    transition: all 0.25s ease;
+  }
+  .station.gold-st {
+    background: linear-gradient(180deg, #fef3c7, #fde68a);
+    border-color: #d97706;
+    color: #92400e;
+  }
+  .station.goal-st {
+    background: linear-gradient(180deg, #1e3a8a, #2563eb);
+    border-color: #f59e0b;
+    color: #fef3c7;
+  }
+  .station.active-st {
+    border-color: var(--royal-blue);
+    box-shadow: 0 0 0 2px rgba(30, 58, 138, 0.35);
+    transform: translateY(-2px);
+  }
+  .station-num { font-size: 11px; line-height: 1.1; }
+  .station-lbl { font-size: 9.5px; opacity: 0.9; line-height: 1.1; white-space: nowrap; }
+
+  .tokens-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .team-token {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.32);
+    transition: right 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.4s ease;
+    transform: translate(50%, -50%);
+  }
+
+  /* Main Stage */
+  .stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+  }
+
+  .question-card {
+    width: 100%;
+    max-width: 1180px;
+    background: var(--card-bg);
+    border: 2.5px solid var(--parchment-border);
+    border-radius: 20px;
+    box-shadow: var(--shadow-soft);
+    padding: 16px 24px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .question-card.golden {
+    border-color: var(--gold-bright);
+    box-shadow: var(--shadow-gold);
+    background: linear-gradient(180deg, #fffdf5 0%, #fffbeb 100%);
+  }
+
+  .q-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  .mode-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--royal-blue);
+    color: #fef3c7;
+    font-weight: 800;
+    font-size: 16px;
+    border: 2px solid var(--gold-bright);
+  }
+  .points-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: var(--gold-deep);
+    font-weight: 800;
+    font-size: 16px;
+    border: 2px solid var(--gold-bright);
+  }
+
+  .q-prompt {
+    font-size: clamp(22px, 2.5vw, 31px);
+    font-weight: 800;
+    color: var(--royal-blue);
+    text-align: center;
+    line-height: 1.32;
+    padding: 4px 10px;
+    flex-shrink: 0;
+  }
+
+  /* Answer Areas */
+  .answers-area {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  /* MC 4 Options */
+  .mc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    width: 100%;
+    height: 100%;
+    max-height: 280px;
+  }
+  .mc-btn {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    border-radius: 16px;
+    border: 2.5px solid #e2d3b3;
+    background: linear-gradient(180deg, #ffffff, #fdfaf2);
+    color: var(--text-dark);
+    font-size: clamp(18px, 1.9vw, 23px);
+    font-weight: 700;
+    cursor: pointer;
+    text-align: right;
+    transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    box-shadow: 0 3px 10px rgba(30, 58, 138, 0.07);
+  }
+  .mc-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: var(--royal-blue);
+    background: #eff6ff;
+    box-shadow: 0 6px 16px rgba(30, 58, 138, 0.14);
+  }
+  .mc-letter {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--royal-blue);
+    color: #fef3c7;
+    font-weight: 900;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .mc-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+  .mc-btn.correct .mc-letter { background: var(--success); color: #fff; }
+  .mc-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+  .mc-btn.wrong .mc-letter { background: var(--danger); color: #fff; }
+  .mc-btn:disabled { cursor: default; opacity: 0.92; }
+
+  /* Chrono 2 huge cards */
+  .chrono-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    width: 100%;
+    height: 100%;
+    max-height: 270px;
+  }
+  .chrono-btn {
+    border-radius: 20px;
+    border: 3px solid var(--parchment-border);
+    background: linear-gradient(160deg, #fffdf8, #f7eedb);
+    color: var(--royal-blue);
+    padding: 20px 24px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+    box-shadow: 0 5px 16px rgba(180, 83, 9, 0.12);
+    transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+  }
+  .chrono-btn:hover:not(:disabled) {
+    transform: translateY(-4px) scale(1.01);
+    border-color: var(--gold-deep);
+    background: linear-gradient(160deg, #fef9e7, #fef3c7);
+  }
+  .chrono-tag {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+    color: #fff;
+    font-size: 22px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .chrono-text {
+    font-size: clamp(20px, 2.2vw, 27px);
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .chrono-btn.correct { background: var(--success-bg); border-color: var(--success); color: #14532d; }
+  .chrono-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #7f1d1d; }
+
+  /* True / False */
+  .tf-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    height: 160px;
+  }
+  .tf-btn {
+    border-radius: 22px;
+    border: 3px solid transparent;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .tf-btn:hover:not(:disabled) { transform: translateY(-3px) scale(1.02); filter: brightness(1.05); }
+  .tf-true { background: linear-gradient(145deg, #16a34a, #15803d); border-color: #bbf7d0; }
+  .tf-false { background: linear-gradient(145deg, #dc2626, #b91c1c); border-color: #fecaca; }
+  .tf-btn:disabled { cursor: default; opacity: 0.78; }
+  .tf-btn.correct { box-shadow: 0 0 0 5px #fde047, 0 8px 20px rgba(0,0,0,0.2); opacity: 1; }
+  .tf-btn.wrong { opacity: 0.55; }
+
+  /* Clue Mode */
+  .clues-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .clue-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px;
+    border-radius: 14px;
+    border: 2px solid #e2d3b3;
+    background: #fffaf0;
+    font-size: clamp(18px, 2vw, 23px);
+    font-weight: 700;
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+  }
+  .clue-box.locked {
+    background: #f5f5f4;
+    border-style: dashed;
+    border-color: #d6d3d1;
+    color: #a8a29e;
+    font-style: italic;
+  }
+  .clue-num {
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: var(--gold-deep);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .clue-box.locked .clue-num { background: #a8a29e; }
+  .clue-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 6px;
+  }
+  .action-btn {
+    padding: 12px 26px;
+    border-radius: 14px;
+    border: none;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+  }
+  .action-btn:hover:not(:disabled) { transform: translateY(-2px); }
+  .action-btn:disabled { opacity: 0.45; cursor: default; }
+  .btn-next-clue {
+    background: linear-gradient(135deg, var(--gold-bright), var(--gold-deep));
+    color: #fff;
+  }
+  .btn-reveal {
+    background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-2));
+    color: #fef3c7;
+    border: 2px solid var(--gold-bright);
+  }
+
+  /* Side Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 940;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease;
+  }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .side-drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 330px;
+    max-width: 90vw;
+    background: linear-gradient(180deg, #fffdf7 0%, #f7edd9 100%);
+    border-right: 3px solid var(--gold-deep);
+    box-shadow: 8px 0 32px rgba(0,0,0,0.28);
+    z-index: 950;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    padding: 18px 18px 20px;
+    gap: 14px;
+    overflow-y: auto;
+  }
+  .side-drawer.open { transform: translateX(0); }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--parchment-border);
+    padding-bottom: 10px;
+  }
+  .drawer-head h2 { font-size: 20px; color: var(--royal-blue); font-weight: 900; }
+  .close-drawer {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1.5px solid var(--parchment-border);
+    background: #fff;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    color: var(--royal-blue);
+  }
+
+  .btn-back-games {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    background: linear-gradient(135deg, #e11d48, #be123c);
+    color: #fff;
+    font-weight: 800;
+    font-size: 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(190, 18, 60, 0.3);
+  }
+  .btn-back-games:hover { filter: brightness(1.06); }
+
+  .drawer-group { display: flex; flex-direction: column; gap: 6px; }
+  .drawer-label { font-size: 13.5px; font-weight: 800; color: var(--gold-deep); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip-btn {
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1.5px solid var(--parchment-border);
+    background: #fff;
+    color: var(--text-dark);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .chip-btn.active {
+    background: var(--royal-blue);
+    color: #fef3c7;
+    border-color: var(--gold-bright);
+  }
+
+  .team-select-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .team-num-btn {
+    height: 36px;
+    border-radius: 10px;
+    border: 2px solid var(--parchment-border);
+    background: #fff;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    color: var(--text-dark);
+  }
+  .team-num-btn.active {
+    background: var(--gold-deep);
+    color: #fff;
+    border-color: var(--gold-bright);
+  }
+
+  .drawer-action-btn {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 2px solid var(--royal-blue);
+    background: #fff;
+    color: var(--royal-blue);
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .drawer-action-btn:hover { background: var(--royal-blue-soft); }
+  .drawer-action-btn.danger-outline {
+    border-color: var(--gold-deep);
+    color: var(--gold-deep);
+    background: #fffbeb;
+  }
+
+  /* Lion Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .lion-modal {
+    width: 100%;
+    max-width: 720px;
+    background: linear-gradient(180deg, #fffdf7 0%, #fef6e4 100%);
+    border: 3.5px solid var(--gold-bright);
+    border-radius: 24px;
+    padding: 22px 26px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    animation: popIn 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  @keyframes popIn {
+    from { transform: scale(0.86); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .lion-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .lion-avatar {
+    width: 106px;
+    height: 106px;
+    border-radius: 50%;
+    border: 4px solid var(--gold-bright);
+    background: #fef3c7;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 6px 18px rgba(180, 83, 9, 0.28);
+  }
+  .lion-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .lion-fallback { font-size: 62px; line-height: 1; display: none; }
+
+  .speech-bubble {
+    flex: 1;
+    background: #fff;
+    border: 2.5px solid var(--parchment-border);
+    border-radius: 18px;
+    padding: 14px 18px;
+    position: relative;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+  .speech-bubble.is-correct { border-color: var(--success); background: #f0fdf4; }
+  .speech-bubble.is-wrong { border-color: var(--danger); background: #fef2f2; }
+  .speech-bubble.is-clue { border-color: var(--gold-bright); background: #fffbeb; }
+
+  .lion-verdict {
+    font-size: 23px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .lion-answer {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--royal-blue);
+    margin-bottom: 6px;
+  }
+  .lion-explain {
+    font-size: 16.5px;
+    line-height: 1.45;
+    color: var(--text-dark);
+    font-weight: 600;
+  }
+
+  .award-title {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gold-deep);
+  }
+  .team-award-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .award-btn {
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: 2px solid rgba(255,255,255,0.85);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    transition: transform 0.14s ease;
+  }
+  .award-btn:hover { transform: scale(1.06); }
+
+  .modal-footer {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 2px;
+  }
+  .btn-next-primary {
+    background: linear-gradient(135deg, var(--royal-blue), var(--royal-blue-2));
+    color: #fef3c7;
+    border: 2px solid var(--gold-bright);
+    padding: 12px 30px;
+    border-radius: 14px;
+    font-size: 19px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(30, 58, 138, 0.28);
+  }
+  .btn-next-secondary {
+    background: #fff;
+    color: var(--text-muted);
+    border: 2px solid var(--parchment-border);
+    padding: 8px 18px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Confirm Modal */
+  .confirm-box {
+    background: #fffdf7;
+    border: 3px solid var(--gold-bright);
+    border-radius: 20px;
+    padding: 24px 28px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .confirm-box h3 { font-size: 22px; color: var(--royal-blue); }
+  .confirm-box p { font-size: 16px; color: var(--text-muted); }
+  .confirm-btns { display: flex; gap: 10px; justify-content: center; }
+
+  /* End Screen Podium */
+  .podium-screen {
+    width: 100%;
+    max-width: 980px;
+    background: linear-gradient(180deg, #fffdf7, #fef3c7);
+    border: 3px solid var(--gold-bright);
+    border-radius: 24px;
+    padding: 20px 26px;
+    box-shadow: var(--shadow-gold);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .podium-screen.open { display: flex; }
+  .podium-title {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--royal-blue);
+    text-align: center;
+  }
+  .podium-list {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    max-height: 290px;
+    overflow-y: auto;
+  }
+  .podium-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-radius: 14px;
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+    border: 2px solid rgba(255,255,255,0.75);
+  }
+  .podium-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(90px);
+    background: var(--royal-blue);
+    color: #fef3c7;
+    border: 2px solid var(--gold-bright);
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 800;
+    z-index: 1200;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    transition: transform 0.25s ease;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<button class="hamburger-btn" id="menuBtn" aria-label="תפריט משחק">
+  <svg viewBox="0 0 24 24" fill="none">
+    <line x1="3" y1="6" x2="21" y2="6"></line>
+    <line x1="3" y1="12" x2="21" y2="12"></line>
+    <line x1="3" y1="18" x2="21" y2="18"></line>
+  </svg>
+</button>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="side-drawer" id="sideDrawer" aria-label="הגדרות משחק">
+  <div class="drawer-head">
+    <h2>⚙️ תפריט המגילה</h2>
+    <button class="close-drawer" id="closeDrawerBtn">✕</button>
+  </div>
+
+  <a href="index.html" class="btn-back-games">↩ חזרה למשחקים</a>
+
+  <div class="drawer-group">
+    <div class="drawer-label">📚 סינון חלק בתנ״ך:</div>
+    <div class="chip-row" id="sectionFilters">
+      <button class="chip-btn active" data-section="all">כל התנ״ך</button>
+      <button class="chip-btn" data-section="תורה">תורה</button>
+      <button class="chip-btn" data-section="נביאים">נביאים</button>
+      <button class="chip-btn" data-section="כתובים">כתובים</button>
+    </div>
+  </div>
+
+  <div class="drawer-group">
+    <div class="drawer-label">🎯 סינון רמת קושי:</div>
+    <div class="chip-row" id="diffFilters">
+      <button class="chip-btn active" data-diff="all">כל הרמות</button>
+      <button class="chip-btn" data-diff="קל">קל</button>
+      <button class="chip-btn" data-diff="בינוני">בינוני</button>
+      <button class="chip-btn" data-diff="מתקדם">מתקדם</button>
+    </div>
+  </div>
+
+  <div class="drawer-group">
+    <div class="drawer-label">👥 מספר קבוצות (1–10):</div>
+    <div class="team-select-grid" id="teamSelectGrid"></div>
+  </div>
+
+  <div class="drawer-group" style="margin-top:6px; gap:8px;">
+    <button class="drawer-action-btn" id="undoBtn">↩ בטל מהלך אחרון</button>
+    <button class="drawer-action-btn danger-outline" id="newGameBtn">🔄 משחק חדש</button>
+  </div>
+</aside>
+
+<div class="app">
+  <!-- Compact Top Bar -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-icon">📜</span>
+      <span class="brand-title">מרוץ המגילה — מסע בתנ״ך</span>
+    </div>
+    <div class="scores-strip" id="scoresStrip"></div>
+    <div class="q-counter" id="qCounter">שאלה 1 / 30</div>
+  </header>
+
+  <!-- Live Race Board -->
+  <section class="race-board" aria-label="לוח מרוץ לירושלים">
+    <div class="race-meta">
+      <div class="race-title">🧭 מסלול 15 התחנות לעבר 🏛️ ירושלים</div>
+      <div class="race-tags" id="raceTags"></div>
+    </div>
+    <div class="track-wrap" id="trackWrap">
+      <div class="track-line"></div>
+      <div class="tokens-layer" id="tokensLayer"></div>
+    </div>
+  </section>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <section class="question-card" id="questionCard">
+      <div class="q-header">
+        <span class="mode-badge" id="modeBadge">📜 שאלת מגילה</span>
+        <span class="points-pill" id="pointsPill">שווי: נקודה אחת</span>
+      </div>
+      <div class="q-prompt" id="qPrompt">טוען שאלה...</div>
+      <div class="answers-area" id="answersArea"></div>
+    </section>
+
+    <section class="podium-screen" id="podiumScreen">
+      <div class="podium-title">🎉 הגעתם לירושלים! סיום המסע בתנ״ך 🏛️</div>
+      <div class="podium-list" id="podiumList"></div>
+      <div class="podium-actions">
+        <button class="btn-next-primary" id="playAgainBtn">שחק שוב (30 שאלות חדשות)</button>
+        <a href="index.html" class="btn-back-games" style="padding:12px 24px;">↩ חזרה למשחקים</a>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Lion Popup Modal -->
+<div class="modal-backdrop" id="lionModalBackdrop">
+  <div class="lion-modal" role="dialog" aria-modal="true">
+    <div class="lion-top">
+      <div class="lion-avatar">
+        <img src="lion_mascot.jpg" alt="האריה המלכותי" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span class="lion-fallback">🦁</span>
+      </div>
+      <div class="speech-bubble" id="speechBubble">
+        <div class="lion-verdict" id="lionVerdict"></div>
+        <div class="lion-answer" id="lionAnswer"></div>
+        <div class="lion-explain" id="lionExplain"></div>
+      </div>
+    </div>
+    <div id="awardSection">
+      <div class="award-title" id="awardTitle">איזו קבוצה זוכה בניקוד?</div>
+      <div class="team-award-grid" id="teamAwardGrid"></div>
+    </div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- Confirm New Game Modal -->
+<div class="modal-backdrop" id="confirmModalBackdrop">
+  <div class="confirm-box" role="dialog" aria-modal="true">
+    <h3>🔄 להתחיל משחק חדש?</h3>
+    <p>הניקוד והתקדמות הקבוצות יתאפסו ותיבחרנה 30 שאלות חדשות.</p>
+    <div class="confirm-btns">
+      <button class="btn-next-primary" id="confirmYesBtn" style="padding:10px 22px; font-size:17px;">כן, משחק חדש</button>
+      <button class="btn-next-secondary" id="confirmNoBtn" style="padding:10px 20px; font-size:17px;">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const TEAM_COLORS = [
+    "#f97316", "#2563eb", "#16a34a", "#9333ea", "#dc2626",
+    "#0d9488", "#db2777", "#d97706", "#4f46e5", "#475569"
+  ];
+  const HEB_LETTERS = ["א׳", "ב׳", "ג׳", "ד׳"];
+  const TOTAL_QUESTIONS = 30;
+  const STATIONS_COUNT = 15;
+  const GOLDEN_QUESTIONS = new Set([5, 10, 15, 20, 25, 30]);
+
+  // Grammar helpers
+  function formatPoints(n) {
+    if (n === 1) return "נקודה אחת";
+    return n + " נקודות";
+  }
+  function formatTeamsCount(n) {
+    if (n === 1) return "קבוצה אחת";
+    return n + " קבוצות";
+  }
+
+  // ===== QUESTION BANK (76 accurate questions across Torah, Neviim, Ketuvim) =====
+  const QUESTION_BANK = [
+    // --- CLUE ("מי אני בתנ״ך?") : 18 items ---
+    {
+      type: "clue", section: "תורה", diff: "קל",
+      answer: "משה רבנו",
+      clues: [
+        "נולדתי במצרים והונחתי בתיבה על מי היאור בהשגחת אחותי מרים.",
+        "ראיתי את הסנה הבוער שאיננו אוכל ונשלחתי לשחרר את עם ישראל מעבדות.",
+        "קיבלתי את לוחות הברית בהר סיני והנהגתי את העם ארבעים שנה במדבר."
+      ],
+      explain: "משה רבנו הוציא את עם ישראל ממצרים וקיבל את התורה בהר סיני."
+    },
+    {
+      type: "clue", section: "תורה", diff: "קל",
+      answer: "יוסף הצדיק",
+      clues: [
+        "אבי אהב אותי מכל בניו ועשה לי כתונת פסים.",
+        "אחיי מכרו אותי למצרים ושם הושלכתי לבור האסורים בעלילת שווא.",
+        "פתרתי את חלומות פרעה על שבע השנים הטובות ושבע שנות הרעב והפכתי למשנה למלך."
+      ],
+      explain: "יוסף התמנה למשנה למלך מצרים והציל את משפחתו ואת מצרים מרעב."
+    },
+    {
+      type: "clue", section: "תורה", diff: "קל",
+      answer: "אברהם אבינו",
+      clues: [
+        "נולדתי באור כשדים והצטוויתי: ״לך לך מארצך וממולדתך ומבית אביך״.",
+        "הייתי ידוע בהכנסת האורחים שלי ובאוהלי הפתוח לכל עבר.",
+        "הובטח לי כי זרעי יהיה ככוכבי השמים והייתי הראשון באבות האומה."
+      ],
+      explain: "אברהם אבינו היה הראשון בשלושת האבות ונכרתה עמו ברית בין הבתרים."
+    },
+    {
+      type: "clue", section: "תורה", diff: "בינוני",
+      answer: "נח",
+      clues: [
+        "חייתי עשרה דורות אחרי אדם הראשון ונאמר עליי שהייתי צדיק תמים בדורותיי.",
+        "בניתי תיבה מעצי גופר בשלוש קומות וציפיתי אותה בכופר.",
+        "אחרי שנפסק המבול שלחתי את העורב ואת היונה לבדוק אם קלו המים."
+      ],
+      explain: "נח שמר על משפחתו ועל בעלי החיים בתיבה במהלך המבול."
+    },
+    {
+      type: "clue", section: "תורה", diff: "בינוני",
+      answer: "יצחק אבינו",
+      clues: [
+        "שמי ניתן לי משום שאמי צחקה כששמעה את הבשורה על לידתי.",
+        "חפרתי בארות מים בארץ פלשתים ואף שמי קשור לבאר שבע.",
+        "לא יצאתי מארץ כנען כל ימיי, ורעייתי היא רבקה."
+      ],
+      explain: "יצחק הוא השני באבות האומה, בנם של אברהם ושרה."
+    },
+    {
+      type: "clue", section: "תורה", diff: "קל",
+      answer: "יעקב אבינו",
+      clues: [
+        "יצאתי מבאר שבע לחרן וחלמתי בדרך על סולם המוצב ארצה וראשו מגיע השמימה.",
+        "עבדתי שבע ועוד שבע שנים עבור רחל אצל לבן דודי.",
+        "לאחר מאבק עם מלאך שונה שמי ל״ישראל״ וממני יצאו שנים עשר השבטים."
+      ],
+      explain: "יעקב אבינו הוא אבי שנים עשר שבטי ישראל ושמו השני הוא ישראל."
+    },
+    {
+      type: "clue", section: "נביאים", diff: "קל",
+      answer: "דוד המלך",
+      clues: [
+        "הייתי הצעיר בבני ישי ורעיתי את צאן אבי בבית לחם.",
+        "ניצחתי את הפלשתי הענק גלית בקלע ובאבן חלוקה אחת.",
+        "הפכתי את ירושלים לבירת הממלכה וחיברתי מזמורים רבים בספר תהילים."
+      ],
+      explain: "דוד המלך קבע את ירושלים כבירת ישראל ונודע כנעים זמירות ישראל."
+    },
+    {
+      type: "clue", section: "נביאים", diff: "קל",
+      answer: "שלמה המלך",
+      clues: [
+        "בגבעון שאלתי מה׳ רק ״לב שומע לשפוט את עמך״ ולא עושר או אריכות ימים.",
+        "נודעתי בחכמתי הרבה במשפט שתי הנשים והתינוק.",
+        "בניתי את בית המקדש הראשון בירושלים."
+      ],
+      explain: "שלמה בן דוד בנה את בית המקדש הראשון ונחשב לחכם מכל אדם."
+    },
+    {
+      type: "clue", section: "נביאים", diff: "בינוני",
+      answer: "אליהו הנביא",
+      clues: [
+        "חייתי בתקופת אחאב מלך ישראל ובצרפת האכלתי אלמנה בכד קמח שלא כלה.",
+        "התמודדתי מול נביאי הבעל בהר הכרמל וירדה אש מן השמים.",
+        "עליתי בסערה השמימה ברכב אש וסוסי אש ליד נהר הירדן."
+      ],
+      explain: "אליהו התשבי פעל בימי המלך אחאב וזכור כנביא הגאולה."
+    },
+    {
+      type: "clue", section: "נביאים", diff: "בינוני",
+      answer: "שמואל הנביא",
+      clues: [
+        "אמי חנה התפללה להולדתי במשכן שילה והקדישה אותי לעבודת ה׳.",
+        "כנער שמעתי קול הקורא בשמי בלילה וחשבתי שזה עלי הכהן.",
+        "משחתי למלכות גם את שאול וגם את דוד."
+      ],
+      explain: "שמואל הנביא היה השופט האחרון והמשיך בהכתרת המלכים הראשונים בישראל."
+    },
+    {
+      type: "clue", section: "נביאים", diff: "מתקדם",
+      answer: "גדעון השופט",
+      clues: [
+        "המלאך נגלה אליי כשאני חובט חיטים בגת כדי להסתירם ממדיין.",
+        "ביקשתי אות מה׳ בעזרת גיזת צמר שעליה יירד טל או יובש.",
+        "הקטנתי את צבאי לשלוש מאות לוחמים בלבד בעזרת שופרות ולפידים בתוך כדים."
+      ],
+      explain: "גדעון הושיע את ישראל ממדיין עם 300 לוחמים שהשתמשו בשופרות, לפידים וכדים."
+    },
+    {
+      type: "clue", section: "נביאים", diff: "קל",
+      answer: "שמשון הגיבור",
+      clues: [
+        "נולדתי כנזיר מלידה ולא עלה תער על ראשי.",
+        "חדתי חידה לפלשתים בעניין אריה ודבש שיצא מגוויתו.",
+        "סוד כוחי הגדול היה טמון במחלפות ראשי."
+      ],
+      explain: "שמשון היה שופט משבט דן שנלחם בפלשתים בתקופת השופטים."
+    },
+    {
+      type: "clue", section: "נביאים", diff: "קל",
+      answer: "יונה הנביא",
+      clues: [
+        "ניסיתי לברוח לתרשיש באונייה היוצאת מיפו.",
+        "נבלעתי על ידי דג גדול למשך שלושה ימים ושלושה לילות.",
+        "נשלחתי לקרוא לתושבי נינווה לחזור בתשובה."
+      ],
+      explain: "ספר יונה הוא אחד מספרי תרי עשר ונקרא במנחה של יום הכיפורים."
+    },
+    {
+      type: "clue", section: "נביאים", diff: "בינוני",
+      answer: "יהושע בן נון",
+      clues: [
+        "הייתי משרתו הנאמן של משה רבנו ואחד משנים עשר המרגלים.",
+        "הובלתי את עם ישראל בחציית נהר הירדן אל תוך ארץ כנען.",
+        "הקפנו את יריחו שבעה ימים עד שחומותיה נפלו."
+      ],
+      explain: "יהושע בן נון הנהיג את כיבוש הארץ וחלוקתה לשבטים."
+    },
+    {
+      type: "clue", section: "כתובים", diff: "קל",
+      answer: "אסתר המלכה",
+      clues: [
+        "גדלתי בבית בן דודי בשושן הבירה תחת השם העברי ״הדסה״.",
+        "נבחרתי למלכה בממלכת פרס ומדי בימי אחשוורוש.",
+        "צמתי שלושה ימים ובזכות אומץ לבי סיכלתי את גזירת המן."
+      ],
+      explain: "אסתר המלכה הצילה את היהודים בימי אחשוורוש ואת הנס חוגגים בפורים."
+    },
+    {
+      type: "clue", section: "כתובים", diff: "בינוני",
+      answer: "מרדכי היהודי",
+      clues: [
+        "ישבתי בשער המלך בשושן וגיליתי את קשר בגתן ותרש.",
+        "סירבתי לכרוע ולהשתחוות לשר המן האגגי.",
+        "הובלתי על הסוס בלבוש מלכות בשושן ונחשבתי לגדול המצילים של פורים."
+      ],
+      explain: "מרדכי היהודי היה משבט בנימין ועמד בראש המאבק להצלת העם במגילת אסתר."
+    },
+    {
+      type: "clue", section: "כתובים", diff: "בינוני",
+      answer: "דניאל",
+      clues: [
+        "הוגליתי לבבל כנער וסירבתי לאכול ממפתן המלך.",
+        "פירשתי את כתובת האש על הקיר: ״מנא מנא תקל ופרסין״.",
+        "הושלכתי לגוב האריות משום שהמשכתי להתפלל לכיוון ירושלים."
+      ],
+      explain: "דניאל פירש חלומות למלכי בבל וניצל ממוות בגוב האריות."
+    },
+    {
+      type: "clue", section: "כתובים", diff: "קל",
+      answer: "רות המואבייה",
+      clues: [
+        "הגעתי מערבות מואב בעקבות חמותי נעמי והכרזתי: ״עמך עמי ואלוהיך אלוהי״.",
+        "ליקטתי שיבולים בשדהו של בועז בבית לחם.",
+        "זכיתי להיות אם סבו של דוד המלך."
+      ],
+      explain: "מגילת רות מספרת על חסד ונאמנות ונקראת בחג השבועות."
+    },
+
+    // --- CHRONO ("מי בא קודם?") : 16 pairs ---
+    {
+      type: "chrono", section: "תורה", diff: "קל",
+      a: "יציאת מצרים וקריעת ים סוף", b: "חורבן בית המקדש הראשון",
+      correct: "a",
+      explain: "יציאת מצרים קדמה לחורבן בית ראשון במאות שנים רבות."
+    },
+    {
+      type: "chrono", section: "תורה", diff: "קל",
+      a: "בניית בית המקדש הראשון בירושלים", b: "בניית המשכן במדבר",
+      correct: "b",
+      explain: "המשכן נבנה במדבר סיני מיד לאחר יציאת מצרים, הרבה לפני בית שלמה."
+    },
+    {
+      type: "chrono", section: "נביאים", diff: "קל",
+      a: "קריעת ים סוף", b: "חציית נהר הירדן בימי יהושע",
+      correct: "a",
+      explain: "קריעת ים סוף התרחשה ביציאה ממצרים, כ-40 שנה לפני חציית הירדן."
+    },
+    {
+      type: "chrono", section: "נביאים", diff: "בינוני",
+      a: "שמואל הנביא", b: "אלישע הנביא",
+      correct: "a",
+      explain: "שמואל פעל בתחילת תקופת המלוכה (שאול ודוד), ואלישע כ-150 שנה אחריו."
+    },
+    {
+      type: "chrono", section: "נביאים", diff: "קל",
+      a: "מלכות דוד", b: "מלכות שאול",
+      correct: "b",
+      explain: "שאול בן קיש היה המלך הראשון בישראל, ודוד מלך אחריו."
+    },
+    {
+      type: "chrono", section: "תורה", diff: "קל",
+      a: "המבול ותיבת נח", b: "ברית בין הבתרים עם אברהם",
+      correct: "a",
+      explain: "סיפור המבול אירע עשרה דורות לפני לידתו של אברהם אבינו."
+    },
+    {
+      type: "chrono", section: "תורה", diff: "בינוני",
+      a: "מגדל בבל", b: "ירידת יעקב ובניו למצרים",
+      correct: "a",
+      explain: "דור הפלגה ומגדל בבל קדמו לאברהם, וודאי שליעקב ובניו."
+    },
+    {
+      type: "chrono", section: "נביאים", diff: "בינוני",
+      a: "הקרב של דוד וגלית", b: "פיצול הממלכה לישראל ויהודה",
+      correct: "a",
+      explain: "הפיצול אירע רק אחרי מות שלמה בנו של דוד, בימי רחבעם."
+    },
+    {
+      type: "chrono", section: "כתובים", diff: "בינוני",
+      a: "בניית חומת ירושלים בימי נחמיה", b: "גלות בבל",
+      correct: "b",
+      explain: "נחמיה שב לירושלים רק בתקופת שיבת ציון, לאחר גלות בבל."
+    },
+    {
+      type: "chrono", section: "כתובים", diff: "מתקדם",
+      a: "אירועי מגילת אסתר בפרס", b: "הכרזת כורש",
+      correct: "b",
+      explain: "כורש מלך ראשון ואחשוורוש מלך אחריו בהיסטוריה של ממלכת פרס."
+    },
+    {
+      type: "chrono", section: "תורה", diff: "קל",
+      a: "מתן תורה בהר סיני", b: "עקדת יצחק",
+      correct: "b",
+      explain: "עקדת יצחק התרחשה בימי אברהם אבינו, מאות שנים לפני מתן תורה."
+    },
+    {
+      type: "chrono", section: "נביאים", diff: "מתקדם",
+      a: "נפילת ממלכת ישראל (שומרון)", b: "חורבן בית המקדש הראשון (יהודה)",
+      correct: "a",
+      explain: "ממלכת ישראל גלתה בידי אשור לפני חורבן יהודה בידי בבל."
+    },
+    {
+      type: "chrono", section: "נביאים", diff: "בינוני",
+      a: "כיבוש יריחו", b: "בניית בית המקדש הראשון",
+      correct: "a",
+      explain: "יהושע כבש את יריחו עם הכניסה לארץ, כ-440 שנה לפני בניית המקדש."
+    },
+    {
+      type: "chrono", section: "כתובים", diff: "בינוני",
+      a: "סיפור רות ובועז בבית לחם", b: "חיבור ספר תהילים בידי דוד",
+      correct: "a",
+      explain: "בועז ורות היו סבא-רבא וסבתא-רבא של דוד המלך."
+    },
+    {
+      type: "chrono", section: "נביאים", diff: "מתקדם",
+      a: "אליהו הנביא בהר הכרמל", b: "דבורה הנביאה וברק בן אבינועם",
+      correct: "b",
+      explain: "דבורה פעלה בתקופת השופטים, הרבה לפני תקופת המלכים ואליהו."
+    },
+    {
+      type: "chrono", section: "כתובים", diff: "מתקדם",
+      a: "שובו של עזרא הסופר לירושלים", b: "הקמת משפט שלמה בשתי הנשים",
+      correct: "b",
+      explain: "שלמה המלך חי בימי בית ראשון, ועזרא הסופר בתקופת שיבת ציון ובית שני."
+    },
+
+    // --- TRUE / FALSE ("נכון או לא נכון?") : 16 items ---
+    {
+      type: "tf", section: "תורה", diff: "קל",
+      prompt: "משה רבנו הוציא את עם ישראל ממצרים, אך לא נכנס פיזית אל ארץ כנען.",
+      correct: true,
+      explain: "נכון! משה השקיף על הארץ מהר נבו ונפטר לפני הכניסה לארץ."
+    },
+    {
+      type: "tf", section: "תורה", diff: "בינוני",
+      prompt: "יונה הוא שמו של הים שבו נבלע משה בתיבה.",
+      correct: false,
+      explain: "לא נכון! משה הונח ביאור (הנילוס), ואילו יונה הוא נביא שנבלע על ידי דג."
+    },
+    {
+      type: "tf", section: "תורה", diff: "קל",
+      prompt: "עשרת הדיברות ניתנו לעם ישראל בהר סיני.",
+      correct: true,
+      explain: "נכון! מעמד הר סיני הוא המעמד שבו ניתנו עשרת הדיברות."
+    },
+    {
+      type: "tf", section: "תורה", diff: "בינוני",
+      prompt: "ליעקב אבינו היו עשרה בנים בלבד.",
+      correct: false,
+      explain: "לא נכון! ליעקב היו שנים עשר בנים (אבות השבטים) ובת בשם דינה."
+    },
+    {
+      type: "tf", section: "תורה", diff: "מתקדם",
+      prompt: "שבט לוי קיבל נחלת קרקע גדולה במרכז ארץ ישראל כמו שאר השבטים.",
+      correct: false,
+      explain: "לא נכון! שבט לוי לא קיבל נחלה גאוגרפית אלא ערי לוויים ומתנות כהונה ולוויה."
+    },
+    {
+      type: "tf", section: "נביאים", diff: "קל",
+      prompt: "שאול המלך היה בן שבט בנימין.",
+      correct: true,
+      explain: "נכון! שאול בן קיש הגיע משבט בנימין, הצעיר שבשבטים."
+    },
+    {
+      type: "tf", section: "נביאים", diff: "קל",
+      prompt: "בית המקדש הראשון נבנה על ידי דוד המלך.",
+      correct: false,
+      explain: "לא נכון! דוד תכנן ואסף חומרים, אך בנו שלמה הוא שבנה את בית המקדש הראשון."
+    },
+    {
+      type: "tf", section: "נביאים", diff: "בינוני",
+      prompt: "דבורה הנביאה הייתה אישה ושפטה את ישראל תחת תומר דבורה.",
+      correct: true,
+      explain: "נכון! דבורה היא אחת משבע הנביאות ושפטה בין הרמה ובין בית אל."
+    },
+    {
+      type: "tf", section: "נביאים", diff: "מתקדם",
+      prompt: "רחבעם בן שלמה שמר על אחדות הממלכה ולא התפצלה בימיו.",
+      correct: false,
+      explain: "לא נכון! בימי רחבעם התפצלה הממלכה לממלכת יהודה וממלכת ישראל."
+    },
+    {
+      type: "tf", section: "נביאים", diff: "בינוני",
+      prompt: "המלך חזקיהו חפר נקבת מים בירושלים לקראת מצור אשור.",
+      correct: true,
+      explain: "נכון! נקבת השילוח בירושלים מיוחסת לימי המלך חזקיהו."
+    },
+    {
+      type: "tf", section: "כתובים", diff: "קל",
+      prompt: "ספר תהילים מחולק לחמישה ספרים משניים.",
+      correct: true,
+      explain: "נכון! ספר תהילים כולל 150 מזמורים המחולקים לחמישה חומשים."
+    },
+    {
+      type: "tf", section: "כתובים", diff: "קל",
+      prompt: "שם האל מופיע פעמים רבות במגילת אסתר.",
+      correct: false,
+      explain: "לא נכון! מגילת אסתר היא אחת מהספרים הבודדים שבהם שם ה׳ אינו מוזכר במפורש."
+    },
+    {
+      type: "tf", section: "כתובים", diff: "בינוני",
+      prompt: "נחמיה הגיע לירושלים לאחר ששמע שחומות העיר הרוסות ושעריה נצתו באש.",
+      correct: true,
+      explain: "נכון! נחמיה בנה מחדש את חומות ירושלים בתוך 52 יום בלבד."
+    },
+    {
+      type: "tf", section: "כתובים", diff: "בינוני",
+      prompt: "איוב איבד את משפחתו ורכושו ובסוף הסיפור נשאר בלי שום פיצוי.",
+      correct: false,
+      explain: "לא נכון! בסוף ספר איוב ה׳ משיב לאיוב את כל רכושו כפליים ונותן לו ילדים חדשים."
+    },
+    {
+      type: "tf", section: "כתובים", diff: "מתקדם",
+      prompt: "מגילת קהלת פותחת בפסוק ״הבל הבלים אמר קהלת הבל הבלים הכל הבל״.",
+      correct: true,
+      explain: "נכון! מגילת קהלת היא אחת מחמש המגילות ונקראת בחג הסוכות."
+    },
+    {
+      type: "tf", section: "תורה", diff: "מתקדם",
+      prompt: "אחיו של משה שהפך לכהן הגדול הראשון הוא יהושע בן נון.",
+      correct: false,
+      explain: "לא נכון! אהרון אחי משה הוא שהתמנה לכהן הגדול הראשון."
+    },
+
+    // --- MC ("שאלת מגילה" - 4 options) : 26 items ---
+    {
+      type: "mc", section: "תורה", diff: "קל",
+      prompt: "מה הייתה המכה הראשונה בעשר המכות במצרים?",
+      options: ["צפרדע", "דם", "חושך", "כינים"],
+      correct: 1,
+      explain: "מכת דם פתחה את עשר המכות, כאשר מי היאור הפכו לדם."
+    },
+    {
+      type: "mc", section: "תורה", diff: "קל",
+      prompt: "כמה חומשים יש בתורה?",
+      options: ["שלושה", "ארבעה", "חמישה", "שבעה"],
+      correct: 2,
+      explain: "בתורה חמישה חומשים: בראשית, שמות, ויקרא, במדבר ודברים."
+    },
+    {
+      type: "mc", section: "תורה", diff: "קל",
+      prompt: "באיזה יום נבראו השמש, הירח והכוכבים?",
+      options: ["יום שני", "יום שלישי", "יום רביעי", "יום חמישי"],
+      correct: 2,
+      explain: "ביום הרביעי נבראו שני המאורות הגדולים והכוכבים."
+    },
+    {
+      type: "mc", section: "תורה", diff: "בינוני",
+      prompt: "מה היה שמו של המרגל הנוסף (מלבד יהושע) שדיבר טוב על ארץ ישראל?",
+      options: ["כלב בן יפונה", "פינחס בן אלעזר", "בצלאל בן אורי", "איתמר בן אהרון"],
+      correct: 0,
+      explain: "יהושע בן נון וכלב בן יפונה עודדו את העם וטענו שהארץ טובה מאוד."
+    },
+    {
+      type: "mc", section: "תורה", diff: "בינוני",
+      prompt: "מה שמו של האוכל הפלאי שירד לבני ישראל מן השמים במדבר?",
+      options: ["קמח סולת", "מן", "שעורה", "דבש יערות"],
+      correct: 1,
+      explain: "המן ירד בכל יום שישה ימים בשבוע, וביום שישי ירד לחם משנה."
+    },
+    {
+      type: "mc", section: "תורה", diff: "בינוני",
+      prompt: "איזה ספר בתורה עוסק בעיקרו בקורבנות ובטומאה וטהרה?",
+      options: ["בראשית", "שמות", "ויקרא", "דברים"],
+      correct: 2,
+      explain: "ספר ויקרא נקרא בלשון חז״ל גם ״תורת כהנים״."
+    },
+    {
+      type: "mc", section: "תורה", diff: "מתקדם",
+      prompt: "מיהו האמן החכם שנבחר לעמוד בראש בניית המשכן וכליו?",
+      options: ["חירם מצור", "בצלאל בן אורי", "נחשון בן עמינדב", "אלדד ומידד"],
+      correct: 1,
+      explain: "בצלאל בן אורי משבט יהודה ואהליאב משבט דן הובילו את מלאכת המשכן."
+    },
+    {
+      type: "mc", section: "תורה", diff: "קל",
+      prompt: "מה סימן הברית שנתן ה׳ לנח אחרי המבול?",
+      options: ["עמוד ענן", "קשת בענן", "שושנה", "מנורת זהב"],
+      correct: 1,
+      explain: "הקשת בענן היא אות הברית שלא יהיה עוד מבול להשחית את כל הארץ."
+    },
+    {
+      type: "mc", section: "תורה", diff: "מתקדם",
+      prompt: "מה היה שמה של אחותו של משה שהשגיחה עליו ביאור?",
+      options: ["מרים", "ציפורה", "אביגיל", "חנה"],
+      correct: 0,
+      explain: "מרים הנביאה עמדה מרחוק ושמרה על משה בתיבה."
+    },
+    {
+      type: "mc", section: "נביאים", diff: "קל",
+      prompt: "כמה פעמים הקיפו בני ישראל את חומות יריחו ביום השביעי?",
+      options: ["פעם אחת", "שלוש פעמים", "שבע פעמים", "שתים עשרה פעמים"],
+      correct: 2,
+      explain: "בשישה ימים הקיפו פעם אחת, וביום השביעי הקיפו שבע פעמים ותקעו בשופרות."
+    },
+    {
+      type: "mc", section: "נביאים", diff: "קל",
+      prompt: "מי הוא המלך הראשון של עם ישראל?",
+      options: ["דוד", "שלמה", "שאול", "חזקיהו"],
+      correct: 2,
+      explain: "שאול בן קיש נמשח על ידי שמואל הנביא למלך הראשון."
+    },
+    {
+      type: "mc", section: "נביאים", diff: "בינוני",
+      prompt: "באיזו עיר הוקם בית המקדש הראשון?",
+      options: ["חברון", "ירושלים", "שכם", "שילה"],
+      correct: 1,
+      explain: "שלמה המלך בנה את בית המקדש הראשון בהר המוריה בירושלים."
+    },
+    {
+      type: "mc", section: "נביאים", diff: "בינוני",
+      prompt: "מה היה שמו של שר צבא סיסרא שנלחם מול דבורה וברק?",
+      options: ["סיסרא", "גלית", "אגג", "בן הדד"],
+      correct: 0,
+      explain: "סיסרא היה שר צבא יבין מלך חצור והובס בידי ברק בן אבינועם."
+    },
+    {
+      type: "mc", section: "נביאים", diff: "בינוני",
+      prompt: "באיזו עיר גדולה התנבא יונה לאחר שניצל מהדג?",
+      options: ["בבל", "נינווה", "דמשק", "שושן"],
+      correct: 1,
+      explain: "תושבי נינווה חזרו בתשובה שלמה בעקבות קריאת יונה."
+    },
+    {
+      type: "mc", section: "נביאים", diff: "מתקדם",
+      prompt: "מיהו הנביא שחיזק את המלך חזקיהו מול מצור סנחריב מלך אשור?",
+      options: ["ירמיהו", "ישעיהו", "יחזקאל", "עמוס"],
+      correct: 1,
+      explain: "ישעיהו בן אמוץ פעל בירושלים בימי המלך חזקיהו."
+    },
+    {
+      type: "mc", section: "נביאים", diff: "בינוני",
+      prompt: "איזה ספר נחשב לראשון בסדר ספרי הנביאים הראשונים?",
+      options: ["שופטים", "יהושע", "שמואל א׳", "ישעיהו"],
+      correct: 1,
+      explain: "ספר יהושע פותח את חלק הנביאים בתנ״ך וממשיך ישירות אחרי דברים."
+    },
+    {
+      type: "mc", section: "נביאים", diff: "מתקדם",
+      prompt: "מי קרא למרד ויצר את ממלכת ישראל הצפונית אחרי פיצול הממלכה?",
+      options: ["רחבעם", "ירבעם בן נבט", "עמרי", "יהוא"],
+      correct: 1,
+      explain: "ירבעם בן נבט עמד בראש עשרת השבטים שפרשו מבית דוד."
+    },
+    {
+      type: "mc", section: "נביאים", diff: "קל",
+      prompt: "איזה מכשיר הביא עמו דוד לקרב מול גלית?",
+      options: ["חרב כבדה", "חנית ברזל", "קלע וחמישה חלוקי אבנים", "קשת וחיצים"],
+      correct: 2,
+      explain: "דוד בחר חמישה חלוקי אבנים מן הנחל וניצח בקלע."
+    },
+    {
+      type: "mc", section: "כתובים", diff: "קל",
+      prompt: "איזו מגילה נקראת בחג פורים?",
+      options: ["מגילת רות", "מגילת אסתר", "מגילת איכה", "שיר השירים"],
+      correct: 1,
+      explain: "מגילת אסתר מתארת את הצלת יהודי פרס בימי מרדכי ואסתר."
+    },
+    {
+      type: "mc", section: "כתובים", diff: "קל",
+      prompt: "איזו מגילה נקראת בתשעה באב לזכר חורבן ירושלים?",
+      options: ["קהלת", "רות", "איכה", "אסתר"],
+      correct: 2,
+      explain: "מגילת איכה מקוננת על חורבן בית המקדש הראשון וירושלים."
+    },
+    {
+      type: "mc", section: "כתובים", diff: "בינוני",
+      prompt: "איזו מגילה נקראת בחג הפסח?",
+      options: ["שיר השירים", "קהלת", "רות", "איכה"],
+      correct: 0,
+      explain: "שיר השירים נקרא בפסח ומבטא אהבה והתחדשות של האביב."
+    },
+    {
+      type: "mc", section: "כתובים", diff: "בינוני",
+      prompt: "איזה מלך חיבר לפי המסורת את ספר משלי?",
+      options: ["דוד המלך", "שלמה המלך", "יאשיהו המלך", "כורש מלך פרס"],
+      correct: 1,
+      explain: "שלמה בן דוד חיבר אלפי משלים המקובצים בספר משלי."
+    },
+    {
+      type: "mc", section: "כתובים", diff: "מתקדם",
+      prompt: "מה תפקידו של נחמיה בחצר המלך ארתחשסתא לפני שעלה לירושלים?",
+      options: ["סופר המלך", "משקה המלך", "רופא המלך", "שר האוצר"],
+      correct: 1,
+      explain: "נחמיה שימש משקה המלך בשושן וביקש רשות לעלות ולשקם את ירושלים."
+    },
+    {
+      type: "mc", section: "כתובים", diff: "קל",
+      prompt: "באיזו חיה הושלך דניאל לגוב שלה?",
+      options: ["דובים", "אריות", "נחשים", "נמרים"],
+      correct: 1,
+      explain: "דניאל הושלך לגוב האריות אך ה׳ שלח מלאך וסגר את פי האריות."
+    },
+    {
+      type: "mc", section: "כתובים", diff: "בינוני",
+      prompt: "כמה מזמורים יש בספר תהילים?",
+      options: ["100", "120", "150", "180"],
+      correct: 2,
+      explain: "ספר תהילים כולל 150 מזמורי שבח, תפילה והודיה."
+    },
+    {
+      type: "mc", section: "כתובים", diff: "מתקדם",
+      prompt: "מיהו השופט/המנהיג שהציל את רות ושמר על זכויותיה בשדה בית לחם?",
+      options: ["בועז", "גדעון", "אלימלך", "יפתח"],
+      correct: 0,
+      explain: "בועז נשא את רות לאישה ומצאצאיהם נולד דוד המלך."
+    }
+  ];
+
+  // ===== STATE =====
+  const state = {
+    teamCount: 4,
+    sectionFilter: "all",
+    diffFilter: "all",
+    scores: [],
+    questions: [],
+    currentIndex: 0,
+    clueStep: 1, // 1..3
+    answeredCurrent: false,
+    history: []
+  };
+
+  // Read ?teams=N from URL
+  const urlTeams = parseInt(new URLSearchParams(window.location.search).get("teams"), 10);
+  if (!isNaN(urlTeams) && urlTeams >= 1 && urlTeams <= 10) {
+    state.teamCount = urlTeams;
+  }
+
+  // ===== DOM =====
+  const menuBtn = document.getElementById("menuBtn");
+  const sideDrawer = document.getElementById("sideDrawer");
+  const drawerBackdrop = document.getElementById("drawerBackdrop");
+  const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+  const sectionFilters = document.getElementById("sectionFilters");
+  const diffFilters = document.getElementById("diffFilters");
+  const teamSelectGrid = document.getElementById("teamSelectGrid");
+  const undoBtn = document.getElementById("undoBtn");
+  const newGameBtn = document.getElementById("newGameBtn");
+
+  const scoresStrip = document.getElementById("scoresStrip");
+  const qCounter = document.getElementById("qCounter");
+  const raceTags = document.getElementById("raceTags");
+  const trackWrap = document.getElementById("trackWrap");
+  const tokensLayer = document.getElementById("tokensLayer");
+
+  const questionCard = document.getElementById("questionCard");
+  const modeBadge = document.getElementById("modeBadge");
+  const pointsPill = document.getElementById("pointsPill");
+  const qPrompt = document.getElementById("qPrompt");
+  const answersArea = document.getElementById("answersArea");
+
+  const lionModalBackdrop = document.getElementById("lionModalBackdrop");
+  const speechBubble = document.getElementById("speechBubble");
+  const lionVerdict = document.getElementById("lionVerdict");
+  const lionAnswer = document.getElementById("lionAnswer");
+  const lionExplain = document.getElementById("lionExplain");
+  const awardSection = document.getElementById("awardSection");
+  const awardTitle = document.getElementById("awardTitle");
+  const teamAwardGrid = document.getElementById("teamAwardGrid");
+  const modalFooter = document.getElementById("modalFooter");
+
+  const confirmModalBackdrop = document.getElementById("confirmModalBackdrop");
+  const confirmYesBtn = document.getElementById("confirmYesBtn");
+  const confirmNoBtn = document.getElementById("confirmNoBtn");
+
+  const podiumScreen = document.getElementById("podiumScreen");
+  const podiumList = document.getElementById("podiumList");
+  const playAgainBtn = document.getElementById("playAgainBtn");
+  const toastEl = document.getElementById("toast");
+
+  // ===== UTILS =====
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  function isGoldenQuestion() {
+    return GOLDEN_QUESTIONS.has(state.currentIndex + 1);
+  }
+
+  function getBasePoints(q) {
+    if (q.type === "clue") return 4 - state.clueStep; // 3, 2, 1
+    return 1;
+  }
+
+  function getQuestionPoints(q) {
+    return getBasePoints(q) * (isGoldenQuestion() ? 2 : 1);
+  }
+
+  function buildDeck() {
+    let pool = QUESTION_BANK.filter(q => {
+      const okSec = state.sectionFilter === "all" || q.section === state.sectionFilter;
+      const okDiff = state.diffFilter === "all" || q.diff === state.diffFilter;
+      return okSec && okDiff;
+    });
+    pool = shuffle(pool);
+
+    if (pool.length < TOTAL_QUESTIONS) {
+      // Smart completion: first match section only, then rest of bank
+      const used = new Set(pool);
+      const secOnly = shuffle(QUESTION_BANK.filter(q => !used.has(q) && (state.sectionFilter === "all" || q.section === state.sectionFilter)));
+      pool = pool.concat(secOnly);
+      if (pool.length < TOTAL_QUESTIONS) {
+        const used2 = new Set(pool);
+        const rest = shuffle(QUESTION_BANK.filter(q => !used2.has(q)));
+        pool = pool.concat(rest);
+      }
+    }
+    return pool.slice(0, TOTAL_QUESTIONS);
+  }
+
+  // ===== RENDERING =====
+  function buildTeamSelector() {
+    teamSelectGrid.innerHTML = "";
+    for (let i = 1; i <= 10; i++) {
+      const btn = document.createElement("button");
+      btn.className = "team-num-btn" + (i === state.teamCount ? " active" : "");
+      btn.textContent = i;
+      btn.addEventListener("click", () => {
+        state.teamCount = i;
+        while (state.scores.length < i) state.scores.push(0);
+        state.scores = state.scores.slice(0, i);
+        buildTeamSelector();
+        renderScores();
+        renderTokens();
+        showToast("נבחרו " + formatTeamsCount(i));
+      });
+      teamSelectGrid.appendChild(btn);
+    }
+  }
+
+  function buildStations() {
+    trackWrap.querySelectorAll(".station").forEach(el => el.remove());
+    const secCycle = ["תורה", "נביאים", "כתובים"];
+    for (let s = 1; s <= STATIONS_COUNT; s++) {
+      const st = document.createElement("div");
+      st.className = "station";
+      st.dataset.station = s;
+      const isGoal = s === STATIONS_COUNT;
+      const isGold = !isGoal && (s % 5 === 0);
+      if (isGoal) st.classList.add("goal-st");
+      else if (isGold) st.classList.add("gold-st");
+
+      const num = document.createElement("div");
+      num.className = "station-num";
+      num.textContent = isGoal ? "🏛️ 15" : (isGold ? "⭐ " + s : s);
+
+      const lbl = document.createElement("div");
+      lbl.className = "station-lbl";
+      lbl.textContent = isGoal ? "ירושלים" : secCycle[(s - 1) % 3];
+
+      st.appendChild(num);
+      st.appendChild(lbl);
+      trackWrap.insertBefore(st, tokensLayer);
+    }
+  }
+
+  function renderScores(bumpTeamIdx = -1) {
+    scoresStrip.innerHTML = "";
+    for (let i = 0; i < state.teamCount; i++) {
+      const badge = document.createElement("div");
+      badge.className = "score-badge" + (i === bumpTeamIdx ? " bump" : "");
+      badge.style.background = TEAM_COLORS[i];
+      badge.innerHTML = `<span>ק${i + 1}</span><span class="pts">${state.scores[i] || 0}</span>`;
+      scoresStrip.appendChild(badge);
+    }
+  }
+
+  function renderTokens() {
+    tokensLayer.innerHTML = "";
+    const maxScoreForFinish = 18;
+    const perStationCount = {};
+
+    for (let i = 0; i < state.teamCount; i++) {
+      const sc = state.scores[i] || 0;
+      const step = Math.min(STATIONS_COUNT - 1, Math.round((sc / maxScoreForFinish) * (STATIONS_COUNT - 1)));
+      const slot = perStationCount[step] || 0;
+      perStationCount[step] = slot + 1;
+
+      const token = document.createElement("div");
+      token.className = "team-token";
+      token.style.background = TEAM_COLORS[i];
+      token.textContent = i + 1;
+
+      // Station center from right (RTL)
+      const rightPct = ((step + 0.5) / STATIONS_COUNT) * 100;
+      const offsetX = ((slot % 3) - 1) * 1.1;
+      const row = Math.floor(slot / 3);
+      const topPx = 33 + row * 12;
+
+      token.style.right = `calc(${rightPct + offsetX}%)`;
+      token.style.top = `${topPx}px`;
+      tokensLayer.appendChild(token);
+    }
+
+    // Highlight active station corresponding to current question
+    const currentSt = Math.min(STATIONS_COUNT, Math.ceil(((state.currentIndex + 1) / TOTAL_QUESTIONS) * STATIONS_COUNT));
+    trackWrap.querySelectorAll(".station").forEach(el => {
+      el.classList.toggle("active-st", Number(el.dataset.station) === currentSt);
+    });
+  }
+
+  function renderRaceTags(q) {
+    raceTags.innerHTML = "";
+    const secTag = document.createElement("span");
+    secTag.className = "tag-pill " + (q.section === "תורה" ? "tag-torah" : q.section === "נביאים" ? "tag-neviim" : "tag-ketuvim");
+    secTag.textContent = "📚 " + q.section;
+    raceTags.appendChild(secTag);
+
+    const diffTag = document.createElement("span");
+    diffTag.className = "tag-pill tag-diff";
+    diffTag.textContent = "רמה: " + q.diff;
+    raceTags.appendChild(diffTag);
+
+    if (isGoldenQuestion()) {
+      const goldTag = document.createElement("span");
+      goldTag.className = "tag-pill tag-gold";
+      goldTag.textContent = "⭐ תחנת זהב — כפול נקודות!";
+      raceTags.appendChild(goldTag);
+    }
+  }
+
+  function updatePointsBadge(q) {
+    const pts = getQuestionPoints(q);
+    pointsPill.textContent = isGoldenQuestion()
+      ? `⭐ שווי כפול: ${formatPoints(pts)}`
+      : `שווי: ${formatPoints(pts)}`;
+  }
+
+  function renderQuestion() {
+    if (state.currentIndex >= state.questions.length) {
+      showPodium();
+      return;
+    }
+
+    questionCard.style.display = "flex";
+    podiumScreen.classList.remove("open");
+
+    const q = state.questions[state.currentIndex];
+    state.clueStep = 1;
+    state.answeredCurrent = false;
+
+    qCounter.textContent = `שאלה ${state.currentIndex + 1} / ${TOTAL_QUESTIONS}`;
+    questionCard.classList.toggle("golden", isGoldenQuestion());
+    renderRaceTags(q);
+    updatePointsBadge(q);
+    renderTokens();
+
+    answersArea.innerHTML = "";
+
+    if (q.type === "mc") {
+      modeBadge.textContent = "📜 שאלת מגילה";
+      qPrompt.textContent = q.prompt;
+      const grid = document.createElement("div");
+      grid.className = "mc-grid";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "mc-btn";
+        btn.innerHTML = `<span class="mc-letter">${HEB_LETTERS[idx]}</span><span>${opt}</span>`;
+        btn.addEventListener("click", () => handleMC(idx, grid, q));
+        grid.appendChild(btn);
+      });
+      answersArea.appendChild(grid);
+    } else if (q.type === "chrono") {
+      modeBadge.textContent = "⏳ מי בא קודם?";
+      qPrompt.textContent = "איזה אירוע או דמות קדמה בזמן?";
+      const grid = document.createElement("div");
+      grid.className = "chrono-grid";
+
+      const btnA = document.createElement("button");
+      btnA.className = "chrono-btn";
+      btnA.innerHTML = `<div class="chrono-tag">א׳</div><div class="chrono-text">${q.a}</div>`;
+      btnA.addEventListener("click", () => handleChrono("a", btnA, btnB, q));
+
+      const btnB = document.createElement("button");
+      btnB.className = "chrono-btn";
+      btnB.innerHTML = `<div class="chrono-tag">ב׳</div><div class="chrono-text">${q.b}</div>`;
+      btnB.addEventListener("click", () => handleChrono("b", btnB, btnA, q));
+
+      grid.appendChild(btnA);
+      grid.appendChild(btnB);
+      answersArea.appendChild(grid);
+    } else if (q.type === "tf") {
+      modeBadge.textContent = "⚡ נכון או לא נכון?";
+      qPrompt.textContent = q.prompt;
+      const grid = document.createElement("div");
+      grid.className = "tf-grid";
+
+      const btnT = document.createElement("button");
+      btnT.className = "tf-btn tf-true";
+      btnT.textContent = "✔ נכון";
+      btnT.addEventListener("click", () => handleTF(true, btnT, btnF, q));
+
+      const btnF = document.createElement("button");
+      btnF.className = "tf-btn tf-false";
+      btnF.textContent = "✘ לא נכון";
+      btnF.addEventListener("click", () => handleTF(false, btnF, btnT, q));
+
+      grid.appendChild(btnT);
+      grid.appendChild(btnF);
+      answersArea.appendChild(grid);
+    } else if (q.type === "clue") {
+      modeBadge.textContent = "👑 מי אני בתנ״ך?";
+      qPrompt.textContent = "גלו את הדמות על פי הרמזים המדורגים:";
+      renderClueUI(q);
+    }
+  }
+
+  function renderClueUI(q) {
+    answersArea.innerHTML = "";
+    const list = document.createElement("div");
+    list.className = "clues-list";
+    const clueVals = [3, 2, 1];
+    const mult = isGoldenQuestion() ? 2 : 1;
+
+    for (let i = 0; i < 3; i++) {
+      const box = document.createElement("div");
+      const revealed = i < state.clueStep;
+      box.className = "clue-box" + (revealed ? "" : " locked");
+      const ptsHere = clueVals[i] * mult;
+      box.innerHTML = `<span class="clue-num">רמז ${i + 1} (${formatPoints(ptsHere)})</span><span>${revealed ? q.clues[i] : "רמז מוסתר — לחצו ״חשוף רמז הבא״"}</span>`;
+      list.appendChild(box);
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "clue-actions";
+
+    const nextClueBtn = document.createElement("button");
+    nextClueBtn.className = "action-btn btn-next-clue";
+    nextClueBtn.textContent = "💡 חשוף רמז הבא";
+    nextClueBtn.disabled = state.clueStep >= 3;
+    nextClueBtn.addEventListener("click", () => {
+      if (state.clueStep < 3) {
+        state.clueStep++;
+        updatePointsBadge(q);
+        renderClueUI(q);
+      }
+    });
+
+    const revealBtn = document.createElement("button");
+    revealBtn.className = "action-btn btn-reveal";
+    revealBtn.textContent = "👑 חשוף תשובה";
+    revealBtn.addEventListener("click", () => {
+      openLionModal({
+        kind: "clue",
+        verdict: "הדמות הנכונה היא:",
+        answerText: q.answer,
+        explain: q.explain,
+        points: getQuestionPoints(q)
+      });
+    });
+
+    actions.appendChild(nextClueBtn);
+    actions.appendChild(revealBtn);
+
+    answersArea.appendChild(list);
+    answersArea.appendChild(actions);
+  }
+
+  // ===== HANDLERS =====
+  function handleMC(idx, grid, q) {
+    if (state.answeredCurrent) return;
+    state.answeredCurrent = true;
+    const btns = Array.from(grid.querySelectorAll(".mc-btn"));
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (i === q.correct) b.classList.add("correct");
+      else if (i === idx) b.classList.add("wrong");
+    });
+    const ok = idx === q.correct;
+    openLionModal({
+      kind: ok ? "correct" : "wrong",
+      verdict: ok ? "כל הכבוד! תשובה נכונה! 🌟" : "אופס! זו לא התשובה הנכונה",
+      answerText: ok ? "" : `התשובה הנכונה: ${q.options[q.correct]}`,
+      explain: q.explain,
+      points: getQuestionPoints(q)
+    });
+  }
+
+  function handleChrono(choice, chosenBtn, otherBtn, q) {
+    if (state.answeredCurrent) return;
+    state.answeredCurrent = true;
+    chosenBtn.disabled = true;
+    otherBtn.disabled = true;
+    const ok = choice === q.correct;
+    chosenBtn.classList.add(ok ? "correct" : "wrong");
+    if (!ok) otherBtn.classList.add("correct");
+    const correctText = q.correct === "a" ? q.a : q.b;
+    openLionModal({
+      kind: ok ? "correct" : "wrong",
+      verdict: ok ? "מדויק! סדר כרונולוגי נכון! ⏳" : "הפעם הסדר היה הפוך...",
+      answerText: ok ? "" : `מי שבא קודם: ${correctText}`,
+      explain: q.explain,
+      points: getQuestionPoints(q)
+    });
+  }
+
+  function handleTF(choice, chosenBtn, otherBtn, q) {
+    if (state.answeredCurrent) return;
+    state.answeredCurrent = true;
+    chosenBtn.disabled = true;
+    otherBtn.disabled = true;
+    const ok = choice === q.correct;
+    chosenBtn.classList.add(ok ? "correct" : "wrong");
+    if (!ok) otherBtn.classList.add("correct");
+    openLionModal({
+      kind: ok ? "correct" : "wrong",
+      verdict: ok ? "נכון מאוד! תשובה חדה! ⚡" : "לא הפעם — הנה הדיוק:",
+      answerText: ok ? "" : `התשובה הנכונה: ${q.correct ? "נכון" : "לא נכון"}`,
+      explain: q.explain,
+      points: getQuestionPoints(q)
+    });
+  }
+
+  // ===== LION MODAL =====
+  function openLionModal({ kind, verdict, answerText, explain, points }) {
+    speechBubble.className = "speech-bubble " + (kind === "correct" ? "is-correct" : kind === "wrong" ? "is-wrong" : "is-clue");
+    lionVerdict.textContent = verdict;
+    lionAnswer.textContent = answerText;
+    lionAnswer.style.display = answerText ? "block" : "none";
+    lionExplain.textContent = explain;
+
+    const isLast = state.currentIndex + 1 >= TOTAL_QUESTIONS;
+    const nextLabel = isLast ? "לתוצאות הסופיות ←" : "לשאלה הבאה ←";
+
+    teamAwardGrid.innerHTML = "";
+    modalFooter.innerHTML = "";
+
+    if (kind === "wrong") {
+      // NO team buttons on wrong answer!
+      awardSection.style.display = "none";
+      const nextBtn = document.createElement("button");
+      nextBtn.className = "btn-next-primary";
+      nextBtn.textContent = nextLabel;
+      nextBtn.addEventListener("click", () => {
+        closeLionModal();
+        saveHistorySnapshot(null, 0);
+        advanceQuestion();
+      });
+      modalFooter.appendChild(nextBtn);
+    } else {
+      awardSection.style.display = "block";
+      awardTitle.textContent = `העניקו ${formatPoints(points)} לקבוצה שפתרה:`;
+      for (let i = 0; i < state.teamCount; i++) {
+        const btn = document.createElement("button");
+        btn.className = "award-btn";
+        btn.style.background = TEAM_COLORS[i];
+        btn.textContent = `קבוצה ${i + 1} (+${points})`;
+        btn.addEventListener("click", () => {
+          saveHistorySnapshot(i, points);
+          state.scores[i] = (state.scores[i] || 0) + points;
+          renderScores(i);
+          renderTokens();
+          closeLionModal();
+          showToast(`קבוצה ${i + 1} קיבלה ${formatPoints(points)}!`);
+          advanceQuestion();
+        });
+        teamAwardGrid.appendChild(btn);
+      }
+      const skipBtn = document.createElement("button");
+      skipBtn.className = "btn-next-secondary";
+      skipBtn.textContent = "ללא ניקוד — " + nextLabel;
+      skipBtn.addEventListener("click", () => {
+        saveHistorySnapshot(null, 0);
+        closeLionModal();
+        advanceQuestion();
+      });
+      modalFooter.appendChild(skipBtn);
+    }
+
+    lionModalBackdrop.classList.add("open");
+  }
+
+  function closeLionModal() {
+    lionModalBackdrop.classList.remove("open");
+  }
+
+  function advanceQuestion() {
+    state.currentIndex++;
+    if (state.currentIndex >= TOTAL_QUESTIONS) {
+      showPodium();
+    } else {
+      renderQuestion();
+    }
+  }
+
+  function saveHistorySnapshot(teamIdx, pts) {
+    state.history.push({
+      scores: state.scores.slice(),
+      currentIndex: state.currentIndex,
+      teamIdx,
+      pts
+    });
+  }
+
+  function undoLastMove() {
+    if (state.history.length === 0) {
+      showToast("אין מהלך אחרון לביטול");
+      return;
+    }
+    const prev = state.history.pop();
+    state.scores = prev.scores.slice();
+    state.currentIndex = prev.currentIndex;
+    renderScores();
+    renderQuestion();
+    showToast(prev.teamIdx !== null
+      ? `בוטל מהלך: הופחתו ${formatPoints(prev.pts)} מקבוצה ${prev.teamIdx + 1}`
+      : "בוטל מעבר השאלה האחרון");
+  }
+
+  function showPodium() {
+    questionCard.style.display = "none";
+    podiumScreen.classList.add("open");
+    qCounter.textContent = `סיום! ${TOTAL_QUESTIONS} / ${TOTAL_QUESTIONS}`;
+    renderTokens();
+
+    const ranked = [];
+    for (let i = 0; i < state.teamCount; i++) {
+      ranked.push({ team: i + 1, score: state.scores[i] || 0, color: TEAM_COLORS[i] });
+    }
+    ranked.sort((a, b) => b.score - a.score);
+
+    const medals = ["🥇", "🥈", "🥉"];
+    podiumList.innerHTML = "";
+    ranked.forEach((r, idx) => {
+      const item = document.createElement("div");
+      item.className = "podium-item";
+      item.style.background = r.color;
+      item.innerHTML = `<span>${medals[idx] || (idx + 1) + "."} קבוצה ${r.team}</span><span>${formatPoints(r.score)}</span>`;
+      podiumList.appendChild(item);
+    });
+  }
+
+  function startNewGame() {
+    state.scores = new Array(state.teamCount).fill(0);
+    state.currentIndex = 0;
+    state.history = [];
+    state.questions = buildDeck();
+    closeLionModal();
+    renderScores();
+    renderQuestion();
+    showToast("נבחרו 30 שאלות חדשות! בהצלחה במרוץ");
+  }
+
+  // ===== DRAWER & EVENTS =====
+  function toggleDrawer(open) {
+    sideDrawer.classList.toggle("open", open);
+    drawerBackdrop.classList.toggle("open", open);
+  }
+  menuBtn.addEventListener("click", () => toggleDrawer(true));
+  closeDrawerBtn.addEventListener("click", () => toggleDrawer(false));
+  drawerBackdrop.addEventListener("click", () => toggleDrawer(false));
+
+  sectionFilters.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip-btn");
+    if (!btn) return;
+    state.sectionFilter = btn.dataset.section;
+    sectionFilters.querySelectorAll(".chip-btn").forEach(b => b.classList.toggle("active", b === btn));
+    startNewGame();
+  });
+
+  diffFilters.addEventListener("click", (e) => {
+    const btn = e.target.closest(".chip-btn");
+    if (!btn) return;
+    state.diffFilter = btn.dataset.diff;
+    diffFilters.querySelectorAll(".chip-btn").forEach(b => b.classList.toggle("active", b === btn));
+    startNewGame();
+  });
+
+  undoBtn.addEventListener("click", () => {
+    undoLastMove();
+    toggleDrawer(false);
+  });
+
+  newGameBtn.addEventListener("click", () => {
+    toggleDrawer(false);
+    confirmModalBackdrop.classList.add("open");
+  });
+  confirmYesBtn.addEventListener("click", () => {
+    confirmModalBackdrop.classList.remove("open");
+    startNewGame();
+  });
+  confirmNoBtn.addEventListener("click", () => {
+    confirmModalBackdrop.classList.remove("open");
+  });
+
+  playAgainBtn.addEventListener("click", () => startNewGame());
+
+  // ===== INIT =====
+  buildStations();
+  buildTeamSelector();
+  startNewGame();
+})();
+</script>
+</body>
+</html>
