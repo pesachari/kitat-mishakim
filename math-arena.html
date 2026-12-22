@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>זירת המתמטיקה לכיתה</title>
+<style>
+:root{--bg1:#e0f2fe;--bg2:#fef3c7;--card:#ffffff;--ink:#0f172a;--muted:#475569;--ok:#16a34a;--bad:#dc2626;--accent:#2563eb;--pink:#e11d48;--shadow:0 10px 30px rgba(15,23,42,.12);}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100vh;width:100vw;overflow:hidden;font-family:Rubik,Heebo,sans-serif;color:var(--ink);background:linear-gradient(135deg,var(--bg1) 0%,#f0fdf4 50%,var(--bg2) 100%)}
+body.projector{--shadow:0 12px 32px rgba(15,23,42,.22)}
+body.projector .eq{font-size:clamp(54px,9.5vw,98px)!important}
+body.projector .ans-btn{font-size:clamp(28px,3.8vw,46px)!important;padding:18px 16px!important}
+.hamburger{position:fixed;top:10px;left:10px;z-index:9999;width:46px;height:46px;border:none;border-radius:12px;background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.35);transition:transform .15s}
+.hamburger:hover{transform:scale(1.06)}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:9990;opacity:0;pointer-events:none;transition:opacity .2s}
+.drawer-backdrop.open{opacity:1;pointer-events:auto}
+#menuDrawer{position:fixed;top:0;left:0;height:100vh;width:min(340px,90vw);background:#fff;z-index:9995;transform:translateX(-105%);transition:transform .25s ease;box-shadow:10px 0 40px rgba(15,23,42,.25);display:flex;flex-direction:column;overflow-y:auto;padding:14px 16px 20px;gap:10px}
+#menuDrawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #e2e8f0;padding-bottom:8px}
+.drawer-head h2{font-size:19px;font-weight:800}
+.close-drawer{width:36px;height:36px;border-radius:10px;border:none;background:#f1f5f9;font-size:22px;cursor:pointer;color:#0f172a}
+.back-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 14px;border-radius:12px;background:linear-gradient(135deg,#e11d48,#f43f5e);color:#fff;text-decoration:none;font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(225,29,72,.3)}
+.mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#f1f5f9;padding:4px;border-radius:12px}
+.mode-toggle button{border:none;border-radius:9px;padding:8px 6px;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;background:transparent;color:#475569;transition:.15s}
+.mode-toggle button.active{background:#0f172a;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:13px;font-weight:700;color:#334155}
+.field select{width:100%;padding:9px 10px;border-radius:10px;border:2px solid #cbd5e1;font-family:inherit;font-size:14px;font-weight:600;background:#fff;color:#0f172a}
+.menu-btn{width:100%;padding:10px 12px;border-radius:11px;border:2px solid #e2e8f0;background:#f8fafc;color:#0f172a;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s}
+.menu-btn:hover:not(:disabled){background:#e2e8f0}
+.menu-btn:disabled{opacity:.45;cursor:not-allowed}
+.menu-btn.gold{background:linear-gradient(135deg,#f59e0b,#eab308);color:#fff;border-color:#d97706}
+.menu-btn.danger{background:#fef2f2;color:#b91c1c;border-color:#fecaca}
+.app{height:100vh;width:100vw;display:flex;flex-direction:column;padding:8px 14px 10px;gap:8px;overflow:hidden}
+.top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-left:66px;min-height:50px;flex-shrink:0;flex-wrap:nowrap}
+.stages-row{display:flex;align-items:center;gap:6px;flex:1;min-width:0;overflow:hidden}
+.stage-pill{display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:999px;border:2px solid #cbd5e1;background:#fff;font-family:inherit;font-size:13px;font-weight:700;color:#0f172a;cursor:pointer;white-space:nowrap;transition:.15s;box-shadow:0 2px 6px rgba(15,23,42,.08)}
+.stage-pill.active{border-color:#2563eb;background:#eff6ff;color:#1d4ed8;transform:translateY(-1px)}
+.stage-pill.done{border-color:#16a34a;background:#f0fdf4;color:#15803d}
+.stage-pill.locked{background:#f1f5f9;color:#64748b;border-style:dashed;cursor:pointer}
+.stage-meter{font-size:11px;font-weight:800;padding:1px 6px;border-radius:999px;background:#e2e8f0;color:#334155}
+.stage-pill.done .stage-meter{background:#16a34a;color:#fff}
+.stage-pill.active .stage-meter{background:#2563eb;color:#fff}
+.score-strip{display:flex;align-items:center;gap:6px;flex-shrink:0;overflow:hidden;max-width:44vw}
+.team-chip{display:flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;color:#fff;font-size:12px;font-weight:800;white-space:nowrap;opacity:.75;transition:.15s;cursor:pointer;border:2px solid transparent}
+.team-chip.active{opacity:1;transform:scale(1.06);border-color:#0f172a;box-shadow:0 4px 10px rgba(15,23,42,.2)}
+.lock-banner{display:none;align-items:center;justify-content:center;gap:10px;padding:7px 14px;border-radius:12px;background:#fef3c7;border:2px solid #f59e0b;color:#92400e;font-size:14px;font-weight:700;flex-shrink:0;flex-wrap:wrap}
+.lock-banner.show{display:flex}
+.lock-banner button{border:none;border-radius:9px;padding:5px 11px;font-family:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.btn-free{background:#2563eb;color:#fff}
+.btn-start-add{background:#16a34a;color:#fff}
+.arena{flex:1;min-height:0;display:grid;grid-template-rows:1fr auto;gap:10px;background:rgba(255,255,255,.88);border-radius:24px;padding:16px 22px;box-shadow:var(--shadow);border:3px solid #fff;overflow:hidden}
+.q-center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0}
+.turn-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;color:#fff;font-weight:800;font-size:16px;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.eq-box{background:linear-gradient(180deg,#f8fafc,#ffffff);border:3px solid #e2e8f0;border-radius:22px;padding:12px 32px;box-shadow:inset 0 2px 8px rgba(15,23,42,.05);text-align:center}
+.eq{font-size:clamp(42px,8vw,88px);font-weight:800;letter-spacing:1px;color:#0f172a;line-height:1.15;display:inline-block}
+.answers{width:100%;max-width:860px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.ans-btn{border:3px solid #cbd5e1;background:#fff;border-radius:18px;padding:14px 16px;font-family:inherit;font-size:clamp(24px,3.2vw,40px);font-weight:800;color:#0f172a;cursor:pointer;transition:transform .12s,background .15s,border-color .15s;box-shadow:0 4px 0 #cbd5e1}
+.ans-btn:hover:not(:disabled){transform:translateY(-2px);border-color:#2563eb;background:#eff6ff}
+.ans-btn:active:not(:disabled){transform:translateY(2px)}
+.ans-btn.correct{background:#dcfce7;border-color:#16a34a;color:#14532d;box-shadow:0 4px 0 #16a34a}
+.ans-btn.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d;box-shadow:0 4px 0 #dc2626}
+.ans-btn:disabled{cursor:default}
+.bottom-strip{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:82px;flex-shrink:0}
+.lion-area{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.lion-img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #f59e0b;box-shadow:0 4px 14px rgba(0,0,0,.18);flex-shrink:0;background:#fff}
+.comic-bubble{position:relative;background:#fffbeb;border:2.5px solid #f59e0b;border-radius:16px;padding:10px 14px;font-size:15px;font-weight:600;color:#1e293b;line-height:1.35;max-width:680px;box-shadow:0 4px 12px rgba(245,158,11,.15)}
+.comic-bubble::after{content:"";position:absolute;right:-10px;top:50%;transform:translateY(-50%);border-width:8px 0 8px 10px;border-style:solid;border-color:transparent transparent transparent #f59e0b}
+.comic-bubble.good{background:#f0fdf4;border-color:#16a34a}
+.comic-bubble.good::after{border-color:transparent transparent transparent #16a34a}
+.comic-bubble.bad{background:#fef2f2;border-color:#dc2626}
+.comic-bubble.bad::after{border-color:transparent transparent transparent #dc2626}
+.next-btn{padding:14px 26px;border:none;border-radius:16px;background:linear-gradient(135deg,#2563eb,#4f46e5);color:#fff;font-family:inherit;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 5px 0 #1e3a8a;white-space:nowrap;flex-shrink:0;transition:.12s}
+.next-btn:hover{filter:brightness(1.06)}
+.next-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:0 3px 0 #64748b}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%) translateY(90px);background:#0f172a;color:#fff;padding:10px 20px;border-radius:999px;font-weight:700;font-size:15px;z-index:10050;opacity:0;transition:.25s;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:10020;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-card{background:#fff;border-radius:22px;padding:22px 24px;max-width:460px;width:100%;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:14px}
+.modal-card h3{font-size:24px;font-weight:800}
+.modal-actions{display:flex;gap:10px;justify-content:center}
+.modal-actions button{flex:1;padding:11px 14px;border-radius:12px;border:none;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
+.btn-confirm{background:#dc2626;color:#fff}
+.btn-cancel{background:#e2e8f0;color:#0f172a}
+.podium-list{display:flex;flex-direction:column;gap:8px;max-height:50vh;overflow-y:auto}
+.podium-row{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:12px;color:#fff;font-weight:800;font-size:16px}
+#confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:10040}
+@media(max-width:760px){.top-bar{flex-wrap:wrap;padding-left:58px}.score-strip{max-width:100%}.lion-img{width:56px;height:56px}.comic-bubble{font-size:13px}.next-btn{padding:11px 16px;font-size:16px}}
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+<button id="menuBtn" class="hamburger" aria-label="תפריט">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round">
+    <line x1="3" y1="6" x2="21" y2="6"/>
+    <line x1="3" y1="12" x2="21" y2="12"/>
+    <line x1="3" y1="18" x2="21" y2="18"/>
+  </svg>
+</button>
+<div id="drawerBackdrop" class="drawer-backdrop"></div>
+<aside id="menuDrawer" aria-hidden="true">
+  <div class="drawer-head">
+    <h2>⚙️ תפריט המשחק</h2>
+    <button id="closeDrawerBtn" class="close-drawer" aria-label="סגור">×</button>
+  </div>
+  <a href="index.html?subject=math" class="back-btn">↩ חזרה למשחקים</a>
+  <div class="mode-toggle">
+    <button id="btnJourneyMode" type="button">🗺 מסע בשלבים (נעול)</button>
+    <button id="btnFreeMode" type="button">🎮 משחק חופשי</button>
+  </div>
+  <div class="field">
+    <label for="modeSelect">סוג התרגילים:</label>
+    <select id="modeSelect"></select>
+  </div>
+  <div class="field">
+    <label for="levelSelect">רמת קושי:</label>
+    <select id="levelSelect">
+      <option value="easy">קל (א'–ב')</option>
+      <option value="medium" selected>בינוני (ג'–ד')</option>
+      <option value="hard">מאתגר (ה'–ו')</option>
+      <option value="pro">אלופים (ז'–ח')</option>
+    </select>
+  </div>
+  <div class="field">
+    <label for="teamCountSelect">מספר קבוצות:</label>
+    <select id="teamCountSelect"></select>
+  </div>
+  <button id="undoBtn" class="menu-btn" disabled>↩ בטל פעולה</button>
+  <button id="newGameBtn" class="menu-btn">🔄 משחק חדש</button>
+  <button id="resetProgressBtn" class="menu-btn danger">🔄 אפס התקדמות שלבים</button>
+  <button id="podiumBtn" class="menu-btn gold">🏆 סיים ודרג</button>
+  <button id="projectorBtn" class="menu-btn">📽 מצב מקרן</button>
+  <button id="fullscreenBtn" class="menu-btn">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+    <span>מסך מלא</span>
+  </button>
+</aside>
+
+<main class="app">
+  <header class="top-bar">
+    <div id="stagesRow" class="stages-row"></div>
+    <div id="scoreStrip" class="score-strip"></div>
+  </header>
+  <div id="lockBanner" class="lock-banner">
+    <span id="lockBannerText">השלב שבחרת עדיין נעול במסע בשלבים.</span>
+    <button id="openFreeFromBanner" class="btn-free" type="button">פתח במצב חופשי</button>
+    <button id="startAddFromBanner" class="btn-start-add" type="button">התחל משלב חיבור</button>
+  </div>
+  <section class="arena">
+    <div class="q-center">
+      <div id="turnBadge" class="turn-badge">קבוצה 1</div>
+      <div class="eq-box"><span id="eqText" class="eq" dir="ltr">0 + 0 = ?</span></div>
+      <div id="answersGrid" class="answers"></div>
+    </div>
+    <div class="bottom-strip">
+      <div class="lion-area">
+        <img src="lion_mascot.jpg" alt="אריה המדען" class="lion-img" onerror="this.style.visibility='hidden'">
+        <div id="lionBubble" class="comic-bubble">מוכנים? פתרו את התרגיל ובחרו את התשובה הנכונה!</div>
+      </div>
+      <button id="nextBtn" class="next-btn" disabled>לשאלה הבאה ←</button>
+    </div>
+  </section>
+</main>
+
+<div id="confirmModal" class="modal">
+  <div class="modal-card">
+    <h3>להתחיל משחק חדש?</h3>
+    <p>הניקוד הנוכחי של הקבוצות יתאפס (התקדמות השלבים נשמרת).</p>
+    <div class="modal-actions">
+      <button id="confirmNewGame" class="btn-confirm">כן, התחל מחדש</button>
+      <button id="cancelNewGame" class="btn-cancel">ביטול</button>
+    </div>
+  </div>
+</div>
+
+<div id="podiumModal" class="modal">
+  <div class="modal-card">
+    <h3>🏆 פודיום האלופים!</h3>
+    <div id="podiumList" class="podium-list"></div>
+    <div class="modal-actions">
+      <button id="closePodium" class="btn-free">המשך לשחק</button>
+      <button id="podiumNewGame" class="btn-start-add">משחק חדש</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(function(){
+  const STORAGE_KEY="kitat_math_stages_v1";
+  const GOAL=5;
+  const MODES=[
+    {id:"add",label:"חיבור"},
+    {id:"sub",label:"חיסור"},
+    {id:"mul",label:"כפל"},
+    {id:"div",label:"חילוק"},
+    {id:"mixed",label:"הכל מעורב"}
+  ];
+  const TEAM_COLORS=["#f97316","#2563eb","#16a34a","#9333ea","#dc2626","#0d9488","#db2777","#d97706","#4f46e5","#475569"];
+  const params=new URLSearchParams(window.location.search);
+  const urlMode=params.get("mode");
+  const urlTeams=parseInt(params.get("teams"),10);
+
+  let state={
+    progressionMode:"journey",
+    mode:"add",
+    level:"medium",
+    teamCount:(!isNaN(urlTeams)&&urlTeams>=1&&urlTeams<=10)?urlTeams:2,
+    currentTeam:0,
+    scores:[],
+    history:[],
+    answered:false,
+    currentQ:null,
+    progress:loadProgress(),
+    projector:false
+  };
+
+  function defaultProgress(){return {add:0,sub:0,mul:0,div:0,mixed:0};}
+  function loadProgress(){
+    try{
+      const raw=localStorage.getItem(STORAGE_KEY);
+      if(!raw)return defaultProgress();
+      const obj=JSON.parse(raw);
+      return {add:obj.add||0,sub:obj.sub||0,mul:obj.mul||0,div:obj.div||0,mixed:obj.mixed||0};
+    }catch(e){return defaultProgress();}
+  }
+  function saveProgress(){
+    try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state.progress));}catch(e){}
+  }
+  function isDone(m){return (state.progress[m]||0)>=GOAL;}
+  function isUnlocked(m){
+    if(state.progressionMode==="free")return true;
+    if(m==="add"||m==="sub")return true;
+    if(m==="mul"||m==="div")return isDone("add")&&isDone("sub");
+    if(m==="mixed")return isDone("add")&&isDone("sub")&&isDone("mul")&&isDone("div");
+    return false;
+  }
+  function initScores(){
+    state.scores=Array.from({length:state.teamCount},()=>0);
+    state.currentTeam=0;
+  }
+
+  const $=id=>document.getElementById(id);
+  const stagesRow=$("stagesRow"),scoreStrip=$("scoreStrip"),modeSelect=$("modeSelect"),
+    levelSelect=$("levelSelect"),teamCountSelect=$("teamCountSelect"),
+    eqText=$("eqText"),answersGrid=$("answersGrid"),lionBubble=$("lionBubble"),
+    nextBtn=$("nextBtn"),turnBadge=$("turnBadge"),undoBtn=$("undoBtn"),
+    lockBanner=$("lockBanner"),lockBannerText=$("lockBannerText");
+
+  function showToast(msg){
+    const t=$("toast");t.textContent=msg;t.classList.add("show");
+    clearTimeout(showToast._tm);showToast._tm=setTimeout(()=>t.classList.remove("show"),2400);
+  }
+  function fireConfetti(){
+    const c=$("confettiCanvas"),ctx=c.getContext("2d");
+    c.width=window.innerWidth;c.height=window.innerHeight;
+    const pieces=Array.from({length:70},()=>({
+      x:Math.random()*c.width,y:-20-Math.random()*120,
+      w:6+Math.random()*7,h:6+Math.random()*9,
+      vy:3+Math.random()*5,vx:-2+Math.random()*4,
+      r:Math.random()*Math.PI,color:TEAM_COLORS[Math.floor(Math.random()*TEAM_COLORS.length)]
+    }));
+    let frames=0;
+    function step(){
+      ctx.clearRect(0,0,c.width,c.height);
+      pieces.forEach(p=>{
+        p.x+=p.vx;p.y+=p.vy;p.r+=0.12;
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);
+        ctx.fillStyle=p.color;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+      });
+      if(++frames<95)requestAnimationFrame(step);else ctx.clearRect(0,0,c.width,c.height);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function populateTeamSelect(){
+    teamCountSelect.innerHTML="";
+    for(let i=1;i<=10;i++){
+      const opt=document.createElement("option");
+      opt.value=String(i);
+      opt.textContent=i===1?"קבוצה אחת":i+" קבוצות";
+      if(i===state.teamCount)opt.selected=true;
+      teamCountSelect.appendChild(opt);
+    }
+  }
+  function populateModeSelect(){
+    modeSelect.innerHTML="";
+    MODES.forEach(m=>{
+      const opt=document.createElement("option");
+      opt.value=m.id;
+      const locked=!isUnlocked(m.id);
+      opt.textContent=(locked?"🔒 ":"")+m.label+" ("+m.id+")";
+      if(m.id===state.mode)opt.selected=true;
+      modeSelect.appendChild(opt);
+    });
+  }
+  function renderToggle(){
+    $("btnJourneyMode").classList.toggle("active",state.progressionMode==="journey");
+    $("btnFreeMode").classList.toggle("active",state.progressionMode==="free");
+  }
+  function renderStages(){
+    stagesRow.innerHTML="";
+    MODES.forEach(m=>{
+      const btn=document.createElement("button");
+      btn.type="button";
+      const cnt=Math.min(state.progress[m.id]||0,GOAL);
+      const locked=!isUnlocked(m.id);
+      btn.className="stage-pill"+(m.id===state.mode?" active":"")+(isDone(m.id)?" done":"")+(locked?" locked":"");
+      btn.innerHTML=(locked?"🔒 ":isDone(m.id)?"✅ ":"")+m.label+' <span class="stage-meter" dir="ltr">'+cnt+"/"+GOAL+"</span>";
+      btn.addEventListener("click",()=>{
+        if(locked){
+          lockBannerText.textContent="שלב \""+m.label+"\" עדיין נעול! השלימו את השלבים הקודמים או עברו למשחק חופשי.";
+          lockBanner.classList.add("show");
+          showToast("🔒 שלב "+m.label+" נעול כרגע");
+          return;
+        }
+        lockBanner.classList.remove("show");
+        state.mode=m.id;
+        populateModeSelect();renderStages();nextQuestion();
+      });
+      stagesRow.appendChild(btn);
+    });
+  }
+  function renderScores(){
+    scoreStrip.innerHTML="";
+    for(let i=0;i<state.teamCount;i++){
+      const chip=document.createElement("div");
+      chip.className="team-chip"+(i===state.currentTeam?" active":"");
+      chip.style.background=TEAM_COLORS[i%TEAM_COLORS.length];
+      chip.textContent=(state.teamCount===1?"ניקוד":"ק"+(i+1))+": "+state.scores[i];
+      chip.addEventListener("click",()=>{
+        state.currentTeam=i;renderScores();updateTurnBadge();
+      });
+      scoreStrip.appendChild(chip);
+    }
+    updateTurnBadge();
+  }
+  function updateTurnBadge(){
+    turnBadge.style.background=TEAM_COLORS[state.currentTeam%TEAM_COLORS.length];
+    turnBadge.textContent=state.teamCount===1?"קבוצה אחת • תורכם!":"תור קבוצה "+(state.currentTeam+1);
+  }
+  function pointsLabel(n){return n===1?"נקודה אחת":n+" נקודות";}
+
+  function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+  function shuffle(arr){
+    for(let i=arr.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      const tmp=arr[i];arr[i]=arr[j];arr[j]=tmp;
+    }
+    return arr;
+  }
+  function generateQuestion(mode,level){
+    let actual=mode;
+    if(mode==="mixed"){
+      if(level==="pro"&&Math.random()<0.55){
+        const a=rand(2,12),b=rand(2,9),c=rand(2,9);
+        const ans=a+b*c;
+        return buildQ(a+" + "+b+" × "+c+" = ?",ans,"לפי סדר פעולות חשבון קודם כופלים: "+b+" × "+c+" = "+(b*c)+", ואז מחברים ל-"+a+" לקבלת "+ans+".");
+      }
+      actual=["add","sub","mul","div"][rand(0,3)];
+    }
+    let a,b,ans,eq,explain;
+    if(actual==="add"){
+      const mx=level==="easy"?20:level==="medium"?50:level==="hard"?150:400;
+      a=rand(1,mx);b=rand(1,mx);ans=a+b;
+      eq=a+" + "+b+" = ?";
+      explain="מחברים "+a+" ועוד "+b+" ומקבלים "+ans+". אפשר לפרק לעשרות ואחדות!";
+    }else if(actual==="sub"){
+      const mx=level==="easy"?20:level==="medium"?60:level==="hard"?150:400;
+      a=rand(5,mx);b=rand(1,a);ans=a-b;
+      eq=a+" - "+b+" = ?";
+      explain="מ-"+a+" מורידים "+b+" ונשארים עם "+ans+". בדיקה: "+ans+" + "+b+" = "+a+".";
+    }else if(actual==="mul"){
+      const mx=level==="easy"?5:level==="medium"?10:level==="hard"?12:20;
+      a=rand(2,mx);b=rand(2,level==="pro"?15:mx);ans=a*b;
+      eq=a+" × "+b+" = ?";
+      explain=a+" פעמים "+b+" זה "+ans+". מצוין ללוח הכפל!";
+    }else{
+      const mx=level==="easy"?5:level==="medium"?10:level==="hard"?12:15;
+      b=rand(2,mx);ans=rand(1,mx);a=b*ans;
+      eq=a+" ÷ "+b+" = ?";
+      explain="שואלים: כמה פעמים "+b+" נכנס ב-"+a+"? בדיוק "+ans+" פעמים, כי "+ans+" × "+b+" = "+a+".";
+    }
+    return buildQ(eq,ans,explain);
+  }
+  function buildQ(eq,ans,explain){
+    const set=new Set([ans]);
+    let tries=0;
+    while(set.size<4&&tries<60){
+      tries++;
+      const step=Math.max(1,Math.min(10,Math.ceil(Math.abs(ans)*0.15)+rand(1,4)));
+      const cand=ans+(Math.random()<0.5?-1:1)*rand(1,step);
+      if(cand>=0)set.add(cand);
+    }
+    let extra=1;
+    while(set.size<4){if(!set.has(ans+extra))set.add(ans+extra);extra++;}
+    return {eq,ans,options:shuffle(Array.from(set)),explain};
+  }
+
+  function nextQuestion(){
+    state.answered=false;
+    nextBtn.disabled=true;
+    const q=generateQuestion(state.mode,state.level);
+    state.currentQ=q;
+    eqText.textContent=q.eq;
+    lionBubble.className="comic-bubble";
+    lionBubble.textContent="מוכנים? פתרו את התרגיל ובחרו את התשובה הנכונה!";
+    answersGrid.innerHTML="";
+    q.options.forEach(val=>{
+      const b=document.createElement("button");
+      b.type="button";b.className="ans-btn";
+      b.innerHTML='<span dir="ltr">'+val+"</span>";
+      b.addEventListener("click",()=>handleAnswer(val,b));
+      answersGrid.appendChild(b);
+    });
+  }
+
+  function handleAnswer(val,btn){
+    if(state.answered)return;
+    state.answered=true;
+    nextBtn.disabled=false;
+    const q=state.currentQ;
+    const prevMulDiv=isDone("add")&&isDone("sub");
+    const prevMixed=isDone("add")&&isDone("sub")&&isDone("mul")&&isDone("div");
+    state.history.push({
+      scores:state.scores.slice(),
+      currentTeam:state.currentTeam,
+      progress:{...state.progress}
+    });
+    if(state.history.length>25)state.history.shift();
+    undoBtn.disabled=false;
+
+    const buttons=answersGrid.querySelectorAll(".ans-btn");
+    buttons.forEach(el=>el.disabled=true);
+
+    if(val===q.ans){
+      btn.classList.add("correct");
+      state.scores[state.currentTeam]+=1;
+      state.progress[state.mode]=Math.min(GOAL,(state.progress[state.mode]||0)+1);
+      saveProgress();
+      lionBubble.className="comic-bubble good";
+      lionBubble.textContent="כל הכבוד! +1 נקודה! "+q.explain;
+      fireConfetti();
+      const nowMulDiv=isDone("add")&&isDone("sub");
+      const nowMixed=isDone("add")&&isDone("sub")&&isDone("mul")&&isDone("div");
+      if((!prevMulDiv&&nowMulDiv)||(!prevMixed&&nowMixed)){
+        showToast("🎉 כל הכבוד! נפתח שלב חדש!");
+        setTimeout(fireConfetti,450);
+      }
+      renderStages();populateModeSelect();
+    }else{
+      btn.classList.add("wrong");
+      buttons.forEach(el=>{
+        if(Number(el.textContent.trim())===q.ans)el.classList.add("correct");
+      });
+      lionBubble.className="comic-bubble bad";
+      lionBubble.textContent="לא נורא, כמעט! התשובה הנכונה היא "+q.ans+". "+q.explain;
+    }
+    renderScores();
+  }
+
+  function advanceAndNext(){
+    if(state.teamCount>1)state.currentTeam=(state.currentTeam+1)%state.teamCount;
+    renderScores();nextQuestion();
+  }
+
+  function openDrawer(){
+    $("menuDrawer").classList.add("open");
+    $("drawerBackdrop").classList.add("open");
+    $("menuDrawer").setAttribute("aria-hidden","false");
+  }
+  function closeDrawer(){
+    $("menuDrawer").classList.remove("open");
+    $("drawerBackdrop").classList.remove("open");
+    $("menuDrawer").setAttribute("aria-hidden","true");
+  }
+  $("menuBtn").addEventListener("click",()=>$("menuDrawer").classList.contains("open")?closeDrawer():openDrawer());
+  $("closeDrawerBtn").addEventListener("click",closeDrawer);
+  $("drawerBackdrop").addEventListener("click",closeDrawer);
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer();});
+
+  $("btnJourneyMode").addEventListener("click",()=>{
+    state.progressionMode="journey";renderToggle();populateModeSelect();renderStages();
+    if(!isUnlocked(state.mode)){
+      lockBannerText.textContent="במצב מסע בשלבים, הקטגוריה שבחרת נעולה עדיין.";
+      lockBanner.classList.add("show");
+    }
+  });
+  $("btnFreeMode").addEventListener("click",()=>{
+    state.progressionMode="free";lockBanner.classList.remove("show");
+    renderToggle();populateModeSelect();renderStages();
+    showToast("🎮 משחק חופשי הופעל — כל הקטגוריות פתוחות!");
+  });
+  $("openFreeFromBanner").addEventListener("click",()=>{
+    state.progressionMode="free";lockBanner.classList.remove("show");
+    renderToggle();populateModeSelect();renderStages();nextQuestion();
+  });
+  $("startAddFromBanner").addEventListener("click",()=>{
+    state.mode="add";lockBanner.classList.remove("show");
+    populateModeSelect();renderStages();nextQuestion();
+  });
+  modeSelect.addEventListener("change",()=>{
+    const val=modeSelect.value;
+    if(!isUnlocked(val)){
+      showToast("🔒 שלב זה נעול כרגע");
+      lockBannerText.textContent="השלב שבחרת נעול! השלימו את השלבים הקודמים או פתחו במצב חופשי.";
+      lockBanner.classList.add("show");
+      populateModeSelect();return;
+    }
+    lockBanner.classList.remove("show");
+    state.mode=val;renderStages();nextQuestion();
+  });
+  levelSelect.addEventListener("change",()=>{state.level=levelSelect.value;nextQuestion();});
+  teamCountSelect.addEventListener("change",()=>{
+    state.teamCount=parseInt(teamCountSelect.value,10)||1;
+    initScores();renderScores();
+  });
+  undoBtn.addEventListener("click",()=>{
+    if(!state.history.length)return;
+    const prev=state.history.pop();
+    state.scores=prev.scores;state.currentTeam=prev.currentTeam;state.progress=prev.progress;
+    saveProgress();
+    undoBtn.disabled=state.history.length===0;
+    renderStages();populateModeSelect();renderScores();
+    showToast("↩ הפעולה האחרונה בוטלה");
+  });
+  $("newGameBtn").addEventListener("click",()=>{closeDrawer();$("confirmModal").classList.add("open");});
+  $("cancelNewGame").addEventListener("click",()=>$("confirmModal").classList.remove("open"));
+  $("confirmNewGame").addEventListener("click",()=>{
+    $("confirmModal").classList.remove("open");
+    state.history=[];undoBtn.disabled=true;
+    initScores();renderScores();nextQuestion();showToast("🔄 משחק חדש התחיל!");
+  });
+  $("resetProgressBtn").addEventListener("click",()=>{
+    state.progress=defaultProgress();saveProgress();
+    if(!isUnlocked(state.mode))state.mode="add";
+    lockBanner.classList.remove("show");
+    populateModeSelect();renderStages();nextQuestion();
+    showToast("🔄 התקדמות השלבים אופסה");
+  });
+  function openPodium(){
+    const ranked=state.scores.map((s,i)=>({i,s})).sort((a,b)=>b.s-a.s);
+    const medals=["🥇","🥈","🥉"];
+    $("podiumList").innerHTML=ranked.map((r,idx)=>
+      '<div class="podium-row" style="background:'+TEAM_COLORS[r.i%TEAM_COLORS.length]+'"><span>'+(medals[idx]||"#"+(idx+1))+" "+(state.teamCount===1?"קבוצה אחת":"קבוצה "+(r.i+1))+'</span><span>'+pointsLabel(r.s)+"</span></div>"
+    ).join("");
+    $("podiumModal").classList.add("open");fireConfetti();
+  }
+  $("podiumBtn").addEventListener("click",()=>{closeDrawer();openPodium();});
+  $("closePodium").addEventListener("click",()=>$("podiumModal").classList.remove("open"));
+  $("podiumNewGame").addEventListener("click",()=>{
+    $("podiumModal").classList.remove("open");
+    state.history=[];undoBtn.disabled=true;
+    initScores();renderScores();nextQuestion();
+  });
+  $("projectorBtn").addEventListener("click",()=>{
+    state.projector=!state.projector;
+    document.body.classList.toggle("projector",state.projector);
+    showToast(state.projector?"📽 מצב מקרן הופעל":"📽 מצב מקרן כובה");
+  });
+  $("fullscreenBtn").addEventListener("click",()=>{
+    if(!document.fullscreenElement){
+      document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
+    }else{
+      document.exitFullscreen&&document.exitFullscreen();
+    }
+  });
+  nextBtn.addEventListener("click",advanceAndNext);
+
+  if(urlMode&&MODES.some(m=>m.id===urlMode)){
+    if(isUnlocked(urlMode)){state.mode=urlMode;}
+    else{
+      state.mode="add";
+      lockBannerText.textContent="ביקשת לפתוח את \""+MODES.find(m=>m.id===urlMode).label+"\", אך השלב עדיין נעול במסע בשלבים.";
+      lockBanner.classList.add("show");
+    }
+  }
+  populateTeamSelect();
+  initScores();
+  renderToggle();
+  populateModeSelect();
+  renderStages();
+  renderScores();
+  nextQuestion();
+})();
+</script>
+</body>
+</html>
