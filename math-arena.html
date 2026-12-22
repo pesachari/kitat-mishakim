@@ -59,7 +59,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
 .ans-btn.correct{background:#dcfce7;border-color:#16a34a;color:#14532d;box-shadow:0 4px 0 #16a34a}
 .ans-btn.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d;box-shadow:0 4px 0 #dc2626}
 .ans-btn:disabled{cursor:default}
-.bottom-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px;padding-top:12px;border-top:2px solid #f1f5f9;flex-shrink:0}
+.bottom-strip{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px;margin-top:12px;padding-top:12px;border-top:2px solid #f1f5f9;flex-shrink:0}
 .lion-area{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
 .lion-img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #f59e0b;box-shadow:0 4px 14px rgba(0,0,0,.18);flex-shrink:0;background:#fff}
 .comic-bubble{position:relative;background:#fffbeb;border:2.5px solid #f59e0b;border-radius:16px;padding:10px 16px;font-size:15px;font-weight:600;color:#1e293b;line-height:1.35;max-width:680px;box-shadow:0 4px 12px rgba(245,158,11,.12)}
@@ -181,7 +181,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
 <div id="lockedModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="lockedModalTitle">
   <div class="modal-card">
     <img src="lion_mascot.jpg" alt="אריה המדען" class="modal-lion" onerror="this.style.display='none'">
-    <h3 id="lockedModalTitle">שלב עדיין נעול! 🔒</h3>
+    <h3 id="lockedModalTitle">שלב עדיין נעול! </h3>
     <p id="lockedModalText">השלימו 15 תשובות נכונות בשלבים הקודמים כדי לפתוח את השלב הזה, או עברו למשחק חופשי.</p>
     <div class="modal-actions">
       <button id="openFreeFromModal" class="btn-free" type="button">פתח במצב חופשי</button>
@@ -259,7 +259,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
   }
   function isDone(m){return (state.progress[m]||0)>=STAGE_TARGET;}
   function isUnlocked(m){
-    if(state.progressionMode==="free")return true;
+    return true;
     if(m==="add"||m==="sub")return true;
     if(m==="mul"||m==="div")return isDone("add")&&isDone("sub");
     if(m==="mixed")return isDone("add")&&isDone("sub")&&isDone("mul")&&isDone("div");
@@ -281,7 +281,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
   function openLockedModal(modeId,customMsg){
     const info=MODES.find(x=>x.id===modeId);
     const label=info?info.label:modeId;
-    lockedModalTitle.textContent="שלב "+label+" עדיין נעול! 🔒";
+    lockedModalTitle.textContent="שלב "+label+" עדיין נעול! ";
     if(customMsg){
       lockedModalText.textContent=customMsg;
     }else if(modeId==="mul"||modeId==="div"){
@@ -289,7 +289,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
     }else{
       lockedModalText.textContent="כדי לפתוח את שלב "+label+", השלימו "+STAGE_TARGET+" תשובות נכונות בכל ארבע הפעולות, או עברו למשחק חופשי.";
     }
-    lockedModal.classList.add("open");
+    return;
   }
   function closeLockedModal(){
     lockedModal.classList.remove("open");
@@ -337,7 +337,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
       const opt=document.createElement("option");
       opt.value=m.id;
       const locked=!isUnlocked(m.id);
-      opt.textContent=(locked?"🔒 ":"")+m.label+" ("+m.id+")";
+      opt.textContent=(locked?" ":"")+m.label+" ("+m.id+")";
       if(m.id===state.mode)opt.selected=true;
       modeSelect.appendChild(opt);
     });
@@ -354,7 +354,7 @@ body.projector .ans-btn{font-size:clamp(28px,3.6vw,44px)!important;padding:18px 
       const cnt=Math.min(state.progress[m.id]||0,STAGE_TARGET);
       const locked=!isUnlocked(m.id);
       btn.className="stage-pill"+(m.id===state.mode?" active":"")+(isDone(m.id)?" done":"")+(locked?" locked":"");
-      btn.innerHTML=(locked?"🔒 ":isDone(m.id)?"✅ ":"")+m.label+' <span class="stage-meter" dir="ltr">'+cnt+"/"+STAGE_TARGET+"</span>";
+      btn.innerHTML=(locked?" ":isDone(m.id)?"✅ ":"")+m.label+' <span class="stage-meter" dir="ltr">'+cnt+"/"+STAGE_TARGET+"</span>";
       btn.addEventListener("click",()=>{
         if(locked){
           openLockedModal(m.id);
