@@ -431,7 +431,7 @@ body.projector .stage::before{
       </div>
       <div style="display:flex;gap:8px;flex-shrink:0;align-items:center">
         <button type="button" id="revealBtn" class="reveal-btn">👁 חשוף תשובות וסיים שאלה</button>
-        <button type="button" id="openSimBtn" class="open-sim-btn hidden">🔬 פתח הדמיה</button><button type="button" id="nextQuestionBtn" class="next-btn hidden">⬅ לשאלה הבאה</button>
+        <button type="button" id="openSimBtn" class="open-sim-btn hidden">🔬 פתח מעבדה</button><button type="button" id="nextQuestionBtn" class="next-btn hidden">⬅ לשאלה הבאה</button>
       </div>
     </div>
   </main>
@@ -746,7 +746,7 @@ function startNewGame(newTeamCount){
   state.lastFirstId = state.deck[0].id;
   state.qIndex = 0;
   state.options = buildOptions(state.deck[0]);
-  state.finishedQuestion = false;
+  state.finishedQuestion = false; state.revealedByButton = false;
   state.history = [];
   els.undoBtn.disabled = true;
   if(typeof closeSimulation==='function') closeSimulation(); els.endScreen.classList.add('hidden');
@@ -817,7 +817,7 @@ function render(){
     } else if(state.finishedQuestion){
       btn.disabled = true;
       if(opt.isCorrect){
-        btn.classList.add('missed');
+        btn.classList.add(state.revealedByButton ? 'correct' : 'missed');
       } else {
         btn.classList.add('dimmed');
       }
@@ -840,8 +840,8 @@ function render(){
     els.feedbackBar.classList.add('is-done');
     els.idleHint.classList.add('hidden');
     els.fbContent.classList.remove('hidden');
-    els.fbTitle.textContent = '💡 ההסבר המדעי:';
-    els.fbExp.textContent = q.explanation;
+    els.fbTitle.textContent = state.revealedByButton ? 'אלו כל התשובות הנכונות!' : '💡 ההסבר המדעי:';
+    els.fbExp.textContent = state.revealedByButton ? "לחצו 'פתח מעבדה' כדי לראות את ההסבר והסרטון" : q.explanation;
     els.revealBtn.classList.add('hidden');
     if(document.getElementById('openSimBtn')) document.getElementById('openSimBtn').classList.remove('hidden'); els.nextQuestionBtn.classList.remove('hidden');
     els.nextQuestionBtn.textContent = state.qIndex + 1 >= state.deck.length ? '🏆 לתוצאות הסופיות' : '⬅ לשאלה הבאה';
@@ -889,7 +889,7 @@ function onPickOption(idx){
 function onRevealAndFinish(){
   if(state.finishedQuestion) return;
   saveSnapshot();
-  state.finishedQuestion = true; if(typeof openSimulation === 'function') openSimulation(state.deck[state.qIndex]);
+  state.finishedQuestion = true; state.revealedByButton = true;
   render();
 }
 
@@ -898,7 +898,7 @@ function onNextQuestion(){ if(typeof closeSimulation==='function') closeSimulati
   state.qIndex += 1;
   if(state.qIndex < state.deck.length){
     state.options = buildOptions(state.deck[state.qIndex]);
-    state.finishedQuestion = false;
+    state.finishedQuestion = false; state.revealedByButton = false;
   }
   render();
 }
