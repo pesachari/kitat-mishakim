@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>היסטוריה ישראלית — כיתת משחקים</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏛</text></svg>">
 <style>
   :root {
     --bg-cream: #faf5ec;
@@ -1773,7 +1774,7 @@
     answered = false;
     nextBtn.disabled = true;
     progressPill.textContent = `שאלה ${qIndex + 1} / ${deck.length}`;
-    categoryBadge.textContent = typeLabel(q.type);
+    categoryBadge.textContent =(q.type !== 'identify' && q.category === 'rabbis') ? 'רבנים ואדמו״רים' : (q.type !== 'identify' && q.category === 'modern') ? 'דמויות כיום' : typeLabel(q.type);
     diffBadge.textContent = diffLabel(q.diff);
     questionPrompt.textContent = q.prompt;
 
@@ -1892,7 +1893,7 @@
     showToast('הפעולה האחרונה בוטלה ↩');
   }
 
-  function resetGame() {
+  function resetGame(showToastMsg = true) {
     scores = Array(teamCount).fill(0);
     currentTeam = 0;
     qIndex = 0;
@@ -1902,7 +1903,7 @@
     rankModal.classList.remove('open');
     confirmNewModal.classList.remove('open');
     renderQuestion();
-    showToast('המשחק התחיל מחדש!');
+    if (showToastMsg) showToast('המשחק התחיל מחדש!');
   }
 
   function openRankings() {
@@ -2046,7 +2047,7 @@
   }
   teamCountSelect.value = String(teamCount);
 
-  resetGame();
+  resetGame(false);
 })();
 </script>
 </body>
