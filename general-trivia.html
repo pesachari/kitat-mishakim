@@ -62,7 +62,7 @@ body.projector .correct-answer-reveal{background:#064e3b;color:#dcfce7;border-co
 }
 .title-group{display:flex;align-items:center;gap:10px;min-width:0}
 .back-btn{
-  position: fixed; top: 12px; left: 12px; z-index: 9999; display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 999px; background: linear-gradient(135deg, #e11d48, #db2777); color: #ffffff !important; font-weight: 800; font-size: 15px; text-decoration: none; border: 2px solid #ffffff; box-shadow: 0 6px 18px rgba(225, 29, 72, 0.45); white-space: nowrap; transition: transform .15s ease;
+  position: static; display: inline-flex; align-items: center; gap: 6px; padding: 10px 18px; border-radius: 999px; background: linear-gradient(135deg, #e11d48, #db2777); color: #ffffff !important; font-weight: 800; font-size: 15px; text-decoration: none; border: 2px solid #ffffff; box-shadow: 0 6px 18px rgba(225, 29, 72, 0.45); white-space: nowrap; transition: transform .15s ease;
   
   
   transition:background .15s;
@@ -135,7 +135,7 @@ body.projector .meta-pill{background:#0f172a;border-color:#475569}
 .level-pip.filled{background:#16a34a;transform:scale(1.08)}
 
 .question-area{
-  display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;justify-content:center;
+  display:flex;flex-direction:column;gap:10px;flex:1;min-height:0;justify-content:flex-start;padding-top:20px;
 }
 .q-box{
   background:linear-gradient(135deg,#fff1f2,#f0f9ff);
@@ -295,7 +295,7 @@ body.projector .modal-box p{color:#cbd5e1}
   .app{padding:6px 8px 8px;gap:6px}
 }
 </style>
-</head>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>"></head>
 <body>
 <canvas id="confettiCanvas"></canvas>
 
