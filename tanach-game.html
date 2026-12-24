@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>מרוץ המגילה — מסע בתנ״ך</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📜</text></svg>">
 <style>
   :root {
     --parchment-bg: #fdf8ee;
@@ -54,11 +55,11 @@
   /* Hamburger Button - Fixed Top Left */
   .hamburger-btn {
     position: fixed;
-    top: 8px;
-    left: 12px;
+    top: 15px;
+    left: 20px;
     z-index: 900;
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     border-radius: 12px;
     border: 2px solid var(--gold-deep);
     background: linear-gradient(145deg, #fffdf7, #fef3c7);
@@ -84,6 +85,7 @@
     border-radius: 14px;
     color: #fff;
     min-height: 54px;
+    overflow: hidden;
     box-shadow: 0 4px 14px rgba(30, 58, 138, 0.22);
     flex-shrink: 0;
   }
@@ -932,7 +934,7 @@
     <button class="close-drawer" id="closeDrawerBtn">✕</button>
   </div>
 
-  <a href="index.html" class="btn-back-games">↩ חזרה למשחקים</a>
+  <a href="index.html?subject=history" class="btn-back-games">↩ חזרה למשחקים</a>
 
   <div class="drawer-group">
     <div class="drawer-label">📚 סינון חלק בתנ״ך:</div>
@@ -1004,7 +1006,7 @@
       <div class="podium-list" id="podiumList"></div>
       <div class="podium-actions">
         <button class="btn-next-primary" id="playAgainBtn">שחק שוב (30 שאלות חדשות)</button>
-        <a href="index.html" class="btn-back-games" style="padding:12px 24px;">↩ חזרה למשחקים</a>
+        <a href="index.html?subject=history" class="btn-back-games" style="padding:12px 24px;">↩ חזרה למשחקים</a>
       </div>
     </section>
   </main>
@@ -2168,7 +2170,7 @@
     });
   }
 
-  function startNewGame() {
+  function startNewGame(showToastMsg = true) {
     state.scores = new Array(state.teamCount).fill(0);
     state.currentIndex = 0;
     state.history = [];
@@ -2176,7 +2178,7 @@
     closeLionModal();
     renderScores();
     renderQuestion();
-    showToast("נבחרו 30 שאלות חדשות! בהצלחה במרוץ");
+    if (showToastMsg) showToast("נבחרו 30 שאלות חדשות! בהצלחה במרוץ");
   }
 
   // ===== DRAWER & EVENTS =====
@@ -2226,7 +2228,7 @@
   // ===== INIT =====
   buildStations();
   buildTeamSelector();
-  startNewGame();
+  startNewGame(false);
 })();
 </script>
 </body>
